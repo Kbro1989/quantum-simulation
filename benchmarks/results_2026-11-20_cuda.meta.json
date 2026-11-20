@@ -1,0 +1,35 @@
+{
+  "timestamp_utc": "2026-11-20T19:58:13.752174+00:00",
+  "os": "Windows-10-10.0.26300-SP0",
+  "machine": "AMD64",
+  "python": "3.11.9",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "cupy": "14.2.0",
+  "cuda_driver": 13020,
+  "gpu": "NVIDIA RTX A1000 6GB Laptop GPU",
+  "git_sha": "78eaff6aa68e37c4f302ecaf5cedeaeae22e14f9",
+  "git_branch": "remediation/2026-11-20",
+  "git_dirty": true,
+  "argv": [
+    "benchmarks/perf_comparison.py",
+    "--output",
+    "benchmarks/results_2026-11-20_cuda.json"
+  ],
+  "sizes": [
+    32,
+    64,
+    96,
+    128,
+    160,
+    192
+  ],
+  "steps": 50,
+  "num_runs": 3,
+  "warmup_steps": 3,
+  "output": "benchmarks\\results_2026-11-20_cuda.json",
+  "rows": 6,
+  "run_status_counts": {
+    "PASSED": 6
+  }
+}
