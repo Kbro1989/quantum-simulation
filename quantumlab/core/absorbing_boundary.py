@@ -1,3 +1,5 @@
+import numbers
+
 import numpy as np
 from quantumlab.core.grid import Grid1D, Grid2D, Grid3D
 
@@ -24,9 +26,28 @@ class AbsorbingBoundaryLayer:
     """
 
     def __init__(self, grid, boundary_width: float, order: int = 3):
+        # Explicit input validation.
+        #
+        # Before this guard, boundary_width=0 produced a mask containing NaN
+        # (0/0 in the transition ratios), a negative width produced an all-zero
+        # mask that silently deleted the entire state, and order <= 0 silently
+        # degraded to the cubic profile instead of the requested order.
+        if isinstance(boundary_width, bool) or not isinstance(boundary_width, numbers.Real):
+            raise TypeError(
+                f'boundary_width must be a real number, got {type(boundary_width).__name__}'
+            )
+        if not np.isfinite(boundary_width) or boundary_width <= 0.0:
+            raise ValueError(
+                f'boundary_width must be finite and > 0, got {boundary_width!r}'
+            )
+        if isinstance(order, bool) or not isinstance(order, numbers.Integral):
+            raise TypeError(f'order must be an integer, got {type(order).__name__}')
+        if order < 1:
+            raise ValueError(f'order must be >= 1, got {order!r}')
+
         self.grid = grid
-        self.boundary_width = boundary_width
-        self.order = order
+        self.boundary_width = float(boundary_width)
+        self.order = int(order)
         self.mask = self._build_mask()
 
     def _polynomial_profile(self, d):
