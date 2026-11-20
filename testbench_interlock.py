@@ -25,7 +25,12 @@ from pathlib import Path
 import numpy as np
 
 # --- quantumlab: real API (lowercase functions, not expectation.xxx) ---
-sys.path.insert(0, str(Path(__file__).resolve().parent / "quantum-simulation-main/quantum-simulation-main"))
+# Resolve the repository root from this file's own location so the script is
+# portable across checkout paths and machine names. Previously this hardcoded
+# "<parent>/quantum-simulation-main/quantum-simulation-main", which pointed at a
+# non-existent directory; the import only worked because quantumlab happened to
+# be installed in the active environment.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from quantumlab.core.grid import Grid1D
 from quantumlab.core.wavefunction import WaveFunction1D
 from quantumlab.solvers import SplitStep1DSolver
