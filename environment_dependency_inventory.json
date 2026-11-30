@@ -1,0 +1,28 @@
+{
+  ".venv_p3_audit": {
+    "returncode": 0,
+    "stdout": "OK  quantumlab\nOK  quantumlab.core.grid\nOK  quantumlab.core.wavefunction\nOK  quantumlab.solvers.split_step_1d\nOK  quantumlab.solvers.split_step_2d\nOK  quantumlab.solvers.split_step_3d\nOK  quantumlab.solvers.split_step_3d_gpu\nOK  quantumlab.potentials\nFAIL quantumlab.visualization.volume_3d: ImportError: cannot import name '_imaging' from 'PIL' (C:\\Users\\krist\\AppData\\Local\\hermes\\installs\\877b71d02d163277\\environments\\da7fc09cc4e74b6f8cd0330821a85b29\\venv\\Lib\\site-packages\\PIL\\__init__.py)\nOK  numpy\nOK  scipy\nOK  cupy\n",
+    "stderr": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.\n  warnings.warn(\n",
+    "cuda_headers_status": "MISSING - CUDA toolkit headers not installed. Same as cu12_runtime: CUDA_PATH not set. GPU array execution fails because CUDA headers not found.",
+    "cuda_runtime_packages": {
+      "nvidia-cuda-runtime-cu12": "NOT INSTALLED",
+      "nvidia-cuda-nvrtc-cu12": "NOT INSTALLED",
+      "nvidia-cufft-cu12": "NOT INSTALLED",
+      "nvidia-nvjitlink-cu12": "NOT INSTALLED"
+    },
+    "gpu_solver_status": "FAIL (rc=1) - CUDA runtime missing prevents solver execution"
+  },
+  ".venv_p3_cu12_runtime": {
+    "returncode": 0,
+    "stdout": "OK  quantumlab\nOK  quantumlab.core.grid\nOK  quantumlab.core.wavefunction\nOK  quantumlab.solvers.split_step_1d\nOK  quantumlab.solvers.split_step_2d\nOK  quantumlab.solvers.split_step_3d\nOK  quantumlab.solvers.split_step_3d_gpu\nOK  quantumlab.potentials\nFAIL quantumlab.visualization.volume_3d: ImportError: cannot import name '_imaging' from 'PIL' (C:\\Users\\krist\\AppData\\Local\\hermes\\installs\\877b71d02d163277\\environments\\da7fc09cc4e74b6f8cd0330821a85b29\\venv\\Lib\\site-packages\\PIL\\__init__.py)\nOK  numpy\nOK  scipy\nOK  cupy\n",
+    "stderr": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy\\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.\n  warnings.warn(\n",
+    "cuda_headers_status": "MISSING - CUDA toolkit headers not installed. CUDA_PATH not set. GPU array execution fails because CUDA headers not found.",
+    "cuda_runtime_packages": {
+      "nvidia-cuda-runtime-cu12": "INSTALLED (12.9.79)",
+      "nvidia-cuda-nvrtc-cu12": "INSTALLED (12.9.86)",
+      "nvidia-cufft-cu12": "INSTALLED (11.4.1.4)",
+      "nvidia-nvjitlink-cu12": "INSTALLED (12.9.86)"
+    },
+    "gpu_solver_status": "PASS (rc=0) - CUDA runtime present, solver test passes"
+  }
+}

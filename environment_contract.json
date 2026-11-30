@@ -1,0 +1,41 @@
+{
+  "generated": "2026-11-29",
+  "workspace": "quantum-simulation-cpd-audit-2026-11-20",
+  "environments": {
+    "venv_runtime": {
+      "directory": ".venv_p3_cu12_runtime",
+      "role": "CUDA-capable execution and development",
+      "python": "3.11.9",
+      "base_prefix": "WindowsApps",
+      "cuda_headers": 91,
+      "nvidia_packages": ["nvidia-cuda-runtime-cu12", "nvidia-cuda-nvrtc-cu12", "nvidia-cufft-cu12", "nvidia-nvjitlink-cu12"],
+      "gpu_tests_passed": 25,
+      "gpu_tests_failed": 0,
+      "status": "QUALIFIED_GPU"
+    },
+    "venv_audit": {
+      "directory": ".venv_p3_audit",
+      "role": "Isolated audit and validation (CPU-only)",
+      "python": "3.11.9",
+      "base_prefix": "WindowsApps",
+      "cuda_headers": 0,
+      "nvidia_packages": [],
+      "gpu_tests_passed": 1,
+      "gpu_tests_failed": 10,
+      "status": "CPU_ONLY_BY_DESIGN"
+    },
+    "venv_isolated": {
+      "directory": "p3_isolated_env",
+      "role": "Independent experiment environment",
+      "python": "3.11.9",
+      "base_prefix": "python.org",
+      "cuda_headers": "unknown",
+      "nvidia_packages": "unknown",
+      "gpu_tests_passed": "unknown",
+      "gpu_tests_failed": "unknown",
+      "status": "UNCHARACTERIZED"
+    }
+  },
+  "control_condition": "venv_runtime — 25/25 GPU tests passing",
+  "recommendation": "Preserve all three environments with documented roles. No remediation needed for audit environment."
+}

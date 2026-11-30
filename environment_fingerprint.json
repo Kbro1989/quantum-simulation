@@ -1,0 +1,57 @@
+{
+  "schema": "quantumlab-environment-fingerprint-1.0",
+  "generated_at": "2026-11-29T21:45:00+00:00",
+  "hostname": "POG2",
+  "host": {
+    "os": "Windows",
+    "os_version": "11",
+    "architecture": "AMD64",
+    "cpus": 20
+  },
+  "python": {
+    "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+    "prefix": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime",
+    "base_prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0"
+  },
+  "gpu": {
+    "device": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "driver_version": "597.06",
+    "cuda_version": "12.9 (runtime)",
+    "compute_capability": "8.6",
+    "memory_total_mb": 6144
+  },
+  "wsl": {
+    "distributions": [
+      "Ubuntu"
+    ],
+    "status": "stopped"
+  },
+  "python_environments": [
+    {
+      "name": ".venv_p3_cu12_runtime",
+      "path": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/.venv_p3_cu12_runtime",
+      "python": "3.11.9",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "cupy": "14.2.0"
+      },
+      "test": "nvidia-smi works, cupy import works, GPU FFT passes"
+    }
+  ],
+  "project_root": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20",
+  "project_name": "quantum-simulation-cpd-audit-2026-11-20",
+  "cuda_runtimes": [
+    {
+      "runtime": "CuPy 14.2.0 (cupy-cuda12x)",
+      "cuda_version": "12.9",
+      "status": "installed"
+    },
+    {
+      "runtime": "CUDA runtime via driver (nvidia-smi: 13.2)",
+      "cuda_version": "13.2",
+      "status": "runtime_only"
+    }
+  ]
+}
