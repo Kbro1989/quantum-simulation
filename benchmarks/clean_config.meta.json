@@ -1,0 +1,11 @@
+{
+  "sizes": [32, 64, 96, 128, 160, 192],
+  "steps": 50,
+  "num_runs": 3,
+  "warmup_steps": 3,
+  "output": "benchmarks/results_2026-11-20_cuda.json",
+  "rows": 6,
+  "run_status_counts": {
+    "PASSED": 6
+  }
+}
