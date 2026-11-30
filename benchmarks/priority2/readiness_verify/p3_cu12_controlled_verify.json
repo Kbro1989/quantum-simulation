@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-11-26T03:55:43.404532+00:00",
+  "python_executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+  "python_version": "3.11.9",
+  "sys_prefix": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime",
+  "enable_user_site": false,
+  "quantumlab_file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantumlab\\__init__.py",
+  "quantumlab_direct_url": {
+    "dir_info": {
+      "editable": true
+    },
+    "url": "file:///C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20"
+  },
+  "cupy_distribution": "cupy-cuda12x==14.2.0",
+  "cupy_version": "14.2.0",
+  "cuda_driver_version": 13020,
+  "cuda_runtime_version": 12090,
+  "nvrtc_version": [
+    12,
+    9
+  ],
+  "device_name": "NVIDIA RTX A1000 6GB Laptop GPU",
+  "compute_capability": "8.6",
+  "backend_name": "cupy",
+  "epoch_label": "p3_cu12_controlled"
+}

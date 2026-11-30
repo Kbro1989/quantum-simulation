@@ -1,0 +1,478 @@
+# Query: failed
+# ContextLines: 1
+
+120 results - 40 files
+
+cpd_artifact_recovery_and_pipeline_readiness_assessment.md:
+  249  - **Regression test:** re-run all 12 domain probes; assert the 11 validated domains still pass and the 1 unvalidated (D3) still shows expected behavior
+  250: - **Pitfall:** `nvidia_validation/domain27_zero_floor/` has failed pix2text extraction — the extraction pipeline is broken for the PNGs; the SHAs are stale
+  251  
+
+  271  | Producer/consumer lineage untracked | `cpd_producer_inventory.md` + `cpd_consumer_inventory.md` contain zero domain27 rows | Register the three producers (`generate_validation_artifacts.py`, `physics_integration.py`, `zero_floor_classification.py`) + consumers |
+  272: | Extraction report failed | `pix2text_extraction_report.json` returns `'Page' object is not subscriptable` for all three PNGs | Re-run pix2text extraction; fix the `'Page' object is not subscriptable` bug |
+  273  | CPU/GPU baselines single-revision | `domain27_zero_floor_comparison.json` records one-shot norms | Track baselines as immutable; re-measure against current tree |
+
+  284  |---|---|
+  285: | D3 spatial localization | `NOT VALIDATED` — 2 remediation revisions failed; revision 4's circle fit passes C1/C2/C3 but fails blind holdout (C5) and sector-drop (C6) |
+  286  | Gate 1 | `FAIL` — detector bias (winding-centroid is ill-conditioned, not physical motion) |
+
+cpd_domain_variable_evidence_matrix.md:
+  38  |----------|-----------|---------------|---------------|
+  39: | classification_breakdown.png | generate_validation_artifacts.py | pix2text extraction failed ('Page' object is not subscriptable) | R4 | Invalid — Pix2Text extraction failed |
+  40: | cpu_vs_gpu_energy.png | generate_validation_artifacts.py | Pix2Text extraction failed | R4 | Invalid |
+  41: | energy_distribution.png | generate_validation_artifacts.py | Pix2Text extraction failed | R4 | Invalid |
+  42  
+
+  45  The domain27_zero_floor PNG files are INVALID evidence. They were produced by a Pix2Text
+  46: PDF extraction pipeline that failed with 'Page' object is not subscriptable. The generator
+  47  attempts to plot arrays from scalar-valued JSON fields (cpu_energy is a float, not a list).
+
+  55  | D27.3 (JSON) | R1 evidence | domain27_zero_floor_physics.json and domain27_zero_floor_comparison.json contain real values |
+  56: | D27.3 (PNGs) | R4 evidence | 3 PNGs generated from failed Pix2Text extraction |
+  57  
+
+  83  
+  84: - 3 PNG visualization files in domain27_zero_floor/ are invalid (Pix2Text extraction failed) |
+  85  - Generator expects arrays, JSON has scalars — schema mismatch |
+
+cpd_domain_verdict_register.json:
+  132        "classification": "R4",
+  133:       "status": "Pix2Text extraction failed",
+  134        "note": "12 PNG files invalid. Cannot support evidence."
+
+cpd_evidence_lineage_graph.json:
+  66      {
+  67:       "from": "pix2text extraction (failed)",
+  68        "to": "classification_breakdown.png",
+
+cpd_final_audit.md:
+   85  
+   86: No domain is entirely unvalidated, and none is `FAILED`.
+   87  
+
+  189  
+  190: **Gate 1 (D3 convergence) then FAILED its acceptance condition.** Against an
+  191  independent density-based reference the vortex is stationary at (0,0) for all 200
+
+  194  
+  195: The **D3 remediation candidate also failed**: the disc-intersection estimator is
+  196  empty in every frame of all six runs, and boundary bisection answers only 12–21 of
+
+  270  Across 56 direction attempts the only failure is `domain_exit` (9);
+  271: `no_opposite_winding`, `refinement_failed` and `start_not_interior` occur zero times.
+  272: Both seeds fail identically, so it is not the seed; the angular scan shows the failed
+  273  angles point at the nearest domain edge. **Cause: the valid-domain boundary** (loop
+
+cpd_independent_physics_validation.md:
+  54  - nvidia_validation/domain19-24/*.json and run logs
+  55: - (Original PNGs preserved as failed baseline: R4, not deleted)
+
+cpd_mathematical_validation_report.md:
+  29  
+  30: **Counts:** 11 VALIDATED · 1 PARTIAL · 0 FAILED · 0 NOT_RUN
+  31  
+
+  43    is listed under Section 4.
+  44: - **FAILED** — the invariant is contradicted by the executed check. None.
+  45  - **NOT_RUN** — no probe was executed. None.
+
+cpd_mock_and_fixture_register.json:
+  19        "classification": "R4",
+  20:       "finding": "These 3 PNGs were generated from a failed extraction. They are R4 (derived visualization) and INVALID as scientific evidence."
+  21      },
+
+cpd_mock_fixture_forensics.md:
+  12  - No hardcoded expected values found in producer code.
+  13: - The PNG visualization artifacts are INVALID (R4, Pix2Text extraction failed).
+  14  
+
+  30  |---|---|---|---|---|---|
+  31: | PNG visualization (3 files) | R4 | INVALID | Pix2Text extraction failed | Original PNG | Generator and extraction log |
+  32  
+
+  49  | generate_validation_artifacts.py | None found | - | R2 | Consumer code (valid generator) |
+  50: | pix2text_extraction_report.json | N/A | - | R4 | Pix2Text extraction failed |
+  51  
+
+cpd_physics_validation_matrix.md:
+   33  
+   34: **Verdict counts:** VALIDATED = 11, PARTIAL = 1, FAILED = 0, NOT_RUN = 0.
+   35  
+
+  393  | PARTIAL | 1 |
+  394: | FAILED | 0 |
+  395  | NOT_RUN | 0 |
+
+cpd_pipeline_blueprint_2026-11-23.md:
+  23  | Mock/fixture contamination: **none** in the D27.3 producer code | `cpd_mock_fixture_forensics.md` — producers execute real solvers; no hardcoded expected values |
+  24: | 3 PNG visualisations classified **INVALID** (Pix2Text extraction failed) | same file, R4/INVALID |
+  25  | 17 registered defects — **4 fixed, 13 open** | `cpd_defect_register.json`; `cpd_remediation_plan.md` |
+
+cpd_pks_capture_pilot_2026-11-22.py:
+  133          data = raw.read_bytes() if raw.exists() else b""
+  134:         # Never destroy a previously-good body on a failed retry: write only on
+  135          # success, leave any existing file untouched otherwise.
+
+  156          json.dumps({"retrieved": RETRIEVED, "replay_modifier": "id_ (raw archived response)",
+  157:                     "attempted": len(log), "succeeded": len(index), "failed": len(log) - len(index),
+  158                      "captures": index}, indent=2) + "\n", encoding="utf-8")
+  159:     print(f"\nattempted={len(log)} succeeded={len(index)} failed={len(log) - len(index)}")
+  160  
+
+cpd_pks_temporal_diff_2026-11-22.py:
+  122             f"from {len(by_url)} URLs  |  attempted {cap['attempted']}, succeeded "
+  123:            f"{cap['succeeded']}, failed {cap['failed']}", "",
+  124             "## 1. Method", "",
+
+cpd_producer_authenticity_audit.md:
+  28  | Execution record | D24 (architecture comparison) | domain24_architecture_comparison.json + domain24_run.log | Real execution: domain24_run.log (1603 bytes) | RR1 | Execution record exists. measurement_framework.ready field needs verification. |
+  29: | Production code | D27.3 (zero floor) | zero_floor_classification.py + physics_integration.py + generate_validation_artifacts.py | Source code on disk | RR2 | Generator expects arrays but JSON has scalars - schema mismatch. Generator bug, not evidence defect. Pix2Text extraction failed on all 12 PNGs. |
+  30  | Execution record | D27.3 (zero floor) | domain27_zero_floor_physics.json (9083 bytes) | JSON results, scalar physics values | RR1 | Scalar physics values. CPU (0.7499948325323975) vs GPU (0.7499948325323964) differ at 1.1e-15. CPU center -0.239 vs GPU center -0.239. REAL EXECUTION RESULTS. Schema mismatch with generator is separate issue. |
+  31  | Execution record | D27.3 (zero floor) | domain27_zero_floor_comparison.json (3148 bytes) | JSON results | RR1 | Contains real measured values for FTZ, NaN/Inf propagation, vortex core precision. |
+  32: | Visualization artifact | D27.3 (zero floor) | pix2text_extraction_report.json | Extraction FAILED | RR4 | ALL 12 PNG visualization files are invalid. They were produced by Pix2Text PDF extraction which failed. These PNGs CANNOT support scientific evidence. |
+  33  | Probe execution | D1-D12 (12 domains) | 12 probe scripts + 12 probe_XX.txt execution records | All 12 probes executed | RR1 | All 12 domain probes have execution records with numerical results. D6 (time-dependent) shows V(x,t) evaluated at multiple times. D11 (CPU/GPU) shows max|dpsi| ~3.4e-15. |
+
+cpd_progression_audit_report_2026-11-23.md:
+   87  - **Decision:** emulator-surface as UI, not engine.
+   88: - **Failure:** Gate 27 (pix2text) FAILED — static README dropdowns with no live cache server; no local山市. Marker has no inference URL.
+   89  - **Damage:** Gate 27 not testable — false negative on the pix2text extractor.
+
+  100  - **Change:** run of the gate; **FAILS acceptance condition — detector bias**.
+  101: - **Failure:** **GATE 1 FAILED** — detector bias (known false lead; fixed at rev2).
+  102  - **Damage:** revealed the detector bias, which blocked D3 convergence. Narrow impact.
+
+  217  |---|----------|----------|-------------|
+  218: | 1 | `b7b3391` Gate 1 | P0 | D3 convergence gate failed — detector bias |
+  219  | 2 | `895bec2` D3 candidate | P1 | N=64 not 8x8 plane (architecture mismatch) |
+
+cpd_relationship_graph.json:
+  10634            "line": 56,
+  10635:           "text": "print(f\"[WARN] Failed to select CUDA device {device_id}: {err}. Falling back to CPU.\")"
+  10636          }
+
+cpd_retrieve_primary_references_2026-11-22.py:
+  6  into schauberger_sources_2026-11-22/. Every download is verified: HTTP status, PDF magic,
+  7: page count, byte size and SHA-256. A failed download is recorded, never silently skipped.
+  8  
+
+cpd_stage1_cupy_conditional_failures_2026-11-23.md:
+   7  > cuda-toolkit 13.5.0). All four now pass, and the full suite is
+   8: > **204 passed, 1 skipped, 0 failed**. The four are reclassified
+   9  > UNAVAILABLE → RESOLVED-with-recorded-device-condition, not product defects.
+  10  
+  11: Four tests had failed in `tests/test_benchmark_failure_handling.py`. They were **environment-conditional**
+  12  (asserting the GPU timed entry point runs) and are recorded here rather than counted as product
+
+  40  
+  41: - `tests/test_benchmark_failure_handling.py` → **14 passed** (was 4 failed)
+  42: - full `tests/` → **204 passed, 1 skipped, 0 failed**
+  43  
+
+cpd_stage1_remediation_evidence_cpd_p0_1_2026-11-23.md:
+  62  - `tests/test_potentials.py`, `tests/test_new_potentials_and_observables.py` → **19 passed**
+  63: - full `tests/` → **188 passed, 13 skipped, 4 failed**
+  64  
+
+cpd_v1_field_adversarial_tests.py:
+  191      print("=" * 60)
+  192:     print(f"RESULTS: {PASS} passed, {FAIL} failed")
+  193      return 1 if FAIL else 0
+
+cpd_variable_provenance_register.json:
+  302        "value_type": "image",
+  303:       "authentication": "FAILED - Pix2Text extraction error 'Page object is not subscriptable'.",
+  304        "classification": "R4",
+
+  316        "value_type": "image",
+  317:       "authentication": "FAILED - Pix2Text extraction error.",
+  318        "classification": "R4",
+
+  330        "value_type": "image",
+  331:       "authentication": "FAILED - Pix2Text extraction error.",
+  332        "classification": "R4",
+
+cpd_vortex_d3_remediation_2026-11-22.py:
+  90  def est_baseline(sl, xa, ya):
+  91:     """A: centroid of the +-1 disc (the estimator that failed Gate 1)."""
+  92      hits = hit_set(sl, xa, ya, 2.0, 2.0)
+
+cpd_vortex_d3_remediation_v3_2026-11-22.py:
+   17    3. distinguishes start_not_interior / domain_exit / no_opposite_winding /
+   18:      refinement_failed;
+   19    4. re-runs the SAME three displaced profiles (parameters unchanged) as the
+
+  169              if w is None:
+  170:                 out["directions"][name] = {"reason": "refinement_failed",
+  171                                             "last_valid_radius": lo, "last_winding": None}
+
+  182          if name not in out["directions"]:
+  183:             out["directions"][name] = {"reason": "refinement_failed",
+  184                                         "last_valid_radius": lo, "last_winding": None}
+
+  282             "bisection_termination_reasons":
+  283:                ["start_not_interior", "domain_exit", "no_opposite_winding", "refinement_failed"],
+  284             "blind_profile_discipline":
+
+cpd_vortex_provenance_2026-11-22.md:
+  141  
+  142: The first reference implementation (global density minimum) failed the same way as
+  143  the old corner detector — the Gaussian tail beats the core — and was corrected to a
+
+  210  | `no_opposite_winding` | 0 |
+  211: | `refinement_failed` | 0 |
+  212  | `start_not_interior` | 0 |
+
+  214  Both seeds — hit-set centroid and verified-interior-hit — fail **identically**, so the
+  215: cause is not the seed. The angular scan shows the failed angles point exactly at the
+  216  nearest domain edge. **Cause: the valid-domain boundary** — the outward walk uses a
+
+CUSTOM-INSTRUCTIONS.md:
+  133  
+  134: 9. **Certification gates.** Failed mandatory dimensions cannot be overridden by
+  135     aggregate scores. Certification requires: (a) implementation present,
+
+  436  1. What changed (file, line, behavior).
+  437: 2. What was tested — suite, test count, passed/failed.
+  438: 3. What failed — why; whose work is in progress.
+  439  4. What remains unverified — explicitly named.
+
+README.md:
+   25  | **Producer/consumer lineage untracked** | `cpd_producer_inventory.md` and `cpd_consumer_inventory.md` contain **zero** `domain27` rows. The three producers (`generate_validation_artifacts.py`, `physics_integration.py`, `zero_floor_classification.py`) and their consumers are not registered, so no revision can be shown to keep up with them. |
+   26: | **Extraction report failed** | `pix2text_extraction_report.json` returns `'Page' object is not subscriptable` for all three PNGs it targets — the extraction did not complete. |
+   27  | **CPU/GPU baselines are single-revision** | `domain27_zero_floor_comparison.json` records norms for `complex64`/`complex128` and subnormal handling on an RTX A1000 6GB Laptop (CC 8.6). These are one-shot measurements, not a tracked baseline. |
+
+   29  
+   30: **Required before Gate 27 can be called current:** register the Domain 27 producers/consumers in the inventories, re-run the failed pix2text extraction, re-measure the CPU/GPU baselines against the current tree, and independently recompute D27.3.
+   31  
+
+  277  keeps its real termination reason. Across 56 direction attempts the **only** failure is
+  278: **`domain_exit`** (9); `no_opposite_winding`, `refinement_failed` and
+  279  `start_not_interior` all occur **zero** times. Both the centroid seed and a verified
+  280  interior-hit seed fail **identically**, so it is not the seed; the angular scan shows
+  281: the failed angles point exactly at the nearest domain edge. Cause: the outward walk
+  282  uses a loop of radius 2.0 in a domain only 11.75 wide (`[-6, 5.75]`), so it exits the
+
+  395  - **Gate 27 assets need re-evaluation.** See the flagged block in the visual-assets
+  396:   dropdown at the top of this page: untracked producer/consumer lineage, a failed
+  397    pix2text extraction, single-revision CPU/GPU baselines, unreviewed D27.3.
+
+  401    (core depletion) and D4 (independent velocity-field circulation, ratio 0.99–1.02),
+  402:   but **Gate 1 failed** and **four D3 remediation revisions failed** — revision 4's
+  403    circle fit confirmed the hypothesis and passes C1/C2/C3, but fails the blind
+
+docs\qualification_gap_matrix.json:
+  24          "evidence_from_execution": {
+  25:           "probe_11_stdout": "RuntimeError: Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.",
+  26            "probe_11_line": "File \"quantumlab/solvers/split_operator.py\", line 299, in step",
+
+evidence\_scan.json:
+    2351     true,
+    2352:    "raise SystemExit(f\"git ls-files failed: {r.stderr.strip()}\")"
+    2353    ],
+
+    2694     false,
+    2695:    "raise SystemExit(f\"git ls-files failed: {r.stderr.strip()}\")"
+    2696    ],
+
+    3415     true,
+    3416:    "raise SystemExit(f\"git ls-files failed: {r.stderr.strip()}\")"
+    3417    ],
+
+    3653     false,
+    3654:    "raise SystemExit(f\"git ls-files failed: {r.stderr.strip()}\")"
+    3655    ],
+
+    3772     false,
+    3773:    "raise SystemExit(f\"git ls-files failed: {r.stderr.strip()}\")"
+    3774    ],
+
+    3828     false,
+    3829:    "raise SystemExit(f\"git ls-files failed: {r.stderr.strip()}\")"
+    3830    ],
+
+    9085     false,
+    9086:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9087    ],
+    9088    [
+    9089:    "_failed_row",
+    9090     "benchmarks/perf_comparison.py",
+
+    9092     true,
+    9093:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9094    ],
+
+    9099     true,
+    9100:    "print(f\"  FAILED: {type(exc).__name__}: {exc}\")"
+    9101    ],
+
+    9557    [
+    9558:    "_failed_row",
+    9559     "benchmarks/perf_comparison.py",
+
+    9561     false,
+    9562:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9563    ],
+
+    9568     false,
+    9569:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9570    ],
+
+    9575     false,
+    9576:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9577    ],
+
+    9582     false,
+    9583:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9584    ],
+
+    9589     false,
+    9590:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9591    ],
+
+    9596     false,
+    9597:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9598    ],
+
+    9603     false,
+    9604:    "print(f\"  FAILED: {type(exc).__name__}: {exc}\")"
+    9605    ],
+
+    9645     false,
+    9646:    "\"reason\": f\"device_query_failed:{type(exc).__name__}\","
+    9647    ],
+
+    9918     false,
+    9919:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9920    ],
+
+    9925     false,
+    9926:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9927    ],
+
+    9932     false,
+    9933:    "result = _failed_row(N, exc, args.steps, args.num_runs, args.warmup_steps)"
+    9934    ],
+
+    9974     true,
+    9975:    "\"reason\": f\"device_query_failed:{type(exc).__name__}\","
+    9976    ],
+
+   10163     false,
+   10164:    "print(f\"  FAILED: {type(exc).__name__}: {exc}\")"
+   10165    ],
+
+   10170     false,
+   10171:    "print(f\"  FAILED: {type(exc).__name__}: {exc}\")"
+   10172    ],
+
+   10226     false,
+   10227:    "\"reason\": f\"device_query_failed:{type(exc).__name__}\","
+   10228    ],
+
+   10233     false,
+   10234:    "\"reason\": f\"device_query_failed:{type(exc).__name__}\","
+   10235    ],
+
+   10345     true,
+   10346:    "print(f\"  FAILED: {type(exc).__name__}: {exc}\")"
+   10347    ],
+
+   10394     false,
+   10395:    "print(f\"  FAILED: {type(exc).__name__}: {exc}\")"
+   10396    ],
+
+   10401     false,
+   10402:    "print(f\"  FAILED: {type(exc).__name__}: {exc}\")"
+   10403    ],
+
+  104859     true,
+  104860:    "print(f\"[WARN] Failed to select CUDA device {device_id}: {err}. Falling back to CPU.\")"
+  104861    ],
+
+  105209     false,
+  105210:    "print(f\"[WARN] Failed to select CUDA device {device_id}: {err}. Falling back to CPU.\")"
+  105211    ],
+
+  105657     false,
+  105658:    "print(f\"[WARN] Failed to select CUDA device {device_id}: {err}. Falling back to CPU.\")"
+  105659    ],
+
+  105664     false,
+  105665:    "print(f\"[WARN] Failed to select CUDA device {device_id}: {err}. Falling back to CPU.\")"
+  105666    ],
+
+  145459     false,
+  145460:    "assert second[\"run_status\"] == \"FAILED\""
+  145461    ],
+
+evidence\cpd_v1_before_upstream_2026-11-24.json:
+  15      "passed": 7,
+  16:     "failed": 10,
+  17      "note": "Against the current upstream producer these probes must fail. Failures record observed producer behaviour; they do not modify the producer."
+
+pks_research_index\pks_capture_content_index.json:
+  5    "succeeded": 34,
+  6:   "failed": 2,
+  7    "captures": [
+
+pks_research_index\pks_capture_fetch_log.csv:
+  21  20,http://www.pks.or.at:80/w_patents.html,20100727111443,https://web.archive.org/web/20100727111443id_/http://www.pks.or.at:80/w_patents.html,200,text/html,7287,7287,385c3e9900ebf911e2381704642ef81c245f03e94b9800679e02aa57d298f241,https://web.archive.org/web/20100727111443id_/http://www.pks.or.at:80/w_patents.html,True,
+  22: 21,http://www.pks.or.at:80/w_patents.html,20161001000105,https://web.archive.org/web/20161001000105id_/http://www.pks.or.at:80/w_patents.html,000,,0,19137,afc8dad36483cc67a9144160d1f7b40fb3022e8ee7b0c4cd6c7ea27bee0c5174,https://web.archive.org/web/20161001000105id_/http://www.pks.or.at:80/w_patents.html,False,curl: (28) Failed to connect to web.archive.org:443 after 21081 ms: Could not connect to server
+  23: 22,http://www.pks.or.at/w.schauberger_e.html,20070820181211,https://web.archive.org/web/20070820181211id_/http://www.pks.or.at/w.schauberger_e.html,000,,0,0,,https://web.archive.org/web/20070820181211id_/http://www.pks.or.at/w.schauberger_e.html,False,curl: (28) Failed to connect to web.archive.org:443 after 21071 ms: Could not connect to server
+  24  23,http://www.pks.or.at/w.schauberger_e.html,20100324235812,https://web.archive.org/web/20100324235812id_/http://www.pks.or.at/w.schauberger_e.html,200,text/html,7619,7619,7047b7eb90cdf58ff30136badde8ef1365e79b56cf43368cd3efd7039b20c9d6,https://web.archive.org/web/20100324235812id_/http://www.pks.or.at/w.schauberger_e.html,True,
+
+pks_research_index\pks_reconstruction_report.md:
+  2  
+  3: **Date:** 2026-11-22  |  **Pilot:** 32 distinct archived bodies from 11 URLs  |  attempted 36, succeeded 34, failed 2
+  4  
+
+pks_research_index\pks_vortex_d3_remediation_v3_2026-11-22.md:
+  25  | `no_opposite_winding` | 0 |
+  26: | `refinement_failed` | 0 |
+  27  | `start_not_interior` | 0 |
+  28  
+  29: **`domain_exit` is the only failure mode.** No direction ever failed to find an
+  30: opposite-classification loop, and no refinement ever failed to converge.
+  31  
+
+  47  
+  48: The **angular scan** settles it: the failed angles are exactly those pointing at the
+  49  nearest domain edge.
+  50  
+  51: | profile | failed angles | pointing |
+  52  |---|---|---|
+
+pks_research_index\pks_vortex_gate1_d3_2026-11-22.md:
+  17  
+  18: The first version of the reference used the **global** density minimum. That failed
+  19  exactly like the old corner detector: for a regularised vortex in a Gaussian envelope
+
+pks_research_index\quantum_vortex_d3_remediation_v3.json:
+  12      "no_opposite_winding",
+  13:     "refinement_failed"
+  14    ],
+
+schauberger_sources_2026-11-22\pks_ei-kurve_BLOCKED_js_challenge.html:
+  146    <script nonce="PTh4Dw/Sjm2V5jHVQlVwRg==">
+  147: ⟪ 3795 characters skipped ⟫)+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+!![]+!![])),P='wsidchk',a='pdata',z='https%3A%2F%2Fpks.or.at%2Fwp-content%2Fuploads%2FBerechnung_Ei-Kurve.pdf',l='/z0f76a1d14fd21a8fb5fd0d03e0fdc3d3cedae52f',S='failedChecks',r=Object[I(a0k.a)](a0X)[I(0x7c)](([W,E])=>{try{return E()?W:null;}catch(K){return null;}})['filter'](W=>W!==null),m=r[I(0x83)]>0x0;if(m){var V=new URLSearchParams();V[I(0x97)]('id',I(0x74)+I(a0k.z)+I(a0k.l)+'9e'),V[I(0x97)]('ts','1795322550'),V[I(0x97)](P,j+H),V[I(0x97)](a,z),V[I(a0k.S)](I(0x73),'0'),r[I(a0k.r)](W=>V['append'](S,W));var t=new XMLHttpRequest();t[I(0x9f)]('GET',l+'?'+V[I(0x93)]()),t[I(a0k.m)](null);}else u['id']='pzugrqadqx5b',u[I(a0k.V)]=I(0x6d)+I(0x81),u[I(0xa3)]=I(0x8d),u[I(a0k.t)]=l,J['id']='u5vivfas8phd',J[I(a0k.W)]=P,J['value']=j+H,J[I(0x96)]=I(a0k.E),X['name']='id',X[I(0x7b)]=I(a0k.K)+I(a0k.o)+I(a0k.e)+'c7',X['type']=I(0x68),N[I(0x72)]='ts',N[I(0x7b)]='1795322550',N['type']='hidden',B['id']='erofx7c6aepz',B['name']=a,B[I(0x7b)]=z,B[I(a0k.x)]='hidden',q['name']=I(0x73),q[I(a0k.Z)]='0',q[I(a0k.M)]=I(a0k.R),u[I(a0k.f)+'d'](J),u[I(a0k.f)+'d'](B),u[I(a0k.f)+'d'](X),u['appendChil'+'d'](N),u[I(a0k.Y)+'d'](q),b[I(0x84)+'d'](u),u[I(0x8f)]();},0x3e8);},![]);
+  148    </script>
+
+schauberger_sources_2026-11-22\pks_ei-kurve_retry_BLOCKED_js_challenge.html:
+  146    <script nonce="uqOjZKB6V0jec/Mf3KhsgQ==">
+  147: ⟪ 3715 characters skipped ⟫[]+!![]+!![]+!![]+!![]+!![]+[])+(+!+[]+!![]+!![])),P='wsidchk',a='pdata',z='https%3A%2F%2Fpks.or.at%2Fwp-content%2Fuploads%2FBerechnung_Ei-Kurve.pdf',l='/z0f76a1d14fd21a8fb5fd0d03e0fdc3d3cedae52f',S='failedChecks',r=Object[I(a0k.a)](a0X)[I(0x7c)](([W,E])=>{try{return E()?W:null;}catch(K){return null;}})['filter'](W=>W!==null),m=r[I(0x83)]>0x0;if(m){var V=new URLSearchParams();V[I(0x97)]('id',I(0x74)+I(a0k.z)+I(a0k.l)+'9e'),V[I(0x97)]('ts','1795322599'),V[I(0x97)](P,j+H),V[I(0x97)](a,z),V[I(a0k.S)](I(0x73),'0'),r[I(a0k.r)](W=>V['append'](S,W));var t=new XMLHttpRequest();t[I(0x9f)]('GET',l+'?'+V[I(0x93)]()),t[I(a0k.m)](null);}else u['id']='pzugrqadqx5b',u[I(a0k.V)]=I(0x6d)+I(0x81),u[I(0xa3)]=I(0x8d),u[I(a0k.t)]=l,J['id']='u5vivfas8phd',J[I(a0k.W)]=P,J['value']=j+H,J[I(0x96)]=I(a0k.E),X['name']='id',X[I(0x7b)]=I(a0k.K)+I(a0k.o)+I(a0k.e)+'c7',X['type']=I(0x68),N[I(0x72)]='ts',N[I(0x7b)]='1795322599',N['type']='hidden',B['id']='erofx7c6aepz',B['name']=a,B[I(0x7b)]=z,B[I(a0k.x)]='hidden',q['name']=I(0x73),q[I(a0k.Z)]='0',q[I(a0k.M)]=I(a0k.R),u[I(a0k.f)+'d'](J),u[I(a0k.f)+'d'](B),u[I(a0k.f)+'d'](X),u['appendChil'+'d'](N),u[I(a0k.Y)+'d'](q),b[I(0x84)+'d'](u),u[I(0x8f)]();},0x3e8);},![]);
+  148    </script>
+
+schauberger_sources_2026-11-22\pks_patents_BLOCKED_js_challenge.html:
+  146    <script nonce="fl6ZGsyJMY9dpd0NQ8Tweg==">
+  147: ⟪ 3648 characters skipped ⟫+!![]+[])+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+!![])+(+!+[]+!![]+!![]+[])+(+![])),P='wsidchk',a='pdata',z='https%3A%2F%2Fpks.or.at%2Fen%2Fpatents%2F',l='/z0f76a1d14fd21a8fb5fd0d03e0fdc3d3cedae52f',S='failedChecks',r=Object[I(a0k.a)](a0X)[I(0x7c)](([W,E])=>{try{return E()?W:null;}catch(K){return null;}})['filter'](W=>W!==null),m=r[I(0x83)]>0x0;if(m){var V=new URLSearchParams();V[I(0x97)]('id',I(0x74)+I(a0k.z)+I(a0k.l)+'9e'),V[I(0x97)]('ts','1795322561'),V[I(0x97)](P,j+H),V[I(0x97)](a,z),V[I(a0k.S)](I(0x73),'0'),r[I(a0k.r)](W=>V['append'](S,W));var t=new XMLHttpRequest();t[I(0x9f)]('GET',l+'?'+V[I(0x93)]()),t[I(a0k.m)](null);}else u['id']='pzugrqadqx5b',u[I(a0k.V)]=I(0x6d)+I(0x81),u[I(0xa3)]=I(0x8d),u[I(a0k.t)]=l,J['id']='u5vivfas8phd',J[I(a0k.W)]=P,J['value']=j+H,J[I(0x96)]=I(a0k.E),X['name']='id',X[I(0x7b)]=I(a0k.K)+I(a0k.o)+I(a0k.e)+'c7',X['type']=I(0x68),N[I(0x72)]='ts',N[I(0x7b)]='1795322561',N['type']='hidden',B['id']='erofx7c6aepz',B['name']=a,B[I(0x7b)]=z,B[I(a0k.x)]='hidden',q['name']=I(0x73),q[I(a0k.Z)]='0',q[I(a0k.M)]=I(a0k.R),u[I(a0k.f)+'d'](J),u[I(a0k.f)+'d'](B),u[I(a0k.f)+'d'](X),u['appendChil'+'d'](N),u[I(a0k.Y)+'d'](q),b[I(0x84)+'d'](u),u[I(0x8f)]();},0x3e8);},![]);
+  148    </script>
+
+schauberger_sources_2026-11-22\pks_viktor_BLOCKED_js_challenge.html:
+  146    <script nonce="CRoni+9aq/r0/w/50wcE8g==">
+  147: ⟪ 3674 characters skipped ⟫+[])+(+!+[]+!![]+!![])+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+[])+(+![])),P='wsidchk',a='pdata',z='https%3A%2F%2Fpks.or.at%2Fen%2Fviktorschauberger%2F',l='/z0f76a1d14fd21a8fb5fd0d03e0fdc3d3cedae52f',S='failedChecks',r=Object[I(a0k.a)](a0X)[I(0x7c)](([W,E])=>{try{return E()?W:null;}catch(K){return null;}})['filter'](W=>W!==null),m=r[I(0x83)]>0x0;if(m){var V=new URLSearchParams();V[I(0x97)]('id',I(0x74)+I(a0k.z)+I(a0k.l)+'9e'),V[I(0x97)]('ts','1795322559'),V[I(0x97)](P,j+H),V[I(0x97)](a,z),V[I(a0k.S)](I(0x73),'0'),r[I(a0k.r)](W=>V['append'](S,W));var t=new XMLHttpRequest();t[I(0x9f)]('GET',l+'?'+V[I(0x93)]()),t[I(a0k.m)](null);}else u['id']='pzugrqadqx5b',u[I(a0k.V)]=I(0x6d)+I(0x81),u[I(0xa3)]=I(0x8d),u[I(a0k.t)]=l,J['id']='u5vivfas8phd',J[I(a0k.W)]=P,J['value']=j+H,J[I(0x96)]=I(a0k.E),X['name']='id',X[I(0x7b)]=I(a0k.K)+I(a0k.o)+I(a0k.e)+'c7',X['type']=I(0x68),N[I(0x72)]='ts',N[I(0x7b)]='1795322559',N['type']='hidden',B['id']='erofx7c6aepz',B['name']=a,B[I(0x7b)]=z,B[I(a0k.x)]='hidden',q['name']=I(0x73),q[I(a0k.Z)]='0',q[I(a0k.M)]=I(a0k.R),u[I(a0k.f)+'d'](J),u[I(a0k.f)+'d'](B),u[I(a0k.f)+'d'](X),u['appendChil'+'d'](N),u[I(a0k.Y)+'d'](q),b[I(0x84)+'d'](u),u[I(0x8f)]();},0x3e8);},![]);
+  148    </script>
+
+schauberger_sources_2026-11-22\pks_walter_BLOCKED_js_challenge.html:
+  146    <script nonce="soy2vBPmbj8mJGPIVLZH0Q==">
+  147: ⟪ 3795 characters skipped ⟫![]+!![]+!![]+!![]+[])+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+!![]+!![])),P='wsidchk',a='pdata',z='https%3A%2F%2Fpks.or.at%2Fen%2Fwalterschauberger%2F',l='/z0f76a1d14fd21a8fb5fd0d03e0fdc3d3cedae52f',S='failedChecks',r=Object[I(a0k.a)](a0X)[I(0x7c)](([W,E])=>{try{return E()?W:null;}catch(K){return null;}})['filter'](W=>W!==null),m=r[I(0x83)]>0x0;if(m){var V=new URLSearchParams();V[I(0x97)]('id',I(0x74)+I(a0k.z)+I(a0k.l)+'9e'),V[I(0x97)]('ts','1795322560'),V[I(0x97)](P,j+H),V[I(0x97)](a,z),V[I(a0k.S)](I(0x73),'0'),r[I(a0k.r)](W=>V['append'](S,W));var t=new XMLHttpRequest();t[I(0x9f)]('GET',l+'?'+V[I(0x93)]()),t[I(a0k.m)](null);}else u['id']='pzugrqadqx5b',u[I(a0k.V)]=I(0x6d)+I(0x81),u[I(0xa3)]=I(0x8d),u[I(a0k.t)]=l,J['id']='u5vivfas8phd',J[I(a0k.W)]=P,J['value']=j+H,J[I(0x96)]=I(a0k.E),X['name']='id',X[I(0x7b)]=I(a0k.K)+I(a0k.o)+I(a0k.e)+'c7',X['type']=I(0x68),N[I(0x72)]='ts',N[I(0x7b)]='1795322560',N['type']='hidden',B['id']='erofx7c6aepz',B['name']=a,B[I(0x7b)]=z,B[I(a0k.x)]='hidden',q['name']=I(0x73),q[I(a0k.Z)]='0',q[I(a0k.M)]=I(a0k.R),u[I(a0k.f)+'d'](J),u[I(a0k.f)+'d'](B),u[I(a0k.f)+'d'](X),u['appendChil'+'d'](N),u[I(a0k.Y)+'d'](q),b[I(0x84)+'d'](u),u[I(0x8f)]();},0x3e8);},![]);
+  148    </script>

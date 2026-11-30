@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-11-27T03:17:30.240238Z",
+  "pid": 44124,
+  "python_executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+  "n_blocks": 30,
+  "idle_gap_seconds": 2.0,
+  "random_seed": 42,
+  "gpu_telemetry_available": true,
+  "system": {
+    "error": "psutil not available",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+  },
+  "ac_power": {
+    "ac_power": null,
+    "battery_status": null,
+    "note": "Could not determine AC status"
+  },
+  "cupy_version": "14.2.0",
+  "cuda_runtime": "unknown",
+  "driver_version": null
+}

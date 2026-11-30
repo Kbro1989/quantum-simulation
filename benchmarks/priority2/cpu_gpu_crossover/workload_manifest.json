@@ -1,0 +1,30 @@
+{
+  "workloads": [
+    {
+      "size": 32,
+      "steps": 10
+    },
+    {
+      "size": 64,
+      "steps": 10
+    },
+    {
+      "size": 96,
+      "steps": 10
+    }
+  ],
+  "n_blocks_per_workload": 30,
+  "dt": 0.02,
+  "barrier": {
+    "type": "Gaussian3DBarrier",
+    "V0": 4.0,
+    "width": 2.0
+  },
+  "initial_wavefunction": {
+    "type": "gaussian",
+    "x0": -3.0,
+    "k0_x": 1.5,
+    "sigma": 1.0
+  },
+  "timestamp": "2026-11-27T03:13:03Z"
+}

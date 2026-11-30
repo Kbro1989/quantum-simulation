@@ -1,0 +1,122 @@
+[
+  {
+    "gate": "L1",
+    "artifact": "benchmarks\\results_g9i_32_64_96.json",
+    "exists": true,
+    "size_bytes": 2438
+  },
+  {
+    "gate": "L1",
+    "artifact": "benchmarks\\results_g9k_reconciliation.md",
+    "exists": true,
+    "size_bytes": 3971
+  },
+  {
+    "gate": "L2",
+    "N": 32,
+    "method": "kernel_only",
+    "mean_s": 0.005019,
+    "stdev_s": 0.002428,
+    "cv_pct": 48.37,
+    "median_s": 0.003469,
+    "n_samples": 20
+  },
+  {
+    "gate": "L2",
+    "N": 64,
+    "method": "kernel_only",
+    "mean_s": 0.173909,
+    "stdev_s": 0.033718,
+    "cv_pct": 19.39,
+    "median_s": 0.183231,
+    "n_samples": 20
+  },
+  {
+    "gate": "L2",
+    "N": 96,
+    "method": "kernel_only",
+    "mean_s": 0.572924,
+    "stdev_s": 0.048186,
+    "cv_pct": 8.41,
+    "median_s": 0.595981,
+    "n_samples": 20
+  },
+  {
+    "gate": "L3",
+    "e2e_cpu_s": 1.189464,
+    "e2e_gpu_s": 0.729623,
+    "h2d_s": 0.00145,
+    "d2h_s": 0.009336,
+    "transfer_bytes": 14155776,
+    "transfer_mb": 14.1558,
+    "kernel_only_gb_s": 0
+  },
+  {
+    "gate": "L3",
+    "cpu_e2e_s": 1.189464,
+    "gpu_e2e_s": 0.729623,
+    "overhead_s": 0.459841,
+    "improvement_pct": 38.66
+  },
+  {
+    "gate": "L4",
+    "info": "    def _step_gpu_internal(self, psi_gpu):\n        \"\"\"Internal GPU propagation step on CuPy array.\"\"\"\n        psi_gpu *= self.U_V\n        psi_k = cp_fftn(psi_gpu)\n        psi_k *= self.U_T\n        psi_gpu = cp_ifftn(psi_k)\n        psi_gpu *= self.U_V\n\n        if self.renormalize_interval > 0 and self._step_count % self.renormalize_interval == 0:\n            norm = cp.sqrt(cp.sum(cp.abs(psi_gpu)**2) * self.grid.dx * self.grid.dy * self.grid.dz)\n            if norm > 0:\n                psi_gpu /= "
+  },
+  {
+    "gate": "L5",
+    "gpu_specs": {
+      "device_name": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "memory_mb": 6441.926656,
+      "memory_clock_mhz": 5501000,
+      "memory_bus_width": 96,
+      "compute_capability": "8.6",
+      "max_threads_per_block": 1024,
+      "multi_processor_count": 20,
+      "shared_mem_per_block": 49152,
+      "l2_cache_mb": 1.572864,
+      "async_engine_count": 1,
+      "single_to_double_ratio": 64
+    }
+  },
+  {
+    "gate": "L6",
+    "same_grid": true,
+    "same_potential": true,
+    "same_initial_conditions": true,
+    "cpu_backend": "SplitStep3DSolver (numpy/scipy)",
+    "gpu_backend": "SplitStep3DGPU (CuPy/FFT)",
+    "dt": 0.02,
+    "steps": 10,
+    "workload_equivalent": true
+  },
+  {
+    "gate": "L7",
+    "speedups": [
+      {
+        "N": 32,
+        "cpu_s": 0.04713759996229783,
+        "gpu_s": 0.02103439997881651,
+        "speedup": 2.24
+      },
+      {
+        "N": 64,
+        "cpu_s": 0.19886459998087958,
+        "gpu_s": 0.20684539998183027,
+        "speedup": 0.96
+      },
+      {
+        "N": 96,
+        "cpu_s": 1.1885330000077374,
+        "gpu_s": 0.6962124000419863,
+        "speedup": 1.71
+      }
+    ]
+  },
+  {
+    "gate": "L8",
+    "bottleneck_analysis": "N=32: GPU kernel execution is primary; transfer overhead small relative.",
+    "N=64_note": "GPU timing has high variance (73.8% CV); likely FFT plan warm-up + clock transitions.",
+    "N=96_note": "GPU timing unstable; memory transfer + kernel execution both contribute.",
+    "recommendation": "Increase sample sizes; use GPU clocks + utilization probes to isolate cause."
+  }
+]

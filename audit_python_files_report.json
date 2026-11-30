@@ -1,0 +1,278 @@
+{
+ "repo": "quantum-simulation-cpd-audit-2026-11-20",
+ "total_python": 189,
+ "syntax_bad": 0,
+ "excluded_dirs": [
+  ".git",
+  ".venv_p3_audit",
+  ".venv_p3_cu12_runtime",
+  "__pycache__",
+  "node_modules",
+  "p3_isolated_env"
+ ],
+ "classification": {
+  "quantumlab-core": 121,
+  "gpu-system-call": 36,
+  "stdlib-app": 27,
+  "thirdparty-app": 5
+ },
+ "gpu_related": [
+  {
+   "path": "benchmarks\\g9l_measurement.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "benchmarks\\gpu_split_operator.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "benchmarks\\perf_comparison.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "benchmarks\\priority2\\clock_state\\run_experiment_c.py",
+   "markers": [
+    "nvidia",
+    "cupy"
+   ]
+  },
+  {
+   "path": "benchmarks\\priority2\\cpu_gpu_crossover\\run_experiment_b.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "benchmarks\\priority2\\p2_profiling_harness.py",
+   "markers": [
+    "nvidia",
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "benchmarks\\priority2\\warmup_characterization\\run_experiment_a.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "benchmarks\\reconciliation_env_probe.py",
+   "markers": [
+    "nvidia",
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "cpd_chain_index_2026-11-22.py",
+   "markers": [
+    "nvidia"
+   ]
+  },
+  {
+   "path": "cpd_domain27_index_repair_verify_2026-11-22.py",
+   "markers": [
+    "nvidia"
+   ]
+  },
+  {
+   "path": "cpd_independent_recomputation.py",
+   "markers": [
+    "cupy"
+   ]
+  },
+  {
+   "path": "cpd_quantum_3d_asset_suite.py",
+   "markers": [
+    "cupy"
+   ]
+  },
+  {
+   "path": "cpd_stage1_test_cpd_v1_gpu.py",
+   "markers": [
+    "cupy"
+   ]
+  },
+  {
+   "path": "nvidia_validation\\domain19_cuda_residency\\g0_domain19_probe.py",
+   "markers": [
+    "nvidia",
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "nvidia_validation\\domain20_fft_performance\\domain20_fft_performance.py",
+   "markers": [
+    "nvidia",
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "nvidia_validation\\domain21_precision_zero_floor\\domain21_precision_zero_floor.py",
+   "markers": [
+    "nvidia",
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "nvidia_validation\\domain22_memory_scaling\\domain22_memory_scaling.py",
+   "markers": [
+    "nvidia",
+    "cuda",
+    "cupy",
+    "nvml"
+   ]
+  },
+  {
+   "path": "nvidia_validation\\domain23_power_thermal\\domain23_power_thermal.py",
+   "markers": [
+    "nvidia",
+    "cuda",
+    "cupy",
+    "nvml"
+   ]
+  },
+  {
+   "path": "nvidia_validation\\domain24_architecture_comparison\\domain24_architecture_comparison.py",
+   "markers": [
+    "nvidia",
+    "cupy",
+    "nvml"
+   ]
+  },
+  {
+   "path": "nvidia_validation\\domain27_zero_floor\\generate_validation_artifacts.py",
+   "markers": [
+    "nvidia"
+   ]
+  },
+  {
+   "path": "nvidia_validation\\domain27_zero_floor\\physics_integration.py",
+   "markers": [
+    "nvidia",
+    "cupy"
+   ]
+  },
+  {
+   "path": "nvidia_validation\\domain27_zero_floor\\zero_floor_classification.py",
+   "markers": [
+    "nvidia",
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "nvidia_validation\\nvml_diagnostic.py",
+   "markers": [
+    "cupy",
+    "nvml"
+   ]
+  },
+  {
+   "path": "p3_cu12_runtime_probe.py",
+   "markers": [
+    "nvidia",
+    "cuda",
+    "cupy",
+    "cublas"
+   ]
+  },
+  {
+   "path": "p3_probe_cuda.py",
+   "markers": [
+    "nvidia",
+    "cuda",
+    "cupy",
+    "cublas"
+   ]
+  },
+  {
+   "path": "probes\\probe_11_cpu_gpu.py",
+   "markers": [
+    "cupy"
+   ]
+  },
+  {
+   "path": "probes\\probe_13_performance.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "quantumlab\\solvers\\backends.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "quantumlab\\solvers\\split_operator.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "quantumlab\\solvers\\split_step_3d_gpu.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "scripts\\domain27_ieee754_reference.py",
+   "markers": [
+    "cupy"
+   ]
+  },
+  {
+   "path": "test_runner_fix.py",
+   "markers": [
+    "cupy"
+   ]
+  },
+  {
+   "path": "test_solver2.py",
+   "markers": [
+    "cupy"
+   ]
+  },
+  {
+   "path": "tests\\test_3d_gpu_solver.py",
+   "markers": [
+    "cupy"
+   ]
+  },
+  {
+   "path": "tests\\test_backends.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  },
+  {
+   "path": "tests\\test_benchmark_failure_handling.py",
+   "markers": [
+    "cuda",
+    "cupy"
+   ]
+  }
+ ],
+ "cpu_only_count": 153
+}

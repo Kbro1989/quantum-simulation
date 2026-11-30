@@ -1,0 +1,63 @@
+{
+  "contract": "quantumlab_environment_contract.json",
+  "generated_at": null,
+  "verified_at": "2026-11-28T06:05:00Z",
+  "python_version": null,
+  "operations": [
+    {
+      "operation": "cpu-grid-setup",
+      "device": "CPU (scipy-cpu)",
+      "status": "not_run",
+      "note": "CPU-only operations require separate verifier"
+    },
+    {
+      "operation": "cpu-wavefunction",
+      "device": "CPU (scipy-cpu)",
+      "status": "not_run",
+      "note": "CPU-only operations require separate verifier"
+    },
+    {
+      "operation": "gpu-wavefunction",
+      "device": "GPU",
+      "venv": "Scripts",
+      "status": "failed",
+      "note": "line 2637, in cupy._core.core.compile_with_cache\n  File \"cupy/_core/core.pyx\", line 2599, in cupy._core.core.assemble_cupy_compiler_options\nRuntimeError: Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.\n"
+    },
+    {
+      "operation": "gpu-wavefunction",
+      "device": "GPU",
+      "venv": "Scripts",
+      "status": "verified",
+      "note": "GPU kernel executed, transfer back OK"
+    },
+    {
+      "operation": "gpu-cupy-load",
+      "device": "GPU",
+      "venv": "Scripts",
+      "status": "failed",
+      "note": "line 2637, in cupy._core.core.compile_with_cache\n  File \"cupy/_core/core.pyx\", line 2599, in cupy._core.core.assemble_cupy_compiler_options\nRuntimeError: Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.\n"
+    },
+    {
+      "operation": "gpu-cupy-load",
+      "device": "GPU",
+      "venv": "Scripts",
+      "status": "verified",
+      "note": "GPU kernel executed, transfer back OK"
+    },
+    {
+      "operation": "image-output",
+      "device": "CPU",
+      "status": "not_run",
+      "note": "CPU-only operations require separate verifier"
+    }
+  ],
+  "host": {
+    "os": "Windows",
+    "architecture": "AMD64"
+  },
+  "summary": {
+    "total": 7,
+    "verified": 2,
+    "failed": 2
+  }
+}

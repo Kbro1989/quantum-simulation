@@ -1,0 +1,35 @@
+{
+  "workloads": [
+    {
+      "size": 32,
+      "steps": 10
+    },
+    {
+      "size": 64,
+      "steps": 10
+    },
+    {
+      "size": 96,
+      "steps": 10
+    }
+  ],
+  "n_blocks_per_workload": 30,
+  "idle_gap_seconds": 2.0,
+  "dt": 0.02,
+  "barrier": {
+    "type": "Gaussian3DBarrier",
+    "V0": 4.0,
+    "width": 2.0
+  },
+  "initial_wavefunction": {
+    "type": "gaussian",
+    "x0": -3.0,
+    "k0_x": 1.5,
+    "sigma": 1.0
+  },
+  "conditions": {
+    "A": "idle_gap_between_trials",
+    "B": "consecutive_no_idle"
+  },
+  "timestamp": "2026-11-27T03:21:33.112220Z"
+}

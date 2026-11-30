@@ -1,0 +1,157 @@
+{
+  "cwd": "C:\\Users\\krist",
+  "python_executable": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "sys_prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+  "sys_base_prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+  "enable_user_site": true,
+  "pythonnousersite_env": null,
+  "sys_path": [
+    "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\priority3",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\\python311.zip",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\\DLLs",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\\Lib",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+    "C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages",
+    "__editable__.quantumlab-1.3.0.finder.__path_hook__",
+    "__editable__.shap_e-0.0.0.finder.__path_hook__",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\\Lib\\site-packages"
+  ],
+  "quantumlab_origin": {
+    "ok": true,
+    "result": {
+      "version": "1.3.0",
+      "dist_version": "1.3.0",
+      "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main\\quantumlab\\__init__.py",
+      "points_to_audit_repo": false,
+      "points_to_production_repo": true,
+      "direct_url": {
+        "dir_info": {
+          "editable": true
+        },
+        "url": "file:///C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main"
+      }
+    }
+  },
+  "distributions": {
+    "cupy": null,
+    "cupy-cuda12x": null,
+    "cupy-cuda13x": "14.2.0",
+    "cuda-pathfinder": "1.9.1",
+    "cuda-toolkit": "13.5.0",
+    "nvidia-cuda-runtime": "13.5.37",
+    "nvidia-cuda-nvrtc": "13.5.37",
+    "nvidia-cufft": "12.5.0.14",
+    "nvidia-nvjitlink": "13.5.37",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3",
+    "pytest": "9.2.0"
+  },
+  "cupy_detection": {
+    "ok": true,
+    "result": {
+      "cupy_version": "14.2.0",
+      "cupy_file": "C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\cupy\\__init__.py",
+      "device_count": 1,
+      "device_name": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "compute_capability": "8.6",
+      "driver_version": 13020,
+      "runtime_version": 13020,
+      "cuda_path": "C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\nvidia\\cu13"
+    }
+  },
+  "cuda_dynamic_libs": {
+    "ok": true,
+    "result": {
+      "cudart": {
+        "ok": true,
+        "abs_path": "C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\nvidia\\cu13\\bin\\x86_64\\cudart64_13.dll",
+        "found_via": "site-packages",
+        "exists": true
+      },
+      "nvrtc": {
+        "ok": true,
+        "abs_path": "C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\nvidia\\cu13\\bin\\x86_64\\nvrtc64_130_0.dll",
+        "found_via": "site-packages",
+        "exists": true
+      },
+      "cufft": {
+        "ok": true,
+        "abs_path": "C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\nvidia\\cu13\\bin\\x86_64\\cufft64_12.dll",
+        "found_via": "site-packages",
+        "exists": true
+      },
+      "cublas": {
+        "ok": false,
+        "error_type": "DynamicLibNotFoundError",
+        "error": "Failure finding \"known cublasLt DLL\": No such file: known cublasLt DLL, No such file: known cublasLt DLL\n  listdir(\"C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\nvidia\\cu13\\bin\\x86_64\"):\n    cudart64_13.dll\n    cufft64_12.dll\n    cufftw64_12.dll\n    curand64_10.dll\n    nvJitLink_130_0.dll\n    nvrtc-builtins64_135.dll\n    nvrtc64_130_0.dll"
+      },
+      "nvjitlink": {
+        "ok": false,
+        "error_type": "DynamicLibUnknownError",
+        "error": "Unknown library name: 'nvjitlink'. Known names: ['cublas', 'cublasLt', 'cublasmp', 'cuda', 'cudart', 'cudensitymat', 'cudla', 'cudnn', 'cudss', 'cufft', 'cufftMp', 'cufftw', 'cufile', 'cupauliprop', 'cupti', 'curand', 'cusolver', 'cusolverMg', 'cusolverMp', 'cusparse', 'cusparseLt', 'custabilizer', 'custatevec', 'cutensor', 'cutensorMg', 'cutensorMp', 'cutensornet', 'mathdx', 'nccl', 'nppc', 'nppial', 'nppicc', 'nppidei', 'nppif', 'nppig', 'nppim', 'nppist', 'nppisu', 'nppitc', 'npps', 'nvJitLink', 'nvblas', 'nvcudla', 'nvfatbin', 'nvjpeg', 'nvml', 'nvpl_fftw', 'nvrtc', 'nvshmem_host', 'nvvm']"
+      }
+    }
+  },
+  "basic_gpu_array_ops": {
+    "ok": true,
+    "result": {
+      "type_a": "<class 'cupy.ndarray'>",
+      "is_ndarray_gpu": true,
+      "result": [
+        3.0,
+        5.0,
+        7.0,
+        9.0
+      ]
+    }
+  },
+  "nvrtc_jit_rawkernel": {
+    "ok": true,
+    "result": {
+      "nvrtc_version": [
+        13,
+        5
+      ],
+      "kernel_result_first4": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "cufft_execution": {
+    "ok": true,
+    "result": {
+      "cupy_fft_is_gpu": true,
+      "cupyx_fft_is_gpu": true,
+      "max_diff_vs_numpy": 0.0
+    }
+  },
+  "quantumlab_gpu_execution": {
+    "ok": true,
+    "result": {
+      "cupy_available": true,
+      "get_backend_auto_name": "cupy",
+      "get_backend_cupy_name": "cupy",
+      "split_operator_backend": "cupy",
+      "split_operator_rel_err": 1.0582919773327977e-15,
+      "split_step_3d_gpu_backend": "cupy",
+      "split_step_3d_gpu_is_cupy": true,
+      "split_step_3d_gpu_rel_err": 1.0582919773327977e-15
+    }
+  },
+  "perf_comparison_probe": {
+    "ok": true,
+    "result": {
+      "state": "ok",
+      "reason": "ok",
+      "device": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "cuda": "13020",
+      "cupy": "14.2.0"
+    }
+  }
+}

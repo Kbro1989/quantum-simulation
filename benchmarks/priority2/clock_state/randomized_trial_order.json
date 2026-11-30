@@ -1,0 +1,722 @@
+[
+  {
+    "grid_size": 32,
+    "block": 0,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 1,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 2,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 3,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 4,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 5,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 6,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 7,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 8,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 9,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 10,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 11,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 12,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 13,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 14,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 15,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 16,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 17,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 18,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 19,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 20,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 21,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 22,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 23,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 24,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 25,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 26,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 27,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 28,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 32,
+    "block": 29,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 0,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 1,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 2,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 3,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 4,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 5,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 6,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 7,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 8,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 9,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 10,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 11,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 12,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 13,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 14,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 15,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 16,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 17,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 18,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 19,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 20,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 21,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 22,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 23,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 24,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 25,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 26,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 27,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 28,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 64,
+    "block": 29,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 0,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 1,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 2,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 3,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 4,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 5,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 6,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 7,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 8,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 9,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 10,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 11,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 12,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 13,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 14,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 15,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 16,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 17,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 18,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 19,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 20,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 21,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 22,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 23,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 24,
+    "order": [
+      "B",
+      "A"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 25,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 26,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 27,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 28,
+    "order": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "grid_size": 96,
+    "block": 29,
+    "order": [
+      "B",
+      "A"
+    ]
+  }
+]

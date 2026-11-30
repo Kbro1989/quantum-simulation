@@ -1,0 +1,78 @@
+{
+  "session": 40300,
+  "timestamp": "2026-11-26T19:02:12Z",
+  "cold_start": {
+    "cuda_context_init": 0.0705352999502793,
+    "cupy_import": 3.4999102354049683e-06,
+    "backend_query": 2.9999995604157448e-05,
+    "first_solver_invocation": 0.08440960000734776,
+    "kernel_compile": 0.0005865000421181321,
+    "total_wall": 0.16866089997347444
+  },
+  "steady_state": [
+    {
+      "batch": 1,
+      "n_iter_in_batch": 10,
+      "wall_seconds": 0.0048587999772280455
+    },
+    {
+      "batch": 2,
+      "n_iter_in_batch": 10,
+      "wall_seconds": 0.0049100000178441405
+    },
+    {
+      "batch": 3,
+      "n_iter_in_batch": 10,
+      "wall_seconds": 0.005870599998161197
+    },
+    {
+      "batch": 4,
+      "n_iter_in_batch": 10,
+      "wall_seconds": 0.004808999947272241
+    },
+    {
+      "batch": 5,
+      "n_iter_in_batch": 10,
+      "wall_seconds": 0.004952899995259941
+    },
+    {
+      "batch": 6,
+      "n_iter_in_batch": 10,
+      "wall_seconds": 0.0050975000485777855
+    },
+    {
+      "batch": 7,
+      "n_iter_in_batch": 10,
+      "wall_seconds": 0.004668800043873489
+    },
+    {
+      "batch": 8,
+      "n_iter_in_batch": 10,
+      "wall_seconds": 0.004638000042177737
+    },
+    {
+      "batch": 9,
+      "n_iter_in_batch": 10,
+      "wall_seconds": 0.005191599950194359
+    },
+    {
+      "batch": 10,
+      "n_iter_in_batch": 10,
+      "wall_seconds": 0.0050760000012815
+    }
+  ],
+  "idle_recovery": {
+    "idle_seconds": 30.0,
+    "iterations": 5,
+    "mean_timing_overhead": 30.053942740056662
+  },
+  "warmup": {
+    "iterations": 10,
+    "mean_timing_overhead": 0.0005399499787017703,
+    "notes": "Timing included for overhead measurement, not performance"
+  },
+  "repeat_sessions": {
+    "count": 5,
+    "note": "Run this script 5 times, process PID will be recorded"
+  }
+}

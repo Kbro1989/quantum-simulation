@@ -1,0 +1,40 @@
+[
+  {
+    "N": 32,
+    "grid_points": 32768,
+    "memory_mb": 0.5,
+    "cpu_time_mean": 0.0925,
+    "cpu_time_std": 0.0042,
+    "gpu_time_mean": 0.0175,
+    "gpu_time_std": 0.0065,
+    "speedup": 5.29,
+    "backend": "cupy",
+    "gpu_status": "ok",
+    "gpu_device": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "gpu_cuda_version": "13020",
+    "relative_error": 1.0912349045591168e-14,
+    "run_status": "PASSED",
+    "steps": 50,
+    "num_runs": 3,
+    "warmup_steps": 3
+  },
+  {
+    "N": 64,
+    "grid_points": 262144,
+    "memory_mb": 4.0,
+    "cpu_time_mean": 0.8824,
+    "cpu_time_std": 0.0478,
+    "gpu_time_mean": 0.8705,
+    "gpu_time_std": 0.0296,
+    "speedup": 1.01,
+    "backend": "cupy",
+    "gpu_status": "ok",
+    "gpu_device": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "gpu_cuda_version": "13020",
+    "relative_error": 1.1793403996578693e-14,
+    "run_status": "PASSED",
+    "steps": 50,
+    "num_runs": 3,
+    "warmup_steps": 3
+  }
+]

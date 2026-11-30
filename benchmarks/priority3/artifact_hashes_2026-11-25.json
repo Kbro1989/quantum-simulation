@@ -1,0 +1,192 @@
+{
+  "generated_utc": "2026-11-26T03:58:46.814521+00:00",
+  "repository_root": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20",
+  "artifact_count": 37,
+  "artifacts": [
+    {
+      "path": "benchmarks/manifest_integrity_audit_2026-11-26.json",
+      "bytes": 22587,
+      "sha256": "7bf70dc0082160a6dd9cd27859a85ead8a2c00cc9c47aea26efe157e676be71a"
+    },
+    {
+      "path": "benchmarks/manifest_integrity_v8_addendum_2026-11-25.json",
+      "bytes": 9213,
+      "sha256": "6be13661bca103bfc08254c87aadbebee622d9992f3301186d9c49007cb04482"
+    },
+    {
+      "path": "benchmarks/reconciliation_audit_report_2026-11-26.md",
+      "bytes": 15956,
+      "sha256": "3020905f00e137b0cf0c6c0c7de1dd5e7e527b58563325fb8c686fe30d74f287"
+    },
+    {
+      "path": "benchmarks/reconciliation_audit_report_2026-11-26.provenance.json",
+      "bytes": 2455,
+      "sha256": "e14582f29b91874a0556a8f2044f5f692164fa72bdd3784f7a8c973dfca083d7"
+    },
+    {
+      "path": "benchmarks/reconciliation_env_inventory_2026-11-26.json",
+      "bytes": 18070,
+      "sha256": "bcca902533676112604725d410337b62247d51ba9bd82876d06e4cf1e02f2e9f"
+    },
+    {
+      "path": "benchmarks/priority3/p3_collect_postinstall.py",
+      "bytes": 2009,
+      "sha256": "6fecd1d8bb54cc1ba01252ac290fcef9c1c433359369346388d26c7b5e8ac25b"
+    },
+    {
+      "path": "benchmarks/priority3/p3_cu12_runtime_install_report.json",
+      "bytes": 484064,
+      "sha256": "14b931b3568044284e33755f33542f5932ffec515f14331ccf17c1690d0c33e6"
+    },
+    {
+      "path": "benchmarks/priority3/p3_cu12_runtime_install_transcript.log",
+      "bytes": 58108,
+      "sha256": "7515ccf6fa5f00519acdc205226d3cde4026a70bd8c57d8d7ed9d4a94c35dbf2"
+    },
+    {
+      "path": "benchmarks/priority3/p3_cu12_runtime_postinstall_inventory.json",
+      "bytes": 8344,
+      "sha256": "5071e6fc04be0e610af20f5c7883f980c32e607c91f656655f9604a7068e6c0f"
+    },
+    {
+      "path": "benchmarks/priority3/p3_install_transcript.log",
+      "bytes": 53440,
+      "sha256": "d6c8bee351a55a05faf6e7206b4e59814e2d445f2640664c5f8e876c8833329a"
+    },
+    {
+      "path": "benchmarks/priority3/p3_pip_dryrun_report.json",
+      "bytes": 473192,
+      "sha256": "b887e76cbfad9ba2de6e9001eae978d61611c0c8c013958bfcde2aa59342ed90"
+    },
+    {
+      "path": "benchmarks/priority3/p3_pip_dryrun_transcript.log",
+      "bytes": 14784,
+      "sha256": "b8728b719c8d2de1c7bc5052a9d2045bc17f3d081f0cece0a613ce51dd40b5c7"
+    },
+    {
+      "path": "benchmarks/priority3/p3_pip_install_report.json",
+      "bytes": 473192,
+      "sha256": "b887e76cbfad9ba2de6e9001eae978d61611c0c8c013958bfcde2aa59342ed90"
+    },
+    {
+      "path": "benchmarks/priority3/p3_probe.py",
+      "bytes": 9175,
+      "sha256": "8945752d0e57233ee3e419f90d3002e50464ecf82f0afdb59a2ceb0bfefec825"
+    },
+    {
+      "path": "benchmarks/priority3/p3_probe_p2_remediated.json",
+      "bytes": 6849,
+      "sha256": "1ea376e139e758ac230e890c8cdb9060e7a9199a04922a4cf2d29e202546a5e6"
+    },
+    {
+      "path": "benchmarks/priority3/p3_probe_venv_cu12_runtime.json",
+      "bytes": 5926,
+      "sha256": "13a3d50611fe18312fc18391799744f7d2f7d80dc57157220a10edf6732c4883"
+    },
+    {
+      "path": "benchmarks/priority3/p3_probe_venv_declared.json",
+      "bytes": 13569,
+      "sha256": "a9bf0fc19b4d6d81548948556599c534f3a598adb3bb9f6e87c944932898e962"
+    },
+    {
+      "path": "benchmarks/priority3/p3_pytest_cu12_runtime.log",
+      "bytes": 37878,
+      "sha256": "bd10872a7b64243243077f8031cedbbfef0eb5ce45da296a844dfd0c8eaf543f"
+    },
+    {
+      "path": "benchmarks/priority3/p3_pytest_venv_declared.log",
+      "bytes": 126134,
+      "sha256": "66a888e77abcff6db4810fa58dcfb4ebc6d043247d73eea8f38e89fe154a6f7b"
+    },
+    {
+      "path": "benchmarks/priority3/p3_venv_postinstall_inventory.json",
+      "bytes": 7826,
+      "sha256": "f2ef61b0183a6f4d33f71c73d08caff09e49b97061e3b31cd5a9f24055aa5577"
+    },
+    {
+      "path": "benchmarks/priority3/p3_venv_preinstall_inventory.json",
+      "bytes": 1942,
+      "sha256": "44492149d24af2a4d1cc1a78195a7a815d97ff5388d00c4ae99698d488acf5af"
+    },
+    {
+      "path": "benchmarks/priority3/pre_install_env_baseline_2026-11-25.json",
+      "bytes": 50714,
+      "sha256": "745abb2479a299e38b5e9035d6594f6e10a3ee554a6388742b08736fa8190eac"
+    },
+    {
+      "path": "benchmarks/priority3/priority3_dependency_compatibility_report_2026-11-25.md",
+      "bytes": 16133,
+      "sha256": "ff267b81580b98a845551015c0a137530be9c945387c5c2cea661d23d6ca0fda"
+    },
+    {
+      "path": "benchmarks/priority3/priority3_execution_audit_report_2026-11-25.md",
+      "bytes": 17000,
+      "sha256": "e02abf5b17f6e0b47253f6b80722ca43fb65c559ccad4f986b0efde35ab13c40"
+    },
+    {
+      "path": "benchmarks/priority3/resolved_cupy12_ctk.txt",
+      "bytes": 1103,
+      "sha256": "b444c36f06887eaa28add78e07f43175400cdf17aec9864d64f9b5a04fea88b0"
+    },
+    {
+      "path": "benchmarks/priority3/resolved_pyproject_full_gpu_dev.txt",
+      "bytes": 74672,
+      "sha256": "1b19641cf7c1316d7702471324b25ac684308ce6a3220858ab190785ff24bba0"
+    },
+    {
+      "path": "benchmarks/priority3/resolved_pyproject_gpu_dev.txt",
+      "bytes": 68735,
+      "sha256": "bc10f3546834b9857b8aa09730ae7bb0b8753fdaa3ce8668c66c8d3bba34c0a1"
+    },
+    {
+      "path": "benchmarks/priority3/resolved_requirements_txt.txt",
+      "bytes": 71988,
+      "sha256": "9e833fab48f7abf25132108b6aa391c96f61ed9b9f1dbbafd8601d32c2e60c74"
+    },
+    {
+      "path": "benchmarks/priority3/resolver_transcript.log",
+      "bytes": 43772,
+      "sha256": "c008696472974fd71ccd69c9b4c1dc40a1508888b20ea98930526e1207b134d3"
+    },
+    {
+      "path": "benchmarks/priority2/p2_profiling_harness.py",
+      "bytes": 12572,
+      "sha256": "987488d53cdc8e001a9792787a3847f90963c0827f612449b339e625e6b2f464"
+    },
+    {
+      "path": "benchmarks/priority2/PRIORITY2_PROFILING_PROTOCOL.md",
+      "bytes": 3728,
+      "sha256": "c966c67b7c9dd89d8845b1c3b15e2b0c025df164d22e39f43ff5e06d69c01a70"
+    },
+    {
+      "path": "benchmarks/priority2/readiness_verify/p2_cu13_remediated_verify.json",
+      "bytes": 1033,
+      "sha256": "a355ea036a123f6ed5e6122bc5501e2df927cf1e919b2d8e6258298e5fece209"
+    },
+    {
+      "path": "benchmarks/priority2/readiness_verify/p3_cu12_controlled_verify.json",
+      "bytes": 997,
+      "sha256": "cd478dfbdad57101ed01146a2ceb008ac01933fe704a297d05378f72c55ecfa6"
+    },
+    {
+      "path": "evidence/p3_epoch0_production_pip_freeze.txt",
+      "bytes": 5109,
+      "sha256": "99bdec27904da11664416339985a112ceb216b76c3871cf1989828a875917441"
+    },
+    {
+      "path": "evidence/p3_epoch1_preinstall_pip_freeze.txt",
+      "bytes": 516,
+      "sha256": "d787b90d0703e6c1a5f73d3ed74b0ca6a632a26ce691253cecf09ea0edc1cbfd"
+    },
+    {
+      "path": "evidence/p3_epoch2_partial_isolated_pip_freeze.txt",
+      "bytes": 519,
+      "sha256": "6e87aff83b8b9b311e6e238341007f52a94751c6d9d416113b472985e5e5a49e"
+    },
+    {
+      "path": "evidence/p3_install_transcript_core.txt",
+      "bytes": 24348,
+      "sha256": "47abc4cb178e66be08761978641cb2010c6431695446b95d80f9ee4626e38dc1"
+    }
+  ]
+}

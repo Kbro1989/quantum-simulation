@@ -1,0 +1,50 @@
+{
+  "target_report": "benchmarks/reconciliation_audit_report_2026-11-26.md",
+  "final_sha256": "3020905f00e137b0cf0c6c0c7de1dd5e7e527b58563325fb8c686fe30d74f287",
+  "final_size_bytes": 15956,
+  "correction_timestamp_utc": "2026-11-26T02:53:54.372384+00:00",
+  "correction_timestamp_local": "2026-11-25T20:53:54.372384",
+  "repository_state": {
+    "branch": "remediation/2026-11-20",
+    "head_commit": "44f30e30654c064b75f760833741ab55b392ff20",
+    "working_tree_dirty": true,
+    "tracked_modified_count": 13,
+    "tracked_modified_paths": [
+      " M .gitignore",
+      " M ALL-FILES.md",
+      " M examples/06_3d_gaussian_barrier.py",
+      " M quantumlab/potentials/disorder.py",
+      " M quantumlab/potentials/periodic.py",
+      " M quantumlab/potentials/wells.py",
+      " M quantumlab/runner.py",
+      " M quantumlab/solvers/__init__.py",
+      " M quantumlab/solvers/split_operator.py",
+      " M quantumlab/solvers/split_step_1d.py",
+      " M quantumlab/solvers/split_step_2d.py",
+      " M quantumlab/solvers/split_step_3d.py",
+      " M quantumlab/solvers/split_step_3d_gpu.py"
+    ],
+    "tests_diff_empty_against_head": true
+  },
+  "previous_report_hashes": [
+    {
+      "hash_prefix_or_full": "fd11f8e6...",
+      "stage": "Earlier reported revision (prior session; full digest not preserved)"
+    },
+    {
+      "hash_prefix_or_full": "acf6db81...",
+      "stage": "Later reported revision (prior session; full digest not preserved)"
+    },
+    {
+      "hash_prefix_or_full": "7fd4106c768649a94ac649b35a4c5119c2150e7ea68466afacc07b7d63ba73e2",
+      "size_bytes": 13130,
+      "stage": "Partial correction found on disk (header line 7 had fdd2beaf..., \u00a77 line 143 still had 214721bf...)"
+    }
+  ],
+  "change_record": [
+    "Corrected \u00a77 line 143 manifest hash reference from 214721bf... to fdd2beaf274790dc6bb72ede69145027d5c73c20c5e179839734c52400f57ec5 (10,381 B) for cpd_certification_manifest.json and disambiguated cpd_defect_register.json (10,546 B, 214721bf103b57f73486961b35c33b0e8d729e37bc1f3c670961f040071902e1).",
+    "Tightened \u00a74 (G3) test-integrity scope to git diff tests/ == empty vs HEAD 44f30e30654c064b75f760833741ab55b392ff20.",
+    "Tightened \u00a71 Production Dependency Compatibility disposition from PARTIAL to NOT VERIFIED pending isolated Priority 3 experiment.",
+    "Appended \u00a79 Revision & Provenance Chain-of-Custody Record."
+  ]
+}

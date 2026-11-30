@@ -1,0 +1,127 @@
+{
+  "cwd": "C:\\Users\\krist",
+  "python_executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Scripts\\python.exe",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "sys_prefix": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit",
+  "sys_base_prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+  "enable_user_site": false,
+  "pythonnousersite_env": "1",
+  "sys_path": [
+    "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\priority3",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\\python311.zip",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\\DLLs",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\\Lib",
+    "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+    "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit",
+    "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages"
+  ],
+  "quantumlab_origin": {
+    "ok": true,
+    "result": {
+      "version": "1.3.0",
+      "dist_version": "1.3.0",
+      "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantumlab\\__init__.py",
+      "points_to_audit_repo": true,
+      "points_to_production_repo": false,
+      "direct_url": {
+        "dir_info": {
+          "editable": true
+        },
+        "url": "file:///C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20"
+      }
+    }
+  },
+  "distributions": {
+    "cupy": null,
+    "cupy-cuda12x": "14.2.0",
+    "cupy-cuda13x": null,
+    "cuda-pathfinder": "1.9.1",
+    "cuda-toolkit": null,
+    "nvidia-cuda-runtime": null,
+    "nvidia-cuda-nvrtc": null,
+    "nvidia-cufft": null,
+    "nvidia-nvjitlink": null,
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "cupy_detection": {
+    "ok": true,
+    "result": {
+      "cupy_version": "14.2.0",
+      "cupy_file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\__init__.py",
+      "device_count": 1,
+      "device_name": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "compute_capability": "8.6",
+      "driver_version": 13020,
+      "runtime_version": 12090,
+      "cuda_path": null
+    }
+  },
+  "cuda_dynamic_libs": {
+    "ok": true,
+    "result": {
+      "cudart": {
+        "ok": false,
+        "error_type": "DynamicLibNotFoundError",
+        "error": "Failure finding \"known cudart DLL\": No such file: known cudart DLL, No such file: known cudart DLL\n"
+      },
+      "nvrtc": {
+        "ok": false,
+        "error_type": "DynamicLibNotFoundError",
+        "error": "Failure finding \"known nvrtc DLL\": No such file: known nvrtc DLL, No such file: known nvrtc DLL\n"
+      },
+      "cufft": {
+        "ok": false,
+        "error_type": "DynamicLibNotFoundError",
+        "error": "Failure finding \"known cufft DLL\": No such file: known cufft DLL, No such file: known cufft DLL\n"
+      },
+      "cublas": {
+        "ok": false,
+        "error_type": "DynamicLibNotFoundError",
+        "error": "Failure finding \"known cublasLt DLL\": No such file: known cublasLt DLL, No such file: known cublasLt DLL\n"
+      },
+      "nvjitlink": {
+        "ok": false,
+        "error_type": "DynamicLibUnknownError",
+        "error": "Unknown library name: 'nvjitlink'. Known names: ['cublas', 'cublasLt', 'cublasmp', 'cuda', 'cudart', 'cudensitymat', 'cudla', 'cudnn', 'cudss', 'cufft', 'cufftMp', 'cufftw', 'cufile', 'cupauliprop', 'cupti', 'curand', 'cusolver', 'cusolverMg', 'cusolverMp', 'cusparse', 'cusparseLt', 'custabilizer', 'custatevec', 'cutensor', 'cutensorMg', 'cutensorMp', 'cutensornet', 'mathdx', 'nccl', 'nppc', 'nppial', 'nppicc', 'nppidei', 'nppif', 'nppig', 'nppim', 'nppist', 'nppisu', 'nppitc', 'npps', 'nvJitLink', 'nvblas', 'nvcudla', 'nvfatbin', 'nvjpeg', 'nvml', 'nvpl_fftw', 'nvrtc', 'nvshmem_host', 'nvvm']"
+      }
+    }
+  },
+  "basic_gpu_array_ops": {
+    "ok": false,
+    "error_type": "RuntimeError",
+    "error": "Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\priority3\\p3_probe.py\", line 18, in safe_call\n    return {\"ok\": True, \"result\": fn()}\n                                  ^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\priority3\\p3_probe.py\", line 132, in check_basic_array_ops\n    b = a * 2.0 + 1.0\n        ~~^~~~~\n  File \"cupy/_core/core.pyx\", line 1586, in cupy._core.core._ndarray_base.__mul__\n  File \"cupy/_core/core.pyx\", line 2024, in cupy._core.core._ndarray_base.__array_ufunc__\n  File \"cupy/_core/_kernel.pyx\", line 1397, in cupy._core._kernel.ufunc.__call__\n  File \"cupy/_core/_kernel.pyx\", line 1426, in cupy._core._kernel.ufunc._get_ufunc_kernel\n  File \"cupy/_core/_kernel.pyx\", line 1098, in cupy._core._kernel._get_ufunc_kernel\n  File \"cupy/_core/_kernel.pyx\", line 124, in cupy._core._kernel._get_simple_elementwise_kernel\n  File \"cupy/_core/_kernel.pyx\", line 112, in cupy._core._kernel._get_simple_elementwise_kernel_from_code\n  File \"cupy/_core/core.pyx\", line 2637, in cupy._core.core.compile_with_cache\n  File \"cupy/_core/core.pyx\", line 2599, in cupy._core.core.assemble_cupy_compiler_options\nRuntimeError: Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.\n"
+  },
+  "nvrtc_jit_rawkernel": {
+    "ok": false,
+    "error_type": "DynamicLibNotFoundError",
+    "error": "Failure finding \"known nvrtc DLL\": No such file: known nvrtc DLL, No such file: known nvrtc DLL\n",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\priority3\\p3_probe.py\", line 18, in safe_call\n    return {\"ok\": True, \"result\": fn()}\n                                  ^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\priority3\\p3_probe.py\", line 145, in check_nvrtc_rawkernel\n    nvrtc_ver = cp.cuda.nvrtc.getVersion()\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"cupy_backends/cuda/libs/nvrtc.pyx\", line 56, in cupy_backends.cuda.libs.nvrtc.getVersion\n  File \"cupy_backends/cuda/libs/nvrtc.pyx\", line 57, in cupy_backends.cuda.libs.nvrtc.getVersion\n  File \"cupy_backends/cuda/libs/_cnvrtc.pxi\", line 74, in cupy_backends.cuda.libs.nvrtc.initialize\n  File \"cupy_backends/cuda/libs/_cnvrtc.pxi\", line 77, in cupy_backends.cuda.libs.nvrtc._initialize\n  File \"cupy_backends/cuda/libs/_cnvrtc.pxi\", line 127, in cupy_backends.cuda.libs.nvrtc._get_softlink\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\load_nvidia_dynamic_lib.py\", line 330, in load_nvidia_dynamic_lib\n    return _load_lib_no_cache(libname)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\load_nvidia_dynamic_lib.py\", line 199, in _load_lib_no_cache\n    ctx.raise_not_found()\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\search_steps.py\", line 69, in raise_not_found\n    raise DynamicLibNotFoundError(f'Failure finding \"{self.lib_searched_for}\": {err}\\n{att}')\ncuda.pathfinder._dynamic_libs.load_dl_common.DynamicLibNotFoundError: Failure finding \"known nvrtc DLL\": No such file: known nvrtc DLL, No such file: known nvrtc DLL\n\n"
+  },
+  "cufft_execution": {
+    "ok": false,
+    "error_type": "ImportError",
+    "error": "Failure finding \"known cufft DLL\": No such file: known cufft DLL, No such file: known cufft DLL\n",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\cuda\\__init__.py\", line 80, in __getattr__\n    pathfinder.load_nvidia_dynamic_lib(\"cufft\")\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\load_nvidia_dynamic_lib.py\", line 330, in load_nvidia_dynamic_lib\n    return _load_lib_no_cache(libname)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\load_nvidia_dynamic_lib.py\", line 199, in _load_lib_no_cache\n    ctx.raise_not_found()\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\search_steps.py\", line 69, in raise_not_found\n    raise DynamicLibNotFoundError(f'Failure finding \"{self.lib_searched_for}\": {err}\\n{att}')\ncuda.pathfinder._dynamic_libs.load_dl_common.DynamicLibNotFoundError: Failure finding \"known cufft DLL\": No such file: known cufft DLL, No such file: known cufft DLL\n\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\priority3\\p3_probe.py\", line 18, in safe_call\n    return {\"ok\": True, \"result\": fn()}\n                                  ^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\priority3\\p3_probe.py\", line 169, in check_cufft\n    f1 = cp.fft.fftn(arr)\n         ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\fft\\_fft.py\", line 802, in fftn\n    from cupy.cuda import cufft\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\cuda\\__init__.py\", line 84, in __getattr__\n    raise ImportError(str(e)) from e\nImportError: Failure finding \"known cufft DLL\": No such file: known cufft DLL, No such file: known cufft DLL\n\n"
+  },
+  "quantumlab_gpu_execution": {
+    "ok": false,
+    "error_type": "RuntimeError",
+    "error": "Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\priority3\\p3_probe.py\", line 18, in safe_call\n    return {\"ok\": True, \"result\": fn()}\n                                  ^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\priority3\\p3_probe.py\", line 201, in check_quantumlab_backends\n    gpu_out = gpu_solver.evolve(wf0, 5)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantumlab\\solvers\\split_operator.py\", line 309, in evolve\n    psi = self._advance(psi)\n          ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantumlab\\solvers\\split_operator.py\", line 281, in _advance\n    psi = self._strang(psi, t, w)\n          ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantumlab\\solvers\\split_operator.py\", line 267, in _strang\n    psi = self._potential_half_step(psi, t, w)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantumlab\\solvers\\split_operator.py\", line 230, in _potential_half_step\n    psi *= self._U_V_half[w]\n  File \"cupy/_core/core.pyx\", line 1725, in cupy._core.core._ndarray_base.__imul__\n  File \"cupy/_core/_kernel.pyx\", line 1397, in cupy._core._kernel.ufunc.__call__\n  File \"cupy/_core/_kernel.pyx\", line 1426, in cupy._core._kernel.ufunc._get_ufunc_kernel\n  File \"cupy/_core/_kernel.pyx\", line 1098, in cupy._core._kernel._get_ufunc_kernel\n  File \"cupy/_core/_kernel.pyx\", line 124, in cupy._core._kernel._get_simple_elementwise_kernel\n  File \"cupy/_core/_kernel.pyx\", line 112, in cupy._core._kernel._get_simple_elementwise_kernel_from_code\n  File \"cupy/_core/core.pyx\", line 2637, in cupy._core.core.compile_with_cache\n  File \"cupy/_core/core.pyx\", line 2599, in cupy._core.core.assemble_cupy_compiler_options\nRuntimeError: Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.\n"
+  },
+  "perf_comparison_probe": {
+    "ok": true,
+    "result": {
+      "state": "ok",
+      "reason": "ok",
+      "device": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "cuda": "13020",
+      "cupy": "14.2.0"
+    }
+  }
+}

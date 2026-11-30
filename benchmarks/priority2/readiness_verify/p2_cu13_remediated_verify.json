@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-11-26T03:55:44.266933+00:00",
+  "python_executable": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+  "python_version": "3.11.9",
+  "sys_prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+  "enable_user_site": true,
+  "quantumlab_file": "C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main\\quantumlab\\__init__.py",
+  "quantumlab_direct_url": {
+    "dir_info": {
+      "editable": true
+    },
+    "url": "file:///C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main"
+  },
+  "cupy_distribution": "cupy-cuda13x==14.2.0",
+  "cupy_version": "14.2.0",
+  "cuda_driver_version": 13020,
+  "cuda_runtime_version": 13020,
+  "nvrtc_version": [
+    13,
+    5
+  ],
+  "device_name": "NVIDIA RTX A1000 6GB Laptop GPU",
+  "compute_capability": "8.6",
+  "backend_name": "cupy",
+  "epoch_label": "p2_cu13_remediated"
+}

@@ -1,0 +1,112 @@
+{
+  "domain": 27,
+  "task": "G0_baseline_preservation",
+  "generated_at": "2026-11-21",
+  "note": "Provenance correction: original baseline file reported all 8 source files as MISSING hashes. Verified actual files exist in quantum-simulation-main. This corrected record distinguishes CURRENT_STATE from unrecoverable BASELINE_HASH.",
+  "source_repo": "quantum-simulation-main",
+  "source_commit": "unknown (recreate from current working tree)",
+  "target_repositories": {
+    "quantum-simulation-main": {
+      "path": "quantum-simulation-main",
+      "files": [
+        "quantumlab/solvers/split_operator.py",
+        "quantumlab/solvers/backends.py",
+        "quantumlab/solvers/split_step_3d_gpu.py",
+        "quantumlab/solvers/split_step_3d.py",
+        "quantumlab/solvers/split_step_2d.py",
+        "quantumlab/solvers/split_step_1d.py",
+        "quantumlab/core/grid.py",
+        "quantumlab/core/spectral.py"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "quantumlab/solvers/split_operator.py",
+      "size_bytes": 13978,
+      "current_sha256": "1203e9e7b58f02bb5d4140c52f693c71dc3cf4cf9170382a3cfd99dc50ed22f2",
+      "baseline_hash": "BASELINE_HASH_UNRECOVERABLE",
+      "status": "CURRENTLY_PRESENT",
+      "present": true,
+      "recorded_at": "2026-11-21"
+    },
+    {
+      "path": "quantumlab/solvers/backends.py",
+      "size_bytes": 2879,
+      "current_sha256": "c0f4ba2e910615f8875f01e0edb03809aa7688e0fd5770bc49117e0cc2120fc7",
+      "baseline_hash": "BASELINE_HASH_UNRECOVERABLE",
+      "status": "CURRENTLY_PRESENT",
+      "present": true,
+      "recorded_at": "2026-11-21"
+    },
+    {
+      "path": "quantumlab/solvers/split_step_3d_gpu.py",
+      "size_bytes": 5445,
+      "current_sha256": "4ec8719bca171ad29fff2df90c666923838d74086b130598d440aad3449f457e",
+      "baseline_hash": "BASELINE_HASH_UNRECOVERABLE",
+      "status": "CURRENTLY_PRESENT",
+      "present": true,
+      "recorded_at": "2026-11-21"
+    },
+    {
+      "path": "quantumlab/solvers/split_step_3d.py",
+      "size_bytes": 2404,
+      "current_sha256": "189b242eee9485c58b1ea7297a5ba974c5136225b312f92ede91b35797ed378a",
+      "baseline_hash": "BASELINE_HASH_UNRECOVERABLE",
+      "status": "CURRENTLY_PRESENT",
+      "present": true,
+      "recorded_at": "2026-11-21"
+    },
+    {
+      "path": "quantumlab/solvers/split_step_2d.py",
+      "size_bytes": 1575,
+      "current_sha256": "824677604bb9d934974f4e1b30aecef2993caf1fbdc8ac05f56a312cb30edd12",
+      "baseline_hash": "BASELINE_HASH_UNRECOVERABLE",
+      "status": "CURRENTLY_PRESENT",
+      "present": true,
+      "recorded_at": "2026-11-21"
+    },
+    {
+      "path": "quantumlab/solvers/split_step_1d.py",
+      "size_bytes": 997,
+      "current_sha256": "5083e8a7c14d0e6393fa79aab8887c3473e5e3fbd4f4061f27be487a194fefc9",
+      "baseline_hash": "BASELINE_HASH_UNRECOVERABLE",
+      "status": "CURRENTLY_PRESENT",
+      "present": true,
+      "recorded_at": "2026-11-21"
+    },
+    {
+      "path": "quantumlab/core/grid.py",
+      "size_bytes": 2855,
+      "current_sha256": "ff8bb8aab33cd001a3cde554c57fafdb63b8d005410415135b8233b6f59dc402",
+      "baseline_hash": "BASELINE_HASH_UNRECOVERABLE",
+      "status": "CURRENTLY_PRESENT",
+      "present": true,
+      "recorded_at": "2026-11-21"
+    },
+    {
+      "path": "quantumlab/core/spectral.py",
+      "size_bytes": 1811,
+      "current_sha256": "0b40d1c2f045b7ca243759c01cc7ae5055c07bd485c21e4b3967bc7a1e17d003",
+      "baseline_hash": "BASELINE_HASH_UNRECOVERABLE",
+      "status": "CURRENTLY_PRESENT",
+      "present": true,
+      "recorded_at": "2026-11-21"
+    }
+  ],
+  "current_state": {
+    "all_files_present": true,
+    "all_files_nonempty": true,
+    "total_bytes": 31944,
+    "sha256_values": [
+      "1203e9e7b58f02bb5d4140c52f693c71dc3cf4cf9170382a3cfd99dc50ed22f2",
+      "c0f4ba2e910615f8875f01e0edb03809aa7688e0fd5770bc49117e0cc2120fc7",
+      "4ec8719bca171ad29fff2df90c666923838d74086b130598d440aad3449f457e",
+      "189b242eee9485c58b1ea7297a5ba974c5136225b312f92ede91b35797ed378a",
+      "824677604bb9d934974f4e1b30aecef2993caf1fbdc8ac05f56a312cb30edd12",
+      "5083e8a7c14d0e6393fa79aab8887c3473e5e3fbd4f4061f27be487a194fefc9",
+      "ff8bb8aab33cd001a3cde554c57fafdb63b8d005410415135b8233b6f59dc402",
+      "0b40d1c2f045b7ca243759c01cc7ae5055c07bd485c21e4b3967bc7a1e17d003"
+    ]
+  }
+}

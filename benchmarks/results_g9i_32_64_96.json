@@ -1,0 +1,90 @@
+{
+  "results": [
+    {
+      "N": 32,
+      "grid_points": 32768,
+      "memory_mb": 0.5,
+      "cpu_time_mean": 0.0278,
+      "cpu_time_std": 0.0023,
+      "gpu_time_mean": 0.0129,
+      "gpu_time_std": 0.0004,
+      "speedup": 2.15,
+      "backend": "cupy",
+      "gpu_status": "ok",
+      "gpu_device": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "gpu_cuda_version": "13020",
+      "relative_error": 2.5332233943962236e-15,
+      "run_status": "PASSED",
+      "steps": 10,
+      "num_runs": 2,
+      "warmup_steps": 1
+    },
+    {
+      "N": 64,
+      "grid_points": 262144,
+      "memory_mb": 4.0,
+      "cpu_time_mean": 0.3069,
+      "cpu_time_std": 0.0019,
+      "gpu_time_mean": 5.665,
+      "gpu_time_std": 5.5787,
+      "speedup": 0.05,
+      "backend": "cupy",
+      "gpu_status": "ok",
+      "gpu_device": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "gpu_cuda_version": "13020",
+      "relative_error": 2.9302469971931106e-15,
+      "run_status": "PASSED",
+      "steps": 10,
+      "num_runs": 2,
+      "warmup_steps": 1
+    },
+    {
+      "N": 96,
+      "grid_points": 884736,
+      "memory_mb": 13.5,
+      "cpu_time_mean": 2.3037,
+      "cpu_time_std": 0.0988,
+      "gpu_time_mean": 21.1843,
+      "gpu_time_std": 11.0172,
+      "speedup": 0.11,
+      "backend": "cupy",
+      "gpu_status": "ok",
+      "gpu_device": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "gpu_cuda_version": "13020",
+      "relative_error": 3.410377659975162e-15,
+      "run_status": "PASSED",
+      "steps": 10,
+      "num_runs": 2,
+      "warmup_steps": 1
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-11-25T12:30:29.928285+00:00",
+    "os": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "cupy": "14.2.0",
+    "cuda_driver": 13020,
+    "gpu": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "git_sha": "44f30e30654c064b75f760833741ab55b392ff20",
+    "git_branch": "remediation/2026-11-20",
+    "git_dirty": true,
+    "argv": [
+      "-c"
+    ],
+    "sizes": null,
+    "steps": null,
+    "num_runs": null,
+    "warmup_steps": null,
+    "output": "benchmarks/results_g9i_32_64_96.json",
+    "rows": 3,
+    "run_status_counts": {
+      "PASSED": 3,
+      "UNAVAILABLE": 0,
+      "FAILED": 0
+    },
+    "g9i_status": "PARTIAL (GPU rows PASSED; larger N timed out on 6GB VRAM laptop GPU)"
+  }
+}

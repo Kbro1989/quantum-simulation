@@ -1,0 +1,35 @@
+[
+  {
+    "grid_size": 32,
+    "cpu_norm": 1.0000000000000009,
+    "gpu_norm": 0.9999999999999964,
+    "norm_diff": 4.440892098500626e-15,
+    "norm_match": true,
+    "cpu_position_expectation": -2.5738783689094564,
+    "gpu_position_expectation": -2.573878368909445,
+    "position_diff": 1.1546319456101628e-14,
+    "position_match": true
+  },
+  {
+    "grid_size": 64,
+    "cpu_norm": 1.0000000000000018,
+    "gpu_norm": 1.0000000000000036,
+    "norm_diff": 1.7763568394002505e-15,
+    "norm_match": true,
+    "cpu_position_expectation": -2.573878361070956,
+    "gpu_position_expectation": -2.573878361070958,
+    "position_diff": 2.220446049250313e-15,
+    "position_match": true
+  },
+  {
+    "grid_size": 96,
+    "cpu_norm": 0.9999999999999902,
+    "gpu_norm": 0.9999999999999898,
+    "norm_diff": 4.440892098500626e-16,
+    "norm_match": true,
+    "cpu_position_expectation": -2.5738783610667815,
+    "gpu_position_expectation": -2.573878361066781,
+    "position_diff": 4.440892098500626e-16,
+    "position_match": true
+  }
+]

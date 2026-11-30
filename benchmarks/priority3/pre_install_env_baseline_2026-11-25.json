@@ -1,0 +1,2103 @@
+{
+  "timestamp_utc": "2026-11-26T02:54:15.342361+00:00",
+  "timestamp_local": "2026-11-25T20:54:15.342361",
+  "disk_c": {
+    "total_bytes": 494946742272,
+    "used_bytes": 494858035200,
+    "free_bytes": 88707072,
+    "free_mib": 84.6
+  },
+  "host_cuda_environment": {
+    "env_vars": {
+      "CUDA_PATH": null,
+      "CUDA_HOME": null,
+      "CUDA_ROOT": null,
+      "PYTHONPATH": null,
+      "VIRTUAL_ENV": null,
+      "PYTHONUTF8": "1"
+    },
+    "program_files_cuda_toolkit_exists": false,
+    "system32_nvidia_dlls": [
+      {
+        "name": "NvAgent.dll",
+        "size_bytes": 71144
+      },
+      {
+        "name": "nvapi64.dll",
+        "size_bytes": 5533456
+      },
+      {
+        "name": "nvaudcap32v.dll",
+        "size_bytes": 168680
+      },
+      {
+        "name": "nvaudcap64v.dll",
+        "size_bytes": 192232
+      },
+      {
+        "name": "nvcpl.dll",
+        "size_bytes": 5925608
+      },
+      {
+        "name": "nvcuda.dll",
+        "size_bytes": 4466920
+      },
+      {
+        "name": "nvcudadebugger.dll",
+        "size_bytes": 5674216
+      },
+      {
+        "name": "nvcuvid.dll",
+        "size_bytes": 29139176
+      },
+      {
+        "name": "nvEncodeAPI64.dll",
+        "size_bytes": 1067240
+      },
+      {
+        "name": "NvFBC64.dll",
+        "size_bytes": 2329832
+      },
+      {
+        "name": "NvIFR64.dll",
+        "size_bytes": 1584872
+      },
+      {
+        "name": "nvml.dll",
+        "size_bytes": 1391848
+      },
+      {
+        "name": "NVMUPEventMsg.dll",
+        "size_bytes": 13424
+      },
+      {
+        "name": "nvofapi64.dll",
+        "size_bytes": 676584
+      },
+      {
+        "name": "nvspcap64.dll",
+        "size_bytes": 1472624
+      }
+    ],
+    "system32_has_cudart_nvrtc_cufft": []
+  },
+  "nvidia_smi": {
+    "query_csv": "NVIDIA RTX A1000 6GB Laptop GPU, 597.06, 6144 MiB, 1037 MiB, 4965 MiB, 78, P5, 10.90 W, 1297 MHz, 810 MHz",
+    "raw_output": "Wed Nov 25 20:54:13 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 597.06                 Driver Version: 597.06         CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX A1000 6GB Lap...  WDDM  |   00000000:01:00.0 Off |                  N/A |\n| N/A   78C    P5             10W /   25W |    1037MiB /   6144MiB |     17%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A           20056    C+G   ...\\Jagex\\launcher\\rs2client.exe      N/A      |\n+-----------------------------------------------------------------------------------------+"
+  },
+  "existing_interpreters": {
+    "P1_local_programs": {
+      "executable": "C:\\Users\\krist\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "prefix": "C:\\Users\\krist\\AppData\\Local\\Programs\\Python\\Python311",
+      "base_prefix": "C:\\Users\\krist\\AppData\\Local\\Programs\\Python\\Python311",
+      "user_site": "C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages",
+      "quantumlab_isolated_import": "C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main\\quantumlab\\__init__.py",
+      "quantumlab_isolated_dist": {
+        "version": "1.3.0",
+        "path": "C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\quantumlab-1.3.0.dist-info",
+        "direct_url": "{\"dir_info\": {\"editable\": true}, \"url\": \"file:///C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main\"}"
+      },
+      "quantumlab_pip_entry": {
+        "name": "quantumlab",
+        "version": "1.3.0",
+        "editable_project_location": "C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main"
+      },
+      "package_count": 296,
+      "packages": [
+        {
+          "name": "accelerate",
+          "version": "1.13.0"
+        },
+        {
+          "name": "aiofile",
+          "version": "3.11.1"
+        },
+        {
+          "name": "aiohappyeyeballs",
+          "version": "2.7.1"
+        },
+        {
+          "name": "aiohttp",
+          "version": "3.14.5"
+        },
+        {
+          "name": "aiosignal",
+          "version": "1.4.0"
+        },
+        {
+          "name": "albucore",
+          "version": "0.0.24"
+        },
+        {
+          "name": "albumentations",
+          "version": "2.0.8"
+        },
+        {
+          "name": "annotated-doc",
+          "version": "0.0.4"
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.7.0"
+        },
+        {
+          "name": "antlr4-python3-runtime",
+          "version": "4.9.3"
+        },
+        {
+          "name": "anyio",
+          "version": "4.14.1"
+        },
+        {
+          "name": "appdirs",
+          "version": "1.4.4"
+        },
+        {
+          "name": "ast_serialize",
+          "version": "0.11.1"
+        },
+        {
+          "name": "astroid",
+          "version": "4.0.4"
+        },
+        {
+          "name": "attrs",
+          "version": "26.1.0"
+        },
+        {
+          "name": "audioread",
+          "version": "3.1.0"
+        },
+        {
+          "name": "Authlib",
+          "version": "1.7.2"
+        },
+        {
+          "name": "autograd",
+          "version": "1.8.0"
+        },
+        {
+          "name": "autoray",
+          "version": "0.8.4"
+        },
+        {
+          "name": "backoff",
+          "version": "2.2.1"
+        },
+        {
+          "name": "backports.tarfile",
+          "version": "1.2.0"
+        },
+        {
+          "name": "beartype",
+          "version": "0.22.9"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "4.15.0"
+        },
+        {
+          "name": "blobfile",
+          "version": "3.3.0"
+        },
+        {
+          "name": "brotli",
+          "version": "1.2.0"
+        },
+        {
+          "name": "cachetools",
+          "version": "7.1.4"
+        },
+        {
+          "name": "caio",
+          "version": "0.9.25"
+        },
+        {
+          "name": "cattrs",
+          "version": "26.1.0"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.6.17"
+        },
+        {
+          "name": "cffi",
+          "version": "2.1.0"
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.4.7"
+        },
+        {
+          "name": "click",
+          "version": "8.4.2"
+        },
+        {
+          "name": "clip",
+          "version": "1.0"
+        },
+        {
+          "name": "cnocr",
+          "version": "2.3.3"
+        },
+        {
+          "name": "cnstd",
+          "version": "1.2.8"
+        },
+        {
+          "name": "colorama",
+          "version": "0.4.6"
+        },
+        {
+          "name": "colorlog",
+          "version": "6.12.0"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.3.3"
+        },
+        {
+          "name": "cryptography",
+          "version": "49.0.0"
+        },
+        {
+          "name": "cuda-pathfinder",
+          "version": "1.9.1"
+        },
+        {
+          "name": "cuda-toolkit",
+          "version": "13.5.0"
+        },
+        {
+          "name": "cupy-cuda13x",
+          "version": "14.2.0"
+        },
+        {
+          "name": "curl_cffi",
+          "version": "0.15.0"
+        },
+        {
+          "name": "cwevals",
+          "version": "0.0.1b1"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1"
+        },
+        {
+          "name": "cyclopts",
+          "version": "4.21.0"
+        },
+        {
+          "name": "ddgs",
+          "version": "9.14.4"
+        },
+        {
+          "name": "decorator",
+          "version": "5.3.1"
+        },
+        {
+          "name": "diastatic-malt",
+          "version": "2.15.3"
+        },
+        {
+          "name": "diffusers",
+          "version": "0.37.1"
+        },
+        {
+          "name": "dill",
+          "version": "0.4.1"
+        },
+        {
+          "name": "distro",
+          "version": "1.9.0"
+        },
+        {
+          "name": "dnspython",
+          "version": "2.8.0"
+        },
+        {
+          "name": "doclayout_yolo",
+          "version": "0.0.4"
+        },
+        {
+          "name": "docstring_parser",
+          "version": "0.18.0"
+        },
+        {
+          "name": "einops",
+          "version": "0.8.2"
+        },
+        {
+          "name": "email-validator",
+          "version": "2.3.0"
+        },
+        {
+          "name": "entmax",
+          "version": "1.3"
+        },
+        {
+          "name": "exceptiongroup",
+          "version": "1.3.1"
+        },
+        {
+          "name": "executing",
+          "version": "2.2.1"
+        },
+        {
+          "name": "fake-useragent",
+          "version": "2.2.0"
+        },
+        {
+          "name": "fastapi",
+          "version": "0.139.0"
+        },
+        {
+          "name": "fastmcp",
+          "version": "3.4.4"
+        },
+        {
+          "name": "fastmcp-slim",
+          "version": "3.4.4"
+        },
+        {
+          "name": "filelock",
+          "version": "3.32.6"
+        },
+        {
+          "name": "filetype",
+          "version": "1.2.0"
+        },
+        {
+          "name": "fire",
+          "version": "0.7.1"
+        },
+        {
+          "name": "flatbuffers",
+          "version": "25.12.19"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.64.0"
+        },
+        {
+          "name": "frozenlist",
+          "version": "1.8.0"
+        },
+        {
+          "name": "fsspec",
+          "version": "2026.7.0"
+        },
+        {
+          "name": "ftfy",
+          "version": "6.3.1"
+        },
+        {
+          "name": "gast",
+          "version": "0.7.0"
+        },
+        {
+          "name": "git-filter-repo",
+          "version": "2.47.0"
+        },
+        {
+          "name": "googleapis-common-protos",
+          "version": "1.75.5"
+        },
+        {
+          "name": "greenlet",
+          "version": "3.5.3"
+        },
+        {
+          "name": "griffelib",
+          "version": "2.1.0"
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0"
+        },
+        {
+          "name": "h2",
+          "version": "4.3.0"
+        },
+        {
+          "name": "h5py",
+          "version": "3.16.0"
+        },
+        {
+          "name": "hf-xet",
+          "version": "1.4.3"
+        },
+        {
+          "name": "hpack",
+          "version": "4.2.0"
+        },
+        {
+          "name": "httpcore",
+          "version": "1.0.9"
+        },
+        {
+          "name": "httpx",
+          "version": "0.28.1"
+        },
+        {
+          "name": "httpx-sse",
+          "version": "0.4.3"
+        },
+        {
+          "name": "huggingface_hub",
+          "version": "0.36.2"
+        },
+        {
+          "name": "humanize",
+          "version": "4.16.0"
+        },
+        {
+          "name": "hyperframe",
+          "version": "6.1.0"
+        },
+        {
+          "name": "idna",
+          "version": "3.18"
+        },
+        {
+          "name": "ImageIO",
+          "version": "2.37.4"
+        },
+        {
+          "name": "imageio-ffmpeg",
+          "version": "0.8.1"
+        },
+        {
+          "name": "importlib_metadata",
+          "version": "9.0.0"
+        },
+        {
+          "name": "iniconfig",
+          "version": "2.3.1"
+        },
+        {
+          "name": "isort",
+          "version": "9.0.1"
+        },
+        {
+          "name": "jaraco.classes",
+          "version": "3.4.0"
+        },
+        {
+          "name": "jaraco.context",
+          "version": "6.1.2"
+        },
+        {
+          "name": "jaraco.functools",
+          "version": "4.5.0"
+        },
+        {
+          "name": "Jinja2",
+          "version": "3.1.6"
+        },
+        {
+          "name": "jiter",
+          "version": "0.16.0"
+        },
+        {
+          "name": "joblib",
+          "version": "1.5.3"
+        },
+        {
+          "name": "joserfc",
+          "version": "1.7.3"
+        },
+        {
+          "name": "jsonref",
+          "version": "1.1.0"
+        },
+        {
+          "name": "jsonschema",
+          "version": "4.26.0"
+        },
+        {
+          "name": "jsonschema-path",
+          "version": "0.5.0"
+        },
+        {
+          "name": "jsonschema-specifications",
+          "version": "2025.9.1"
+        },
+        {
+          "name": "keyring",
+          "version": "25.7.0"
+        },
+        {
+          "name": "kiui",
+          "version": "0.3.3"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1"
+        },
+        {
+          "name": "latex2sympy2",
+          "version": "1.9.1"
+        },
+        {
+          "name": "lazy-loader",
+          "version": "0.5"
+        },
+        {
+          "name": "librosa",
+          "version": "0.11.0"
+        },
+        {
+          "name": "librt",
+          "version": "0.15.0"
+        },
+        {
+          "name": "lightning-utilities",
+          "version": "0.15.3"
+        },
+        {
+          "name": "llvmlite",
+          "version": "0.50.0"
+        },
+        {
+          "name": "lxml",
+          "version": "6.1.1"
+        },
+        {
+          "name": "markdown-it-py",
+          "version": "4.2.0"
+        },
+        {
+          "name": "MarkupSafe",
+          "version": "3.0.3"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2"
+        },
+        {
+          "name": "mccabe",
+          "version": "0.7.0"
+        },
+        {
+          "name": "mcp",
+          "version": "1.28.1"
+        },
+        {
+          "name": "mdurl",
+          "version": "0.1.2"
+        },
+        {
+          "name": "ml_dtypes",
+          "version": "0.6.0"
+        },
+        {
+          "name": "more-itertools",
+          "version": "11.1.0"
+        },
+        {
+          "name": "mpmath",
+          "version": "1.3.0"
+        },
+        {
+          "name": "msgpack",
+          "version": "1.2.1"
+        },
+        {
+          "name": "multidict",
+          "version": "7.1.0"
+        },
+        {
+          "name": "multitasking",
+          "version": "0.0.13"
+        },
+        {
+          "name": "munch",
+          "version": "4.0.0"
+        },
+        {
+          "name": "mwparserfromhell",
+          "version": "0.7.2"
+        },
+        {
+          "name": "mypy",
+          "version": "2.3.1"
+        },
+        {
+          "name": "mypy_extensions",
+          "version": "1.1.0"
+        },
+        {
+          "name": "narwhals",
+          "version": "2.29.0"
+        },
+        {
+          "name": "networkx",
+          "version": "3.6.1"
+        },
+        {
+          "name": "numba",
+          "version": "0.68.1"
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6"
+        },
+        {
+          "name": "nvidia-cublas",
+          "version": "13.10.0.20"
+        },
+        {
+          "name": "nvidia-cuda-nvrtc",
+          "version": "13.5.37"
+        },
+        {
+          "name": "nvidia-cuda-runtime",
+          "version": "13.5.37"
+        },
+        {
+          "name": "nvidia-cufft",
+          "version": "12.5.0.14"
+        },
+        {
+          "name": "nvidia-curand",
+          "version": "10.4.5.25"
+        },
+        {
+          "name": "nvidia-cusolver",
+          "version": "12.4.1.2"
+        },
+        {
+          "name": "nvidia-cusparse",
+          "version": "12.9.4.2"
+        },
+        {
+          "name": "nvidia-ml-py",
+          "version": "13.615.71"
+        },
+        {
+          "name": "nvidia-nvjitlink",
+          "version": "13.5.37"
+        },
+        {
+          "name": "objprint",
+          "version": "0.3.0"
+        },
+        {
+          "name": "omegaconf",
+          "version": "2.4.0"
+        },
+        {
+          "name": "onnx",
+          "version": "1.23.2"
+        },
+        {
+          "name": "onnxruntime",
+          "version": "1.31.0"
+        },
+        {
+          "name": "onnxruntime-gpu",
+          "version": "1.24.4"
+        },
+        {
+          "name": "openai",
+          "version": "2.44.0"
+        },
+        {
+          "name": "openapi-pydantic",
+          "version": "0.5.1"
+        },
+        {
+          "name": "opencv-python",
+          "version": "5.0.0.93"
+        },
+        {
+          "name": "opencv-python-headless",
+          "version": "5.0.0.93"
+        },
+        {
+          "name": "opentelemetry-api",
+          "version": "1.45.1"
+        },
+        {
+          "name": "opentelemetry-exporter-http-transport",
+          "version": "0.66b1"
+        },
+        {
+          "name": "opentelemetry-exporter-otlp-common",
+          "version": "0.66b1"
+        },
+        {
+          "name": "opentelemetry-exporter-otlp-proto-common",
+          "version": "1.45.1"
+        },
+        {
+          "name": "opentelemetry-exporter-otlp-proto-http",
+          "version": "1.45.1"
+        },
+        {
+          "name": "opentelemetry-proto",
+          "version": "1.45.1"
+        },
+        {
+          "name": "opentelemetry-sdk",
+          "version": "1.45.1"
+        },
+        {
+          "name": "opentelemetry-semantic-conventions",
+          "version": "0.66b1"
+        },
+        {
+          "name": "optimum",
+          "version": "2.1.0"
+        },
+        {
+          "name": "optimum-onnx",
+          "version": "0.1.0"
+        },
+        {
+          "name": "packaging",
+          "version": "26.3"
+        },
+        {
+          "name": "pandas",
+          "version": "3.0.6"
+        },
+        {
+          "name": "pathable",
+          "version": "0.6.0"
+        },
+        {
+          "name": "pedalboard",
+          "version": "0.9.24"
+        },
+        {
+          "name": "peewee",
+          "version": "4.2.2"
+        },
+        {
+          "name": "pennylane",
+          "version": "0.45.1"
+        },
+        {
+          "name": "pennylane_lightning",
+          "version": "0.45.0"
+        },
+        {
+          "name": "pi_heif",
+          "version": "1.4.0"
+        },
+        {
+          "name": "pillow",
+          "version": "12.3.0"
+        },
+        {
+          "name": "pip",
+          "version": "26.3"
+        },
+        {
+          "name": "pix2tex",
+          "version": "0.1.4"
+        },
+        {
+          "name": "pix2text",
+          "version": "1.1.7"
+        },
+        {
+          "name": "platformdirs",
+          "version": "4.13.5"
+        },
+        {
+          "name": "plotly",
+          "version": "7.2.0"
+        },
+        {
+          "name": "pluggy",
+          "version": "1.7.0"
+        },
+        {
+          "name": "polars",
+          "version": "2.0.0"
+        },
+        {
+          "name": "polars-runtime-32",
+          "version": "2.0.0"
+        },
+        {
+          "name": "pooch",
+          "version": "1.9.0"
+        },
+        {
+          "name": "posthog",
+          "version": "7.21.3"
+        },
+        {
+          "name": "primp",
+          "version": "1.3.1"
+        },
+        {
+          "name": "prompt_toolkit",
+          "version": "3.0.52"
+        },
+        {
+          "name": "propcache",
+          "version": "0.5.4"
+        },
+        {
+          "name": "protobuf",
+          "version": "7.36.2"
+        },
+        {
+          "name": "psutil",
+          "version": "7.2.2"
+        },
+        {
+          "name": "py-cpuinfo",
+          "version": "9.0.0"
+        },
+        {
+          "name": "py-key-value-aio",
+          "version": "0.4.5"
+        },
+        {
+          "name": "pyasn1",
+          "version": "0.6.4"
+        },
+        {
+          "name": "pyasn1_modules",
+          "version": "0.4.2"
+        },
+        {
+          "name": "pyclipper",
+          "version": "1.4.0"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.0"
+        },
+        {
+          "name": "pycryptodomex",
+          "version": "3.23.0"
+        },
+        {
+          "name": "pydantic",
+          "version": "2.13.4"
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.46.4"
+        },
+        {
+          "name": "pydantic-settings",
+          "version": "2.14.2"
+        },
+        {
+          "name": "pydub",
+          "version": "0.25.1"
+        },
+        {
+          "name": "Pygments",
+          "version": "2.20.0"
+        },
+        {
+          "name": "PyJWT",
+          "version": "2.13.0"
+        },
+        {
+          "name": "pylatexenc",
+          "version": "2.11"
+        },
+        {
+          "name": "pylint",
+          "version": "4.0.8"
+        },
+        {
+          "name": "PyMatting",
+          "version": "1.1.15"
+        },
+        {
+          "name": "pymupdf",
+          "version": "1.28.2"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.2"
+        },
+        {
+          "name": "pypdfium2",
+          "version": "5.10.1"
+        },
+        {
+          "name": "pyperclip",
+          "version": "1.11.0"
+        },
+        {
+          "name": "pyrate-limiter",
+          "version": "4.4.0"
+        },
+        {
+          "name": "pyreadline3",
+          "version": "3.5.6"
+        },
+        {
+          "name": "pyspellchecker",
+          "version": "0.9.1"
+        },
+        {
+          "name": "pytest",
+          "version": "9.2.0"
+        },
+        {
+          "name": "pytest-asyncio",
+          "version": "1.4.0"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "2.9.0.post0"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.2"
+        },
+        {
+          "name": "python-multipart",
+          "version": "0.0.32"
+        },
+        {
+          "name": "python-telegram-bot",
+          "version": "22.8"
+        },
+        {
+          "name": "pytorch-lightning",
+          "version": "2.6.6"
+        },
+        {
+          "name": "pytz",
+          "version": "2026.2"
+        },
+        {
+          "name": "pywin32",
+          "version": "312"
+        },
+        {
+          "name": "pywin32-ctypes",
+          "version": "0.2.3"
+        },
+        {
+          "name": "PyYAML",
+          "version": "6.0.3"
+        },
+        {
+          "name": "quantumlab",
+          "version": "1.3.0",
+          "editable_project_location": "C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main"
+        },
+        {
+          "name": "questionary",
+          "version": "2.1.1"
+        },
+        {
+          "name": "RapidFuzz",
+          "version": "3.14.6"
+        },
+        {
+          "name": "rapidocr",
+          "version": "3.9.2"
+        },
+        {
+          "name": "rapidocr-onnxruntime",
+          "version": "1.4.4"
+        },
+        {
+          "name": "referencing",
+          "version": "0.37.0"
+        },
+        {
+          "name": "regex",
+          "version": "2026.7.19"
+        },
+        {
+          "name": "rembg",
+          "version": "2.0.75"
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2"
+        },
+        {
+          "name": "requests-cache",
+          "version": "1.3.3"
+        },
+        {
+          "name": "requests-ratelimiter",
+          "version": "0.10.0"
+        },
+        {
+          "name": "respx",
+          "version": "0.23.1"
+        },
+        {
+          "name": "rich",
+          "version": "15.0.0"
+        },
+        {
+          "name": "rich-rst",
+          "version": "2.1.0"
+        },
+        {
+          "name": "rpds-py",
+          "version": "0.30.0"
+        },
+        {
+          "name": "rustworkx",
+          "version": "0.18.1"
+        },
+        {
+          "name": "safetensors",
+          "version": "0.8.0"
+        },
+        {
+          "name": "scikit-image",
+          "version": "0.26.0"
+        },
+        {
+          "name": "scikit-learn",
+          "version": "1.8.0"
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.1"
+        },
+        {
+          "name": "scipy-openblas32",
+          "version": "0.3.34.0.0"
+        },
+        {
+          "name": "SCons",
+          "version": "4.11.1"
+        },
+        {
+          "name": "seaborn",
+          "version": "0.13.2"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1"
+        },
+        {
+          "name": "shap-e",
+          "version": "0.0.0",
+          "editable_project_location": "C:\\Users\\krist\\Desktop\\shap-e"
+        },
+        {
+          "name": "shapely",
+          "version": "2.2.0"
+        },
+        {
+          "name": "shellingham",
+          "version": "1.5.4"
+        },
+        {
+          "name": "simsimd",
+          "version": "6.5.16"
+        },
+        {
+          "name": "six",
+          "version": "1.17.0"
+        },
+        {
+          "name": "sniffio",
+          "version": "1.3.1"
+        },
+        {
+          "name": "socksio",
+          "version": "1.0.0"
+        },
+        {
+          "name": "soundfile",
+          "version": "0.14.0"
+        },
+        {
+          "name": "soupsieve",
+          "version": "3.0.4"
+        },
+        {
+          "name": "soxr",
+          "version": "1.1.0"
+        },
+        {
+          "name": "SQLAlchemy",
+          "version": "2.0.51"
+        },
+        {
+          "name": "sse-starlette",
+          "version": "3.4.5"
+        },
+        {
+          "name": "starlette",
+          "version": "1.3.1"
+        },
+        {
+          "name": "stringzilla",
+          "version": "5.3.1"
+        },
+        {
+          "name": "sympy",
+          "version": "1.14.0"
+        },
+        {
+          "name": "tenacity",
+          "version": "9.1.4"
+        },
+        {
+          "name": "termcolor",
+          "version": "3.3.0"
+        },
+        {
+          "name": "thop",
+          "version": "0.1.1.post2209072238"
+        },
+        {
+          "name": "threadpoolctl",
+          "version": "3.6.0"
+        },
+        {
+          "name": "tifffile",
+          "version": "2026.3.3"
+        },
+        {
+          "name": "timm",
+          "version": "0.5.4"
+        },
+        {
+          "name": "tokenizers",
+          "version": "0.22.2"
+        },
+        {
+          "name": "tomlkit",
+          "version": "0.15.0"
+        },
+        {
+          "name": "torch",
+          "version": "2.14.0"
+        },
+        {
+          "name": "torchmetrics",
+          "version": "1.9.0"
+        },
+        {
+          "name": "torchvision",
+          "version": "0.29.0"
+        },
+        {
+          "name": "tqdm",
+          "version": "4.68.3"
+        },
+        {
+          "name": "transformers",
+          "version": "4.57.6"
+        },
+        {
+          "name": "typer",
+          "version": "0.27.0"
+        },
+        {
+          "name": "typing_extensions",
+          "version": "4.16.0"
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.2"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.5"
+        },
+        {
+          "name": "ultralytics",
+          "version": "8.4.183"
+        },
+        {
+          "name": "ultralytics-platform",
+          "version": "0.1.90"
+        },
+        {
+          "name": "ultralytics-thop",
+          "version": "2.2.3"
+        },
+        {
+          "name": "uncalled-for",
+          "version": "0.3.2"
+        },
+        {
+          "name": "Unidecode",
+          "version": "1.4.0"
+        },
+        {
+          "name": "url-normalize",
+          "version": "3.0.0"
+        },
+        {
+          "name": "urllib3",
+          "version": "2.7.0"
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.51.0"
+        },
+        {
+          "name": "varname",
+          "version": "1.0.0"
+        },
+        {
+          "name": "wandb",
+          "version": "0.31.0"
+        },
+        {
+          "name": "watchfiles",
+          "version": "1.2.0"
+        },
+        {
+          "name": "wcwidth",
+          "version": "0.8.3"
+        },
+        {
+          "name": "websockets",
+          "version": "16.0"
+        },
+        {
+          "name": "x-transformers",
+          "version": "0.15.0"
+        },
+        {
+          "name": "xformers",
+          "version": "0.0.35"
+        },
+        {
+          "name": "xxhash",
+          "version": "4.0.2"
+        },
+        {
+          "name": "yarl",
+          "version": "1.25.1"
+        },
+        {
+          "name": "yfinance",
+          "version": "1.5.1",
+          "editable_project_location": "C:\\Users\\krist\\Desktop\\kingwenfinance"
+        },
+        {
+          "name": "zipp",
+          "version": "3.23.1"
+        }
+      ]
+    },
+    "P2_windowsapps_remediation_epoch": {
+      "executable": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+      "base_prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+      "user_site": "C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages",
+      "quantumlab_isolated_import": "C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main\\quantumlab\\__init__.py",
+      "quantumlab_isolated_dist": {
+        "version": "1.3.0",
+        "path": "C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\quantumlab-1.3.0.dist-info",
+        "direct_url": "{\"dir_info\": {\"editable\": true}, \"url\": \"file:///C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main\"}"
+      },
+      "quantumlab_pip_entry": {
+        "name": "quantumlab",
+        "version": "1.3.0",
+        "editable_project_location": "C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main"
+      },
+      "package_count": 187,
+      "packages": [
+        {
+          "name": "aiohappyeyeballs",
+          "version": "2.7.1"
+        },
+        {
+          "name": "aiohttp",
+          "version": "3.14.5"
+        },
+        {
+          "name": "aiosignal",
+          "version": "1.4.0"
+        },
+        {
+          "name": "albucore",
+          "version": "0.0.24"
+        },
+        {
+          "name": "albumentations",
+          "version": "2.0.8"
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.7.0"
+        },
+        {
+          "name": "anyio",
+          "version": "4.14.1"
+        },
+        {
+          "name": "appdirs",
+          "version": "1.4.4"
+        },
+        {
+          "name": "ast_serialize",
+          "version": "0.11.1"
+        },
+        {
+          "name": "astroid",
+          "version": "4.0.4"
+        },
+        {
+          "name": "attrs",
+          "version": "26.1.0"
+        },
+        {
+          "name": "autograd",
+          "version": "1.8.0"
+        },
+        {
+          "name": "autoray",
+          "version": "0.8.4"
+        },
+        {
+          "name": "backoff",
+          "version": "2.2.1"
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "4.15.0"
+        },
+        {
+          "name": "blobfile",
+          "version": "3.3.0"
+        },
+        {
+          "name": "brotli",
+          "version": "1.2.0"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.6.17"
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.4.7"
+        },
+        {
+          "name": "click",
+          "version": "8.4.2"
+        },
+        {
+          "name": "clip",
+          "version": "1.0"
+        },
+        {
+          "name": "cnocr",
+          "version": "2.3.3"
+        },
+        {
+          "name": "cnstd",
+          "version": "1.2.8"
+        },
+        {
+          "name": "colorama",
+          "version": "0.4.6"
+        },
+        {
+          "name": "colorlog",
+          "version": "6.12.0"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.3.3"
+        },
+        {
+          "name": "cuda-pathfinder",
+          "version": "1.9.1"
+        },
+        {
+          "name": "cuda-toolkit",
+          "version": "13.5.0"
+        },
+        {
+          "name": "cupy-cuda13x",
+          "version": "14.2.0"
+        },
+        {
+          "name": "cwevals",
+          "version": "0.0.1b1"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1"
+        },
+        {
+          "name": "ddgs",
+          "version": "9.14.4"
+        },
+        {
+          "name": "diastatic-malt",
+          "version": "2.15.3"
+        },
+        {
+          "name": "dill",
+          "version": "0.4.1"
+        },
+        {
+          "name": "distro",
+          "version": "1.9.0"
+        },
+        {
+          "name": "doclayout_yolo",
+          "version": "0.0.4"
+        },
+        {
+          "name": "fake-useragent",
+          "version": "2.2.0"
+        },
+        {
+          "name": "filelock",
+          "version": "3.32.6"
+        },
+        {
+          "name": "fire",
+          "version": "0.7.1"
+        },
+        {
+          "name": "flatbuffers",
+          "version": "25.12.19"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.64.0"
+        },
+        {
+          "name": "frozenlist",
+          "version": "1.8.0"
+        },
+        {
+          "name": "fsspec",
+          "version": "2026.7.0"
+        },
+        {
+          "name": "ftfy",
+          "version": "6.3.1"
+        },
+        {
+          "name": "gast",
+          "version": "0.7.0"
+        },
+        {
+          "name": "googleapis-common-protos",
+          "version": "1.75.5"
+        },
+        {
+          "name": "greenlet",
+          "version": "3.5.3"
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0"
+        },
+        {
+          "name": "h2",
+          "version": "4.3.0"
+        },
+        {
+          "name": "h5py",
+          "version": "3.16.0"
+        },
+        {
+          "name": "hpack",
+          "version": "4.2.0"
+        },
+        {
+          "name": "httpcore",
+          "version": "1.0.9"
+        },
+        {
+          "name": "httpx",
+          "version": "0.28.1"
+        },
+        {
+          "name": "huggingface_hub",
+          "version": "0.36.2"
+        },
+        {
+          "name": "humanize",
+          "version": "4.16.0"
+        },
+        {
+          "name": "hyperframe",
+          "version": "6.1.0"
+        },
+        {
+          "name": "idna",
+          "version": "3.18"
+        },
+        {
+          "name": "ImageIO",
+          "version": "2.37.4"
+        },
+        {
+          "name": "imageio-ffmpeg",
+          "version": "0.8.1"
+        },
+        {
+          "name": "iniconfig",
+          "version": "2.3.1"
+        },
+        {
+          "name": "isort",
+          "version": "9.0.1"
+        },
+        {
+          "name": "Jinja2",
+          "version": "3.1.6"
+        },
+        {
+          "name": "jiter",
+          "version": "0.16.0"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1"
+        },
+        {
+          "name": "lazy-loader",
+          "version": "0.5"
+        },
+        {
+          "name": "librt",
+          "version": "0.15.0"
+        },
+        {
+          "name": "lightning-utilities",
+          "version": "0.15.3"
+        },
+        {
+          "name": "llvmlite",
+          "version": "0.50.0"
+        },
+        {
+          "name": "lxml",
+          "version": "6.1.1"
+        },
+        {
+          "name": "markdown-it-py",
+          "version": "4.2.0"
+        },
+        {
+          "name": "MarkupSafe",
+          "version": "3.0.3"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2"
+        },
+        {
+          "name": "mccabe",
+          "version": "0.7.0"
+        },
+        {
+          "name": "mdurl",
+          "version": "0.1.2"
+        },
+        {
+          "name": "ml_dtypes",
+          "version": "0.6.0"
+        },
+        {
+          "name": "mpmath",
+          "version": "1.3.0"
+        },
+        {
+          "name": "multidict",
+          "version": "7.1.0"
+        },
+        {
+          "name": "mwparserfromhell",
+          "version": "0.7.2"
+        },
+        {
+          "name": "mypy",
+          "version": "2.3.1"
+        },
+        {
+          "name": "mypy_extensions",
+          "version": "1.1.0"
+        },
+        {
+          "name": "narwhals",
+          "version": "2.29.0"
+        },
+        {
+          "name": "networkx",
+          "version": "3.6.1"
+        },
+        {
+          "name": "numba",
+          "version": "0.68.1"
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6"
+        },
+        {
+          "name": "nvidia-cuda-nvrtc",
+          "version": "13.5.37"
+        },
+        {
+          "name": "nvidia-cuda-runtime",
+          "version": "13.5.37"
+        },
+        {
+          "name": "nvidia-cufft",
+          "version": "12.5.0.14"
+        },
+        {
+          "name": "nvidia-ml-py",
+          "version": "13.615.71"
+        },
+        {
+          "name": "nvidia-nvjitlink",
+          "version": "13.5.37"
+        },
+        {
+          "name": "omegaconf",
+          "version": "2.4.0"
+        },
+        {
+          "name": "onnx",
+          "version": "1.23.2"
+        },
+        {
+          "name": "onnxruntime",
+          "version": "1.31.0"
+        },
+        {
+          "name": "openai",
+          "version": "2.44.0"
+        },
+        {
+          "name": "opencv-python",
+          "version": "5.0.0.93"
+        },
+        {
+          "name": "opencv-python-headless",
+          "version": "5.0.0.93"
+        },
+        {
+          "name": "opentelemetry-api",
+          "version": "1.45.1"
+        },
+        {
+          "name": "opentelemetry-exporter-http-transport",
+          "version": "0.66b1"
+        },
+        {
+          "name": "opentelemetry-exporter-otlp-common",
+          "version": "0.66b1"
+        },
+        {
+          "name": "opentelemetry-exporter-otlp-proto-common",
+          "version": "1.45.1"
+        },
+        {
+          "name": "opentelemetry-exporter-otlp-proto-http",
+          "version": "1.45.1"
+        },
+        {
+          "name": "opentelemetry-proto",
+          "version": "1.45.1"
+        },
+        {
+          "name": "opentelemetry-sdk",
+          "version": "1.45.1"
+        },
+        {
+          "name": "opentelemetry-semantic-conventions",
+          "version": "0.66b1"
+        },
+        {
+          "name": "optimum",
+          "version": "2.1.0"
+        },
+        {
+          "name": "optimum-onnx",
+          "version": "0.1.0"
+        },
+        {
+          "name": "packaging",
+          "version": "26.3"
+        },
+        {
+          "name": "pandas",
+          "version": "3.0.6"
+        },
+        {
+          "name": "pennylane",
+          "version": "0.45.1"
+        },
+        {
+          "name": "pennylane_lightning",
+          "version": "0.45.0"
+        },
+        {
+          "name": "pi_heif",
+          "version": "1.4.0"
+        },
+        {
+          "name": "pillow",
+          "version": "12.3.0"
+        },
+        {
+          "name": "pip",
+          "version": "26.3"
+        },
+        {
+          "name": "pix2text",
+          "version": "1.1.7"
+        },
+        {
+          "name": "platformdirs",
+          "version": "4.13.5"
+        },
+        {
+          "name": "plotly",
+          "version": "7.2.0"
+        },
+        {
+          "name": "pluggy",
+          "version": "1.7.0"
+        },
+        {
+          "name": "polars",
+          "version": "2.0.0"
+        },
+        {
+          "name": "polars-runtime-32",
+          "version": "2.0.0"
+        },
+        {
+          "name": "posthog",
+          "version": "7.21.3"
+        },
+        {
+          "name": "primp",
+          "version": "1.3.1"
+        },
+        {
+          "name": "propcache",
+          "version": "0.5.4"
+        },
+        {
+          "name": "protobuf",
+          "version": "7.36.2"
+        },
+        {
+          "name": "psutil",
+          "version": "7.2.2"
+        },
+        {
+          "name": "py-cpuinfo",
+          "version": "9.0.0"
+        },
+        {
+          "name": "pyclipper",
+          "version": "1.4.0"
+        },
+        {
+          "name": "pycryptodomex",
+          "version": "3.23.0"
+        },
+        {
+          "name": "pydantic",
+          "version": "2.13.4"
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.46.4"
+        },
+        {
+          "name": "pydub",
+          "version": "0.25.1"
+        },
+        {
+          "name": "Pygments",
+          "version": "2.20.0"
+        },
+        {
+          "name": "pylint",
+          "version": "4.0.8"
+        },
+        {
+          "name": "pymupdf",
+          "version": "1.28.2"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.2"
+        },
+        {
+          "name": "pyspellchecker",
+          "version": "0.9.1"
+        },
+        {
+          "name": "pytest",
+          "version": "9.2.0"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "2.9.0.post0"
+        },
+        {
+          "name": "python-telegram-bot",
+          "version": "22.8"
+        },
+        {
+          "name": "pytorch-lightning",
+          "version": "2.6.6"
+        },
+        {
+          "name": "PyYAML",
+          "version": "6.0.3"
+        },
+        {
+          "name": "quantumlab",
+          "version": "1.3.0",
+          "editable_project_location": "C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main"
+        },
+        {
+          "name": "rapidocr",
+          "version": "3.9.2"
+        },
+        {
+          "name": "rapidocr-onnxruntime",
+          "version": "1.4.4"
+        },
+        {
+          "name": "regex",
+          "version": "2026.7.19"
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2"
+        },
+        {
+          "name": "rich",
+          "version": "15.0.0"
+        },
+        {
+          "name": "rustworkx",
+          "version": "0.18.1"
+        },
+        {
+          "name": "safetensors",
+          "version": "0.8.0"
+        },
+        {
+          "name": "scikit-image",
+          "version": "0.26.0"
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.1"
+        },
+        {
+          "name": "scipy-openblas32",
+          "version": "0.3.34.0.0"
+        },
+        {
+          "name": "seaborn",
+          "version": "0.13.2"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1"
+        },
+        {
+          "name": "shap-e",
+          "version": "0.0.0",
+          "editable_project_location": "C:\\Users\\krist\\Desktop\\shap-e"
+        },
+        {
+          "name": "shapely",
+          "version": "2.2.0"
+        },
+        {
+          "name": "shellingham",
+          "version": "1.5.4"
+        },
+        {
+          "name": "simsimd",
+          "version": "6.5.16"
+        },
+        {
+          "name": "six",
+          "version": "1.17.0"
+        },
+        {
+          "name": "sniffio",
+          "version": "1.3.1"
+        },
+        {
+          "name": "socksio",
+          "version": "1.0.0"
+        },
+        {
+          "name": "soupsieve",
+          "version": "3.0.4"
+        },
+        {
+          "name": "SQLAlchemy",
+          "version": "2.0.51"
+        },
+        {
+          "name": "stringzilla",
+          "version": "5.3.1"
+        },
+        {
+          "name": "sympy",
+          "version": "1.14.0"
+        },
+        {
+          "name": "termcolor",
+          "version": "3.3.0"
+        },
+        {
+          "name": "thop",
+          "version": "0.1.1.post2209072238"
+        },
+        {
+          "name": "tifffile",
+          "version": "2026.3.3"
+        },
+        {
+          "name": "tokenizers",
+          "version": "0.22.2"
+        },
+        {
+          "name": "tomlkit",
+          "version": "0.15.0"
+        },
+        {
+          "name": "torch",
+          "version": "2.14.0"
+        },
+        {
+          "name": "torchmetrics",
+          "version": "1.9.0"
+        },
+        {
+          "name": "torchvision",
+          "version": "0.29.0"
+        },
+        {
+          "name": "tqdm",
+          "version": "4.68.3"
+        },
+        {
+          "name": "transformers",
+          "version": "4.57.6"
+        },
+        {
+          "name": "typer",
+          "version": "0.27.0"
+        },
+        {
+          "name": "typing_extensions",
+          "version": "4.16.0"
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.2"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.5"
+        },
+        {
+          "name": "ultralytics",
+          "version": "8.4.183"
+        },
+        {
+          "name": "ultralytics-platform",
+          "version": "0.1.90"
+        },
+        {
+          "name": "ultralytics-thop",
+          "version": "2.2.3"
+        },
+        {
+          "name": "Unidecode",
+          "version": "1.4.0"
+        },
+        {
+          "name": "urllib3",
+          "version": "2.7.0"
+        },
+        {
+          "name": "wandb",
+          "version": "0.31.0"
+        },
+        {
+          "name": "wcwidth",
+          "version": "0.8.3"
+        },
+        {
+          "name": "websockets",
+          "version": "16.0"
+        },
+        {
+          "name": "xxhash",
+          "version": "4.0.2"
+        },
+        {
+          "name": "yarl",
+          "version": "1.25.1"
+        }
+      ]
+    }
+  },
+  "remediation_epoch_preservation_check": {
+    "prior_inventory_path": "benchmarks/reconciliation_env_inventory_2026-11-26.json",
+    "prior_inventory_sha256": "bcca902533676112604725d410337b62247d51ba9bd82876d06e4cf1e02f2e9f",
+    "p2_packages_added_since_prior": [],
+    "p2_packages_removed_since_prior": [],
+    "p2_unchanged": true
+  },
+  "audit_vs_production_metadata_comparison": {
+    "pyproject.toml": {
+      "audit_sha256": "9f0f308ec1f1d84d57947273ae389e212f06476924075c834b5b6f27cdf107f5",
+      "prod_sha256": "9f0f308ec1f1d84d57947273ae389e212f06476924075c834b5b6f27cdf107f5",
+      "identical": true
+    },
+    "requirements.txt": {
+      "audit_sha256": "8a5266abe0c7bb750a91900a36d99ed63b44c77bd24181a551319133593a370e",
+      "prod_sha256": "8a5266abe0c7bb750a91900a36d99ed63b44c77bd24181a551319133593a370e",
+      "identical": true
+    },
+    "setup.py": {
+      "audit_sha256": "6f54fa9cfa7361aed1e5e5dc1555fd059d846fdc77a30ae21b315442abc9ee76",
+      "prod_sha256": "6f54fa9cfa7361aed1e5e5dc1555fd059d846fdc77a30ae21b315442abc9ee76",
+      "identical": true
+    },
+    "quantumlab/solvers/backends.py": {
+      "audit_sha256": "c0f4ba2e910615f8875f01e0edb03809aa7688e0fd5770bc49117e0cc2120fc7",
+      "prod_sha256": "c0f4ba2e910615f8875f01e0edb03809aa7688e0fd5770bc49117e0cc2120fc7",
+      "identical": true
+    },
+    "quantumlab/solvers/split_step_3d_gpu.py": {
+      "audit_sha256": "67dd5cd1b9a41315d7b760243aa291a394e6a4b60f40f303d4658563d622a411",
+      "prod_sha256": "67dd5cd1b9a41315d7b760243aa291a394e6a4b60f40f303d4658563d622a411",
+      "identical": true
+    }
+  }
+}
