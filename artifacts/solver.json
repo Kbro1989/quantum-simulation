@@ -1,0 +1,7 @@
+{
+  "class": "SplitStep3DGPU",
+  "dt": 0.005,
+  "hbar": 1.0,
+  "m": 1.0,
+  "device_id": 0
+}

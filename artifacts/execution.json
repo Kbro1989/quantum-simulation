@@ -1,0 +1,43 @@
+{
+  "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+  "timestamp": "2026-11-28T18:26:19.510432+00:00",
+  "interpreter": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+  "environment": ".venv_p3_cu12_runtime",
+  "platform": "win32",
+  "environment_qualification": {
+    "target": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+    "classifications": [
+      {
+        "classification": "GPU_RUNTIME_AVAILABLE",
+        "detail": "CUDA device detected and accessible"
+      }
+    ],
+    "dependencies": {
+      "numpy": {
+        "status": "ok",
+        "version": "2.4.6"
+      },
+      "scipy": {
+        "status": "ok",
+        "version": "1.17.1"
+      },
+      "cupy": {
+        "status": "ok",
+        "version": "14.2.0"
+      },
+      "numpy_binary": "error: No module named 'numpy.dtype'",
+      "split_step_3d_gpu": {
+        "status": "importable"
+      }
+    },
+    "gpu": {
+      "status": "imported",
+      "version": "14.2.0",
+      "device_count": 1,
+      "device_0_name": "b'NVIDIA RTX A1000 6GB Laptop GPU'"
+    },
+    "errors": [],
+    "classification": "ENVIRONMENT_UNQUALIFIED",
+    "detail": "Environment satisfied all qualification checks."
+  }
+}
