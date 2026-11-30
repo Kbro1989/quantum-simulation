@@ -21,5 +21,6 @@ class RandomDisorder(Potential):
             x_min, x_max = (grid.x_min, grid.x_max)
             num_cells = int(np.ceil((x_max - x_min) / self.cell_width))
             cell_values = rng.uniform(-self.W / 2.0, self.W / 2.0, num_cells)
-            indices = np.clip(((grid.x - x_min) // self.cell_width).astype(int), 0, num_cells - 1)
+            axis = grid.X if hasattr(grid, "X") else grid.x
+            indices = np.clip(((axis - x_min) // self.cell_width).astype(int), 0, num_cells - 1)
             return cell_values[indices]

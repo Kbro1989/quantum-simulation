@@ -13,4 +13,5 @@ class CrystalPotential(Potential):
         if isinstance(grid, Grid2D):
             return self.V0 * np.sin(np.pi * (grid.X - self.position) / self.lattice_spacing) ** 2
         else:
-            return self.V0 * np.sin(np.pi * (grid.x - self.position) / self.lattice_spacing) ** 2
+            axis = grid.X if hasattr(grid, "X") else grid.x
+            return self.V0 * np.sin(np.pi * (axis - self.position) / self.lattice_spacing) ** 2

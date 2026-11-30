@@ -14,7 +14,8 @@ class InfiniteSquareWell(Potential):
             mask = (grid.X >= self.position - self.width / 2.0) & (grid.X <= self.position + self.width / 2.0)
             return np.where(mask, 0.0, self.V_inf)
         else:
-            mask = (grid.x >= self.position - self.width / 2.0) & (grid.x <= self.position + self.width / 2.0)
+            axis = grid.X if hasattr(grid, "X") else grid.x
+            mask = (axis >= self.position - self.width / 2.0) & (axis <= self.position + self.width / 2.0)
             return np.where(mask, 0.0, self.V_inf)
 
 class FiniteSquareWell(Potential):
@@ -29,7 +30,8 @@ class FiniteSquareWell(Potential):
             mask = (grid.X >= self.position - self.width / 2.0) & (grid.X <= self.position + self.width / 2.0)
             return np.where(mask, 0.0, self.V0)
         else:
-            mask = (grid.x >= self.position - self.width / 2.0) & (grid.x <= self.position + self.width / 2.0)
+            axis = grid.X if hasattr(grid, "X") else grid.x
+            mask = (axis >= self.position - self.width / 2.0) & (axis <= self.position + self.width / 2.0)
             return np.where(mask, 0.0, self.V0)
 
 class DoubleWell(Potential):
@@ -44,5 +46,6 @@ class DoubleWell(Potential):
             term = (grid.X - self.position) / self.barrier_distance
             return self.V0 * (term ** 2 - 1.0) ** 2
         else:
-            term = (grid.x - self.position) / self.barrier_distance
+            axis = grid.X if hasattr(grid, "X") else grid.x
+            term = (axis - self.position) / self.barrier_distance
             return self.V0 * (term ** 2 - 1.0) ** 2
