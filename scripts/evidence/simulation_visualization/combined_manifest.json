@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-11-24T15:45:21.089341+00:00",
+  "dimensions": {
+    "1d": {
+      "frame_count": 10,
+      "gif_sha256": "3e0c4d2db34d579cad51ffde721c126cd6d7ee7afdae021c0b423dc4ce99bc54"
+    },
+    "2d": {
+      "frame_count": 10,
+      "gif_sha256": "dd381cce094fc3ec21c66cb995dfbb174e0e41ccd061c24b64a0172c22bed147"
+    },
+    "3d": {
+      "frame_count": 10,
+      "gif_sha256": "15513afad854397735a67057aa2d878b12750530e7f725ac48104c7a9e665461"
+    }
+  },
+  "env": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  }
+}

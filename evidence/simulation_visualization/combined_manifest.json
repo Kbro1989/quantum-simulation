@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-11-24T16:05:32.390245+00:00",
+  "dimensions": {
+    "1d": {
+      "frame_count": 30,
+      "gif_sha256": "b17aa466fd78001560a9f1cda888e6ea2c63ea6d1b82fdea4e36dd0ef8e8cbf5"
+    },
+    "2d": {
+      "frame_count": 30,
+      "gif_sha256": "b6f549f7acdd89929174f0fc13f0cc0fcbf507b13ef1e89f3a05c5ce991d95ba"
+    },
+    "3d": {
+      "frame_count": 30,
+      "gif_sha256": "67b68d4b7efc99ad4e00b1db75e112aa56cf7c6c7ac509a5d10e4892daef8c3f"
+    }
+  },
+  "env": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  }
+}

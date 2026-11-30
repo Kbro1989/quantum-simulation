@@ -1,0 +1,91 @@
+{
+  "evidence_type": "frozen_before_upstream_failure",
+  "producer": {
+    "path": "C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main/quantumlab/observables/current.py",
+    "sha256": "ec469c355b1acc4f0fde21e031eb8afc97785650d98d256e2ecf6141d93a7ba3",
+    "note": "upstream production detector; this registry is read-only with respect to it"
+  },
+  "audit_environment": {
+    "audit_repo": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20",
+    "python": "3.11.9 (Windows-10-10.0.26300-SP0)",
+    "date": "2026-11-24T02:59:11Z"
+  },
+  "field_suite": {
+    "total": 17,
+    "passed": 7,
+    "failed": 10,
+    "note": "Against the current upstream producer these probes must fail. Failures record observed producer behaviour; they do not modify the producer."
+  },
+  "observed_per_requirement": {
+    "C1_node_alignment": "FAIL - single +1 node core not detected (charge_sum 0 vs boundary 1); pair core at (1.0,0) misses",
+    "C2_density_threshold": "PASS - no genuine core suppressed by the default threshold in these states",
+    "multiplicity": "FAIL - pair yields 1 validated core for 2 physical cores; two-same-sign yields 0",
+    "conservation": "FAIL - pair charge_sum -1 vs boundary -0.0; single vortex charge_sum 0 vs boundary 1"
+  },
+  "documented_upstream_defects_recorded": [
+    {
+      "id": "CPD-V1",
+      "title": "vortex winding zero on a node-placed core",
+      "evidence": "state_from_cores(N=64, L=5.0, cores=[(0.0,0.0,+1)]) -> charge_sum=0, boundary=1.0, boundary_valid=True. Detector reports 0 detections for a unit core exactly on a grid node.",
+      "location": "cpd_v1_field_adversarial_tests.py test_topological_invariant_single_vortex"
+    },
+    {
+      "id": "CPD-V1b",
+      "title": "node-centred antivortex double-counts charge (sum of detected = -2 instead of -1)",
+      "evidence": "state_from_cores(N=64, L=5.0, cores=[(1.0,0.0,+1),(-1.0,0.0,-1)]) -> raw = [(-1.015625,-0.078125,-1),(-1.015625,0.078125,-1)]; validated = 1 core, charge_sum=-1, boundary=0.0.",
+      "location": "cpd_v1_field_adversarial_tests.py test_vortex_antivortex_pair"
+    }
+  ],
+  "test_observations": [
+    {
+      "test": "test_vortex_antivortex_pair",
+      "raw_detections": [
+        {"x": -1.015625, "y": -0.078125, "charge": -1},
+        {"x": -1.015625, "y": 0.078125, "charge": -1}
+      ],
+      "validated": [
+        {"x": -1.015625, "y": -0.078125, "charge": -1, "validated": true}
+      ],
+      "charge_sum": -1,
+      "boundary": 0.0,
+      "boundary_valid": true
+    },
+    {
+      "test": "test_two_same_sign_vortices",
+      "validated": [],
+      "charge_sum": 0,
+      "boundary": 2.0,
+      "boundary_valid": true
+    },
+    {
+      "test": "test_zero_without_circulation",
+      "producer_detections": 72,
+      "zeros_localized_by_estimator_D": 0,
+      "validated_cores": 71,
+      "note": "production plaquette detector reports 72 detections for a real nodal-line field with no vortex; estimator D's coarse scan (j in steps of 8) returns 0 at the (1.5, 0) node"
+    },
+    {
+      "test": "test_exact_zero_contour_is_invalid",
+      "contour": "centre (dx,0)=(0.15625,0), radius dx=0.15625",
+      "winding": -4.947529504498804e-16,
+      "boundary_valid": false,
+      "zero_samples": 1
+    },
+    {
+      "test": "test_topological_invariant_single_vortex",
+      "charge_sum": 0,
+      "boundary": 1.0,
+      "boundary_valid": true
+    },
+    {
+      "test": "test_topological_invariant_pair",
+      "charge_sum": -1,
+      "boundary": 0.0,
+      "boundary_valid": true
+    }
+  ],
+  "assessment_principal":
+    "This artifact records the current upstream failure state only. It is not an acceptance verdict on the producer and must not be read as such. C1/C2 are specified in cpd_v1_evaluator_contract.py (REQUIREMENTS + conformance_report) and will be accepted only when the upstream producer (quantumlab/observables/current.py) satisfies them and a fresh run of the same suite passes against that new producer.",
+  "retained_subject":
+    "nested_contour_consistency was added to cpd_v1_evaluator_contract.py as a separately identified verification surface (test_nested_contour_consistency requires consistency for nested contours with no zeros in the annulus); it is a new check, not recovered prior work."
+}

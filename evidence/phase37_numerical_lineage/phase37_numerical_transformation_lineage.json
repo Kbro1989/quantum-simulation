@@ -1,0 +1,254 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-11-29T01:31:28.351431+00:00",
+    "environment": "venv_runtime",
+    "executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+    "solver_class": "SplitStep3DGPU",
+    "grid": {
+      "N_x": 32,
+      "N_y": 32,
+      "N_z": 32,
+      "x_min": -6.0,
+      "x_max": 6.0,
+      "y_min": -6.0,
+      "y_max": 6.0,
+      "z_min": -6.0,
+      "z_max": 6.0,
+      "dx": 0.375,
+      "dy": 0.375,
+      "dz": 0.375
+    },
+    "solver_config": {
+      "dt": 0.02,
+      "hbar": 1.0,
+      "m": 1.0,
+      "potential": "HarmonicTrap(omega=1.0)",
+      "device_id": 0,
+      "renormalize_interval": 0
+    },
+    "cupy_version": "14.2.0",
+    "cuda_runtime": 12090
+  },
+  "stages": [
+    {
+      "stage": 0,
+      "name": "initial_state",
+      "description": "Input wavefunction transferred to GPU",
+      "fingerprint": {
+        "label": "psi_gpu_initial",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614538,
+        "norm_l1": 212.8278991658998,
+        "max_abs": 0.2509970672507139,
+        "mean_abs": 0.006494992039974969,
+        "sha256": "fdfb1177bfc7ccd5b99e66f54948b07c76f0af0977a836276f58a7852006478b",
+        "is_finite": true,
+        "has_nan": false,
+        "has_inf": false
+      },
+      "operator_fingerprints": {}
+    },
+    {
+      "stage": 1,
+      "name": "potential_half_step_1",
+      "description": "psi *= U_V (first potential half-step)",
+      "fingerprint": {
+        "label": "psi_after_U_V_1",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614538,
+        "norm_l1": 212.82789916589977,
+        "max_abs": 0.2509970672507139,
+        "mean_abs": 0.006494992039974968,
+        "sha256": "b39091a909d5f676cd20e152213ae440ad95db579b59ab6905cef64959d1df1b",
+        "is_finite": true,
+        "has_nan": false,
+        "has_inf": false
+      },
+      "operator_fingerprints": {
+        "U_V": {
+          "label": "U_V",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "min": 0.8577086813638242,
+          "max": 1.0,
+          "mean": 0.9795069923966959,
+          "sha256": "e5c203940ed3d314da82f888e54fe576327437777ee0aba2440f3fac3c7aab85",
+          "is_unitary_approx": true
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "name": "forward_fft",
+      "description": "cp.fft.fftn(psi_gpu) \u2014 forward transform to frequency space",
+      "fingerprint": {
+        "label": "psi_k_forward",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 788.2755675335688,
+        "norm_l1": 8262.312722624145,
+        "max_abs": 212.591224453578,
+        "mean_abs": 0.2521457740058638,
+        "sha256": "e5f328f80ada4578709928fc56988d0c2fb19fcd1855d58f9c17978368492231",
+        "is_finite": true,
+        "has_nan": false,
+        "has_inf": false
+      },
+      "operator_fingerprints": {}
+    },
+    {
+      "stage": 3,
+      "name": "kinetic_application",
+      "description": "psi_k *= U_T (kinetic operator in frequency space)",
+      "fingerprint": {
+        "label": "psi_k_after_U_T",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 788.2755675335688,
+        "norm_l1": 8262.312722624145,
+        "max_abs": 212.59122445357798,
+        "mean_abs": 0.2521457740058638,
+        "sha256": "2661911c093dbe3d5b5c67fb2d4c463fe93e987b9a47a257b0d70f48a62fb0e3",
+        "is_finite": true,
+        "has_nan": false,
+        "has_inf": false
+      },
+      "operator_fingerprints": {
+        "U_T": {
+          "label": "U_T",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "min": -0.509599523675983,
+          "max": 1.0,
+          "mean": 0.7155469289765447,
+          "sha256": "2dd71cbf858cf1e891bd6405853a62b453d3d2287b665274a7c0688f295da7f4",
+          "is_unitary_approx": true
+        }
+      }
+    },
+    {
+      "stage": 4,
+      "name": "inverse_fft",
+      "description": "cp.fft.ifftn(psi_k) \u2014 inverse transform back to position space",
+      "fingerprint": {
+        "label": "psi_after_ifft",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614537,
+        "norm_l1": 212.78207334306,
+        "max_abs": 0.25089192678280686,
+        "mean_abs": 0.006493593546846314,
+        "sha256": "537dcf413590134672c54959fd09cae7c71273c3d0afa1327a613f386e00df8b",
+        "is_finite": true,
+        "has_nan": false,
+        "has_inf": false
+      },
+      "operator_fingerprints": {}
+    },
+    {
+      "stage": 5,
+      "name": "potential_half_step_2",
+      "description": "psi *= U_V (second potential half-step)",
+      "fingerprint": {
+        "label": "psi_after_U_V_2",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614538,
+        "norm_l1": 212.78207334306,
+        "max_abs": 0.2508919267828068,
+        "mean_abs": 0.006493593546846314,
+        "sha256": "bb0677ac86eba7edd00b875839feb037d6fdbc3a3fee4ede8e6c2815a56f0190",
+        "is_finite": true,
+        "has_nan": false,
+        "has_inf": false
+      },
+      "operator_fingerprints": {
+        "U_V": {
+          "label": "U_V",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "min": 0.8577086813638242,
+          "max": 1.0,
+          "mean": 0.9795069923966959,
+          "sha256": "e5c203940ed3d314da82f888e54fe576327437777ee0aba2440f3fac3c7aab85",
+          "is_unitary_approx": true
+        }
+      }
+    },
+    {
+      "stage": 6,
+      "name": "final_state_pre_renorm",
+      "description": "Final wavefunction after Strang splitting, before renormalization",
+      "fingerprint": {
+        "label": "psi_final",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614538,
+        "norm_l1": 212.78207334306,
+        "max_abs": 0.2508919267828068,
+        "mean_abs": 0.006493593546846314,
+        "sha256": "bb0677ac86eba7edd00b875839feb037d6fdbc3a3fee4ede8e6c2815a56f0190",
+        "is_finite": true,
+        "has_nan": false,
+        "has_inf": false
+      },
+      "operator_fingerprints": {}
+    }
+  ],
+  "invariants": {
+    "initial_norm_l2": 4.354648431614538,
+    "final_norm_l2": 4.354648431614538,
+    "norm_change": 0.0,
+    "norm_relative_change": 0.0,
+    "unitarity_check": "U_V and U_T are approximately unitary (|U|\u22481)"
+  }
+}

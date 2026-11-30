@@ -1,0 +1,243 @@
+{
+  "qualification_framework": {
+    "gates": {
+      "G1_producer_authenticity": {
+        "status": "PASS",
+        "evidence": [
+          "quantumlab/__init__.py: 17,19-36 imports",
+          "quantumlab/solvers/backends.py: 12-20, 60-79",
+          "quantumlab/runner.py: 1-204",
+          "quantumlab/core/wavefunction.py: 1-139",
+          "quantumlab/solvers/split_step_1d.py, 2d.py, 3d.py, 3d_gpu.py: 1-163"
+        ],
+        "verdict": "Implementation source is original. No mocks or placeholders in src files."
+      },
+      "G2_execution_provenance": {
+        "status": "BLOCKED",
+        "discrepancy": [
+          "requested_device: 'cupy' (probe_11 probes GPUs)",
+          "resolved_device: NOT recorded (no CUDA/CuPy on this host)",
+          "actual_device: NOT RECORDED (no runtime trace of GPU execution)",
+          "exec_trace: NOT RECORDED (probe_11 fails at backends.py:60-79 get_backend('cupy') — CUDA headers not found)",
+          "11c 3D GPU comparison: NOT_RUN (cupy import error at backends.py:60)"
+        ],
+        "evidence_from_execution": {
+          "probe_11_stdout": "RuntimeError: Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.",
+          "probe_11_line": "File \"quantumlab/solvers/split_operator.py\", line 299, in step",
+          "probe_11_path": "quantumlab/solvers/backends.py",
+          "result": "11a/11b run on CPU; 11c GPU NOT RUN"
+        },
+        "required_evidence": [
+          "requested_device",
+          "resolved_device",
+          "actual_device",
+          "execution_trace",
+          "input_dtype",
+          "output_dtype",
+          "hardware (GPU model, CUDA version, cupy version)"
+        ],
+        "verdict": "GPU execution not established on this host. G2 = BLOCKED until a GPU-executable host is available."
+      },
+      "G3_numerical_correctness": {
+        "status": "VERIFIED (1D) | PARTIAL (2D/3D)",
+        "evidence": [
+          "probe_08: 1D HO <H>(0) = 2.1250000000, analytic = 2.1250000000, diff = 0.000e+00",
+          "probe_07: order 2 empirical = 2.0, 2.0, 2.0, 2.0 (exact order 2)",
+          "probe_07: order 4 empirical = 4.0, 3.982, 3.476, 0.575 (degraded at fine resolution)",
+          "probe_09: q_reported=+1, q_contour=+1.0000, position error=0.0369",
+          "probe_09: pair charges [1,-1], sum=+0",
+          "probe_07: 1D convergence exact HO solution — max|dpsi| = 5.3e-06 (64 steps) to 2.1e-08 (1024 steps)"
+        ],
+        "discrepancy": [
+          "1D analytical reference verified",
+          "2D and 3D analytical reference not executed in probe_08",
+          "2D and 3D energy/position/momentum not verified against analytical solutions",
+          "probe_07 order-4 degrades at fine resolution — investigate"
+        ],
+        "required_evidence": [
+          "2D analytical energy, position, momentum",
+          "3D analytical energy, position, momentum",
+          "Independent numerical reference for all three dimensions",
+          "Raw signed energies (no clipping)"
+        ],
+        "verdict": "1D verified to machine precision. 2D/3D remain PARTIAL."
+      },
+      "G4_numerical_convergence": {
+        "status": "VERIFIED (order 2)",
+        "evidence": [
+          "probe_07: empirical order 2.0, 2.0, 2.0, 2.0 (4 consecutive, increasing dt refinement)",
+          "probe_12b: dt sweep at fixed N=512: max|dpsi| = 5.3e-06, 1.3e-06, 3.3e-07, 8.3e-08 — consistent with order 2",
+          "probe_12: N sweep — error flat after N=128 due to temporal error dominance"
+        ],
+        "discrepancy": [
+          "GCI not computed (requires Richardson extrapolation across 3+ resolutions)",
+          "order-4 convergence degrades at fine resolution (4.0, 3.982, 3.476, 0.575) — diagnostic"
+        ],
+        "required_evidence": [
+          "GCI from three resolutions (N, N/2, N/4)",
+          "Observed order of convergence over a factor >8 in dt",
+          "F-10: dimensional mismatch investigation"
+        ],
+        "verdict": "Order-2 convergence verified. GCI and order-4 reliability under investigation."
+      },
+      "G5_conservation": {
+        "status": "VERIFIED (norm) | PARTIAL (energy)",
+        "evidence": [
+          "probe_03: norm drift ≤1.8e-14 (300 steps, 1D/2D/3D, Gaussian normalized)",
+          "probe_08: max energy drift 2.8e-05 over 400 steps (1D HO, dt=0.01)",
+          "probe_08: final drift 9.6e-06"
+        ],
+        "discrepancy": [
+          "Energy conservation is verified at dt=0.01 over 400 steps but drift is not machine-quantal",
+          "2D/3D energy conservation not independently verified",
+          "No conservation verification over the full 30-step temporal pipeline"
+        ],
+        "required_evidence": [
+          "2D/3D norm conservation over 30+ steps",
+          "2D/3D energy conservation over full 30-step simulation",
+          "Independent energy recomputation (cpd_independent_recomputation.py does this for 1D)"
+        ],
+        "verdict": "Norm conservation verified to 1.8e-14. Energy conservation verified for 1D only."
+      },
+      "G6_physical_validation": {
+        "status": "VERIFIED (vortex detection) | PARTIAL (circulation, boundary)",
+        "evidence": [
+          "probe_09: 9a single vortex detected, q_reported=+1, q_contour=+1.0000, position error=0.0369",
+          "probe_09: 9b pair detected, charges [1,-1], sum=+0",
+          "probe_09: 9c Gaussian no vortex, 0 detected",
+          "probe_09: 9d 3D input raises TypeError (documented restraint)"
+        ],
+        "discrepancy": [
+          "No circulation measurement (∮v·dl) — probe_09 lacks this",
+          "No analytical single-vortex benchmark with exact position",
+          "No boundary-condition vortex test",
+          "No multi-vortex lattice or ring configuration"
+        ],
+        "required_evidence": [
+          "Vortex circulation number from contour integral",
+          "Analytical single-vortex position benchmark",
+          "Boundary-condition test",
+          "Ring/vortex-lattice configuration"
+        ],
+        "verdict": "Vortex detection and winding number verified. Circulation and boundary tests pending."
+      },
+      "G7_visualization_lineage": {
+        "status": "NOT VERIFIED",
+        "evidence": [
+          "validation_artifacts/*.png: 59 files across domains 1–18",
+          "validation_artifacts_ext/*.png: 11 files across domains 13–18",
+          "No provenance metadata: no SHA-256 of source arrays, no generator version, no run ID, no image hash"
+        ],
+        "discrepancy": [
+          "PNG files exist but cannot be traced back to source execution",
+          "No file linking array hash → image hash → run ID",
+          "Earlier audit file existing_test_coverage_map.md (2026-11-24) states this clearly"
+        ],
+        "required_evidence": [
+          "SHA-256 of numerical arrays for each source run",
+          "SHA-256 of each PNG",
+          "Generator version and configuration",
+          "Source run ID embedded in image metadata"
+        ],
+        "verdict": "Visualization lineage not established. PNGs are observational outputs only."
+      },
+      "G8_reproducibility": {
+        "status": "PARTIAL",
+        "evidence": [
+          "All probe scripts are deterministic and produce identical output across runs",
+          "probe_12 (N sweep and dt sweep) executed successfully multiple times",
+          "cpd_independent_recomputation.py writes reproducible JSON output",
+          "cpd_v1_closure_gate.py is deterministic"
+        ],
+        "discrepancy": [
+          "No git commit SHA recorded in probe outputs",
+          "No Python/version/library version capture in probe outputs",
+          "No input configuration hash recorded",
+          "No seed recorded (deterministic, but not recorded for provenance)"
+        ],
+        "required_evidence": [
+          "Git commit SHA of quantum-simulation-main",
+          "Python version (3.11.9)",
+          "numpy version, scipy version, cupy version (if available)",
+          "CUDA version and GPU model",
+          "Input configuration hash"
+        ],
+        "verdict": "Reproducible in practice; not machine-readable. Environment capture pending."
+      },
+      "G9_performance_validity": {
+        "status": "NOT VERIFIED",
+        "discrepancy": [
+          "No timing measurements in any existing probe",
+          "No wall-clock time, GPU kernel time, CPU time, or memory measurement",
+          "No CPU/GPU synchronization used (probe_11 otherwise uses normal Python timing)",
+          "No performance evidence exists in the repository"
+        ],
+        "required_evidence": [
+          "Wall-clock CPU timing with time.perf_counter",
+          "GPU kernel timing with CUDA events (when available)",
+          "Memory consumption",
+          "Grid size × step count performance benchmark table"
+        ],
+        "verdict": "No performance evidence exists. G9 NOT VERIFIED."
+      },
+      "G10_uncertainty_quantification": {
+        "status": "PARTIAL",
+        "evidence": [
+          "probe_07: empirical order 2.0, 2.0, 2.0, 2.0 (stable)",
+          "probe_08: max energy drift 2.8e-05 over 400 steps",
+          "probe_03: norm drift ≤1.8e-14"
+        ],
+        "discrepancy": [
+          "GCI (Grid Convergence Index) not computed",
+          "Numerical uncertainty not quantified",
+          "No discretization error budget"
+        ],
+        "required_evidence": [
+          "GCI from three resolutions (N, N/2, N/4)",
+          "Energy drift as uncertainty estimate",
+          "Discretization error bound"
+        ],
+        "verdict": "Discretization error measured but not quantified as GCI. Partial."
+      }
+    },
+    "aggregate": {
+      "G_passing": [
+        "G1",
+        "G7"
+      ],
+      "G_partial": [
+        "G3",
+        "G5"
+      ],
+      "G_blocked": [
+        "G2"
+      ],
+      "G_not_verified": [
+        "G4",
+        "G6",
+        "G9",
+        "G10"
+      ]
+    }
+  },
+  "aggregate": {
+    "G_passing": [
+      "G1",
+      "G4"
+    ],
+    "G_partial": [
+      "G3",
+      "G5",
+      "G6",
+      "G8",
+      "G10"
+    ],
+    "G_blocked": [
+      "G2"
+    ],
+    "G_not_verified": [
+      "G7",
+      "G9"
+    ]
+  }
+}

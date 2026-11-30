@@ -1,0 +1,344 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-11-29T01:47:39.267822+00:00",
+    "environment": "venv_runtime",
+    "executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+    "case": "A_vortex_line_reproduction",
+    "source_implementation": "cpd_quantum_3d_asset_suite.py (historical)",
+    "repository": "C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main",
+    "repository_head": "44f30e30654c064b75f760833741ab55b392ff20",
+    "geometry_reproducibility": "BIT_IDENTICAL",
+    "renderer_reproducibility": "DIVERGENT",
+    "visual_quality_assessment": "IMPROVED_RELATIVE_TO_HISTORICAL_REFERENCE (qualitative assessment, not measured benchmark)"
+  },
+  "solver_config": {
+    "class": "SplitOperatorSolver",
+    "backend": "numpy",
+    "order": 2,
+    "dt": 0.005,
+    "hbar": 1.0,
+    "m": 1.0,
+    "steps": 40,
+    "frame_steps": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "grid": {
+    "N_x": 48,
+    "N_y": 48,
+    "N_z": 48,
+    "x_min": -6,
+    "x_max": 6,
+    "y_min": -6,
+    "y_max": 6,
+    "z_min": -6,
+    "z_max": 6,
+    "dx": 0.25,
+    "dy": 0.25,
+    "dz": 0.25
+  },
+  "potential": {
+    "class": "HarmonicTrap",
+    "omegas": 1.0,
+    "m": 1.0
+  },
+  "initial_state": {
+    "type": "vortex_line",
+    "charge": 1,
+    "sigma": 1.0,
+    "formula": "exp(-(x^2+y^2+z^2)/4) * exp(i*theta)",
+    "fingerprint": {
+      "label": "wf0",
+      "shape": [
+        48,
+        48,
+        48
+      ],
+      "dtype": "complex128",
+      "norm_l2": 8.0,
+      "max_abs": 0.25197943642298104,
+      "mean_abs": 0.006495401032588071,
+      "sha256": "a68461d35f7b62fa0023d5bf8ab88a024164faa92f14be764371114bf059541a",
+      "is_finite": true
+    }
+  },
+  "isosurface_levels": [
+    0.5,
+    0.15,
+    0.03
+  ],
+  "mesh_artifacts": [
+    {
+      "level_fraction": 0.5,
+      "level_value": 0.03324191447218226,
+      "vertices": 646,
+      "faces": 1292,
+      "ply": {
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p5.ply",
+        "bytes": 44092,
+        "sha256": "0edbed1e156e6927c62207acb6c419ff873fb9711a898dccde149a4c2d7d5b58",
+        "readback_ok": true
+      },
+      "obj": {
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p5.obj",
+        "bytes": 52606,
+        "sha256": "34447dc4242a45cf5e5fd3bc70429654dd2d08b82fc2d87669bfe0f11cbf053a"
+      },
+      "isosurface_extraction": {
+        "method": "marching_cubes (extract_isosurface)",
+        "level_value": 0.03324191447218226,
+        "rho_max": 0.06648382894436453
+      }
+    },
+    {
+      "level_fraction": 0.15,
+      "level_value": 0.009972574341654678,
+      "vertices": 1516,
+      "faces": 3032,
+      "ply": {
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p15.ply",
+        "bytes": 107178,
+        "sha256": "1895036f1ea41a1e67805ba020f93f2a53698daf8c7f68cd7f9e541e606455c6",
+        "readback_ok": true
+      },
+      "obj": {
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p15.obj",
+        "bytes": 127392,
+        "sha256": "01f5a2845adb7cf186f1eb1ffd4a8df011ee267ca0dffe475612be3af24d8639"
+      },
+      "isosurface_extraction": {
+        "method": "marching_cubes (extract_isosurface)",
+        "level_value": 0.009972574341654678,
+        "rho_max": 0.06648382894436453
+      }
+    },
+    {
+      "level_fraction": 0.03,
+      "level_value": 0.0019945148683309355,
+      "vertices": 2518,
+      "faces": 5036,
+      "ply": {
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p03.ply",
+        "bytes": 182330,
+        "sha256": "25e140960d8cebbe28c7cae720ca41ac835fe60d546b1bfa5e8a2d63cad5975b",
+        "readback_ok": true
+      },
+      "obj": {
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p03.obj",
+        "bytes": 216031,
+        "sha256": "3cd96f79047aa1a3c72cc4c10aa2ac9d792319bedef77356d0028a0dd7556a92"
+      },
+      "isosurface_extraction": {
+        "method": "marching_cubes (extract_isosurface)",
+        "level_value": 0.0019945148683309355,
+        "rho_max": 0.06648382894436453
+      }
+    }
+  ],
+  "frame_evidence": [
+    {
+      "step_index": 0,
+      "time": 0.0,
+      "time_units": "a.u.",
+      "wavefunction_fingerprint": {
+        "label": "psi_step_0",
+        "shape": [
+          48,
+          48,
+          48
+        ],
+        "dtype": "complex128",
+        "norm_l2": 8.0,
+        "max_abs": 0.25197943642298104,
+        "mean_abs": 0.006495401032588071,
+        "sha256": "a68461d35f7b62fa0023d5bf8ab88a024164faa92f14be764371114bf059541a",
+        "is_finite": true
+      },
+      "density_max": 0.06349363638004314,
+      "renderer": {
+        "class": "IsosurfaceRenderer",
+        "levels": [
+          0.5,
+          0.15,
+          0.03
+        ],
+        "dpi": 110,
+        "title_template": "A_vortex_line  step {step_idx}"
+      },
+      "output_frame": {
+        "frame_name": "vortex_line_frame_000.png",
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_frame_000.png",
+        "sha256": "7c8d52f1943a82ee11409a26f803f4d79a756b62f7cd7e9386a3de1f42c8faf1",
+        "bytes": 205587
+      }
+    },
+    {
+      "step_index": 10,
+      "time": 0.05,
+      "time_units": "a.u.",
+      "wavefunction_fingerprint": {
+        "label": "psi_step_10",
+        "shape": [
+          48,
+          48,
+          48
+        ],
+        "dtype": "complex128",
+        "norm_l2": 7.99999999999997,
+        "max_abs": 0.30275739227628357,
+        "mean_abs": 0.006468899639079883,
+        "sha256": "82ef33036997c8d2d7b2bec1d3a81c717de7269319f9527c481f70fae424321d",
+        "is_finite": true
+      },
+      "density_max": 0.09166203857793545,
+      "renderer": {
+        "class": "IsosurfaceRenderer",
+        "levels": [
+          0.5,
+          0.15,
+          0.03
+        ],
+        "dpi": 110,
+        "title_template": "A_vortex_line  step {step_idx}"
+      },
+      "output_frame": {
+        "frame_name": "vortex_line_frame_010.png",
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_frame_010.png",
+        "sha256": "15254c87acf04db5152ec4a337f7548759a6b824e8162d75e2d37822aefc773d",
+        "bytes": 197637
+      }
+    },
+    {
+      "step_index": 20,
+      "time": 0.1,
+      "time_units": "a.u.",
+      "wavefunction_fingerprint": {
+        "label": "psi_step_20",
+        "shape": [
+          48,
+          48,
+          48
+        ],
+        "dtype": "complex128",
+        "norm_l2": 7.9999999999999405,
+        "max_abs": 0.2978723499625018,
+        "mean_abs": 0.006437793501227585,
+        "sha256": "2bb5b1cd78f7552568af9c918f88449ab5a1da6ebb67df215bc4c3c3f5adb6d5",
+        "is_finite": true
+      },
+      "density_max": 0.08872793687218314,
+      "renderer": {
+        "class": "IsosurfaceRenderer",
+        "levels": [
+          0.5,
+          0.15,
+          0.03
+        ],
+        "dpi": 110,
+        "title_template": "A_vortex_line  step {step_idx}"
+      },
+      "output_frame": {
+        "frame_name": "vortex_line_frame_020.png",
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_frame_020.png",
+        "sha256": "ca54e50eef8da03bc0612be97755ae31a89fe8e7be39485d83e0124d03ee42e4",
+        "bytes": 200950
+      }
+    },
+    {
+      "step_index": 30,
+      "time": 0.15,
+      "time_units": "a.u.",
+      "wavefunction_fingerprint": {
+        "label": "psi_step_30",
+        "shape": [
+          48,
+          48,
+          48
+        ],
+        "dtype": "complex128",
+        "norm_l2": 7.999999999999911,
+        "max_abs": 0.2690032940155489,
+        "mean_abs": 0.006404852978124683,
+        "sha256": "4f433d629e18e3a0780ca177d7b9b20d1c50b0389f31869da62d278c47f46a01",
+        "is_finite": true
+      },
+      "density_max": 0.07236277219121584,
+      "renderer": {
+        "class": "IsosurfaceRenderer",
+        "levels": [
+          0.5,
+          0.15,
+          0.03
+        ],
+        "dpi": 110,
+        "title_template": "A_vortex_line  step {step_idx}"
+      },
+      "output_frame": {
+        "frame_name": "vortex_line_frame_030.png",
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_frame_030.png",
+        "sha256": "e3d94a61c353b4bc9413f6154ab31b6f5cb39104aa746bcb5b456c17925354d1",
+        "bytes": 209983
+      }
+    },
+    {
+      "step_index": 40,
+      "time": 0.2,
+      "time_units": "a.u.",
+      "wavefunction_fingerprint": {
+        "label": "psi_step_40",
+        "shape": [
+          48,
+          48,
+          48
+        ],
+        "dtype": "complex128",
+        "norm_l2": 7.999999999999883,
+        "max_abs": 0.2578445829261583,
+        "mean_abs": 0.0063837506936135135,
+        "sha256": "b463056ab2f5b5bcc5fda8e232281e793e05e57d128a312ac9f7389fdc991e4a",
+        "is_finite": true
+      },
+      "density_max": 0.06648382894436453,
+      "renderer": {
+        "class": "IsosurfaceRenderer",
+        "levels": [
+          0.5,
+          0.15,
+          0.03
+        ],
+        "dpi": 110,
+        "title_template": "A_vortex_line  step {step_idx}"
+      },
+      "output_frame": {
+        "frame_name": "vortex_line_frame_040.png",
+        "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_frame_040.png",
+        "sha256": "4fd2650cf0e8626ce140626bbe8a63d2292e845937139c898065fcc1bf621121",
+        "bytes": 213878
+      }
+    }
+  ],
+  "gif_evidence": [
+    {
+      "gif_name": "vortex_line_evolution.gif",
+      "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_evolution.gif",
+      "sha256": "3b1a9419de3e5bdc26e52047b2b58dc871cf42a6460e682e3075f7fe0b201bc3",
+      "bytes": 231495,
+      "frame_count": 5,
+      "duration_s": 0.5,
+      "loop": 0
+    },
+    {
+      "gif_name": "vortex_line_evolution_v2.gif",
+      "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_evolution_v2.gif",
+      "sha256": "3b1a9419de3e5bdc26e52047b2b58dc871cf42a6460e682e3075f7fe0b201bc3",
+      "bytes": 231495,
+      "frame_count": 5,
+      "duration_s": 0.5,
+      "loop": 0
+    }
+  ]
+}

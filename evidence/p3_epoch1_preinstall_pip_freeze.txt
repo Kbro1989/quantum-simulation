@@ -1,0 +1,11 @@
+﻿pip==24.0
+setuptools==65.5.0
+pip.exe : 
+At line:5 char:1
++ & $pip list --format=freeze 2>&1 | Out-File -Encoding utf8 "C:\Users\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\p3_isolated_env\Scripts\python.exe -m pip install --upgrade pip

@@ -1,0 +1,82 @@
+{
+  "contract": "cpd_value_class_contract",
+  "schema_version": "1.1",
+  "generated": "2026-11-23",
+  "extends": "cpd_variable_provenance_register.json@1.0",
+  "purpose": "Stage-1 qualification: every value on a usage path is classified, seeded under an existing usage, agreed with its siblings on the same input, and measured against a recorded CPU/GPU condition pair.",
+  "governing_docs": [
+    "cpd_domain_variable_evidence_matrix.md",
+    "cpd_producer_authenticity_audit.md",
+    "cpd_mock_fixture_forensics.md",
+    "cpd_remediation_plan.md",
+    "cpd_defect_register.json",
+    "cpd_final_audit.md"
+  ],
+  "value_classes": {
+    "defining": "Fixes the identity of the usage (grid, potential, initial state).",
+    "constant": "Nominal or universal constant bound to that path (hbar, m, omega, thresholds).",
+    "number": "Measured or computed scalar output.",
+    "sub": "Derived from another value on the SAME path (e.g. |cpu - gpu|).",
+    "superseded": "Replaced value. Never deleted; must carry supersedes + reason."
+  },
+  "required_fields": [
+    "variable",
+    "domain",
+    "path_id",
+    "value_class",
+    "seeded_under",
+    "producer_function",
+    "producer_file",
+    "producer_module",
+    "execution_context",
+    "value",
+    "value_type",
+    "classification",
+    "artifacts"
+  ],
+  "conditional_fields": {
+    "superseded": ["supersedes", "reason", "superseded_by"],
+    "sub": ["derived_from"]
+  },
+  "agreement_rule": {
+    "input_key": "sha256 over the path's defining values",
+    "statement": "For one input key, all value classes must agree. Disagreement is recorded, never averaged, clamped or skipped.",
+    "fields": ["input_hash", "members", "agrees", "disagreements"]
+  },
+  "device_condition": {
+    "now": "backend, device, library versions, git_sha at run time",
+    "prior": "the condition in force immediately before it",
+    "template": "benchmarks/results_2026-11-20_cuda.meta.json"
+  },
+  "example_entry": {
+    "variable": "cpu_energy",
+    "domain": "D27.3",
+    "path_id": "D27.3/zero_floor_taxonomy/energy/cpu",
+    "value_class": "number",
+    "seeded_under": "D27.3-zero-floor-taxonomy",
+    "producer_function": "test_energy_threshold_with_zero_floor()",
+    "producer_file": "physics_integration.py",
+    "producer_module": "quantumlab.observables.expectation.total_energy_expectation",
+    "execution_context": {
+      "grid": {"n": 256, "x_min": -8.0, "x_max": 8.0},
+      "potential": "HarmonicOscillator(omega=1.0, m=1.0)",
+      "initial_state": "WaveFunction1D.gaussian(center=0.0, sigma=0.5, norm=1.0)",
+      "evolution": {"n_steps": 200, "dt": 0.01},
+      "backend": "numpy (CPU)"
+    },
+    "value": 0.7499948325323975,
+    "value_type": "float",
+    "classification": "R1",
+    "agreement": {
+      "input_hash": "<sha256 of defining values>",
+      "members": ["cpu_energy", "gpu_energy", "energy_disagreement"],
+      "agrees": true,
+      "disagreements": []
+    },
+    "device_condition": {
+      "now": {"backend": "numpy", "device": "CPU", "numpy": "2.4.3", "git_sha": "78eaff6"},
+      "prior": {"backend": null, "note": "first measurement on this path"}
+    },
+    "artifacts": ["nvidia_validation/domain27_zero_floor/domain27_zero_floor_physics.json"]
+  }
+}

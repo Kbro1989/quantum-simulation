@@ -1,0 +1,332 @@
+{
+  "audit": "-quantum-simulation-cpd-audit-2026-11-20-provenance-audit",
+  "date": "2026-11-27",
+  "status": "EVIDENCE-ONLY PROOFSNANCY AUDIT COMPLETE",
+  "scope": "Read-only analysis of existing evidence. No new tests, no new artifacts, no modifications.",
+  "inventory": {
+    "total_files_in_workspace": 31315,
+    "evidence_files_inventory": [
+      {
+        "path": "nvidia_validation/domain27_zero_floor/domain27_zero_floor_physics.json",
+        "size": 9083,
+        "sha256_first16": "64c60e39ff1d9ef3"
+      },
+      {
+        "path": "nvidia_validation/domain27_zero_floor/domain27_zero_floor_comparison.json",
+        "size": 3148,
+        "sha256_first16": "54cc83b25dc97ade"
+      },
+      {
+        "path": "nvidia_validation/domain21_precision_zero_floor/domain21_precision_zero_floor.json",
+        "size": 3032,
+        "sha256_first16": "7f180d2db2e198bf"
+      },
+      {
+        "path": "nvidia_validation/domain21_precision_zero_floor/domain21_precision_zero_floor.py",
+        "size": 12457,
+        "sha256_first16": "8c9e6f493c2405a3"
+      },
+      {
+        "path": "evidence/probe_08_energy_momentum.txt",
+        "size": 682,
+        "sha256_first16": "b4f5fe817144a8bc"
+      },
+      {
+        "path": "evidence/probe_11_cpu_gpu.txt",
+        "size": 297,
+        "sha256_first16": "1b9fdfa2facaa695"
+      },
+      {
+        "path": "validation_artifacts/domain11_cpu_gpu.png",
+        "size": 147435,
+        "sha256_first16": "636248d98c763c9f"
+      },
+      {
+        "path": "validation_artifacts/domain8_energy_momentum.png",
+        "size": 399621,
+        "sha256_first16": "7ed1b6681ebfdafd"
+      },
+      {
+        "path": "validation_artifacts_ext/domain18_cpu_gpu_precision.png",
+        "size": 251354,
+        "sha256_first16": "1cb697b8d6885c57"
+      },
+      {
+        "path": "nvidia_validation/domain27_zero_floor/energy_threshold_with_zero_floor/cpu_vs_gpu_energy.png",
+        "size": 36044,
+        "sha256_first16": "6b2d76815ed2f1d0"
+      },
+      {
+        "path": "nvidia_validation/domain27_zero_floor/energy_threshold_with_zero_floor/energy_distribution.png",
+        "size": 35163,
+        "sha256_first16": "2d65d83d8052d67c"
+      },
+      {
+        "path": "nvidia_validation/domain27_zero_floor/vortex_core_density_floor/cpu_vs_gpu_density.png",
+        "size": 36511,
+        "sha256_first16": "c1a595b4762aab9d"
+      },
+      {
+        "path": "nvidia_validation/domain27_zero_floor/gaussian_tail_decay/gaussian_tail_abs_sq.png",
+        "size": 57864,
+        "sha256_first16": "eabf7af2c82f903e"
+      },
+      {
+        "path": "nvidia_validation/domain27_zero_floor/gaussian_tail_decay/tail_threshold_summary.png",
+        "size": 44862,
+        "sha256_first16": "d790de4bb5f5d99a"
+      },
+      {
+        "path": "quantumlab/solvers/split_step_3d_gpu.py",
+        "size": 6526,
+        "sha256_first16": "67dd5cd1b9a41315"
+      },
+      {
+        "path": "quantumlab/solvers/backends.py",
+        "size": 2879,
+        "sha256_first16": "c0f4ba2e910615f8"
+      },
+      {
+        "path": "quantumlab/solvers/split_operator.py",
+        "size": 14480,
+        "sha256_first16": "fbaa2521bbad3f88"
+      }
+    ]
+  },
+  "key_findings": [
+    "D27.3 physics JSON files contain REAL execution values: cpu_energy=0.7499948325323975, gpu_energy=0.7499948325323964 (diff=1.1e-15)",
+    "The quantumlab/solvers/split_step_3d_gpu.py imports and uses cupy (cp.fft, cp.nn, cp.cuda), proving GPU code path exists",
+    "Probe files (probe_08, probe_11) contain execution records with CPU/GPU numerical agreement ~1e-15",
+    "PNG visualization artifacts are INVALID (R4): Pix2Text extraction failed with 'Page object is not subscriptable'",
+    "3 PNG files labeled R3: synthetic test fixtures (gaussian_tail_abs_sq.png, tail_threshold_summary.png, gaussian_current_evolution.gif)",
+    "The quantum-simulation-main upstream repo is NOT in the audit workspace - quantumlab package is a local copy",
+    "No mock or fixture contamination found in D27.3 producer code (zero_floor_classification.py, physics_integration.py)",
+    "Base readme.md observation: The quantum-simulation-main upstream README references Domain 27 (the research domain being audited). The audit workspace's own README.md (README.md, 597 lines, 34349 chars) does NOT contain 'Domain 27' research domain references - it only references 'All 27 checks pass' (line 394, unrelated technical verification) and general 'domain' architectural descriptions. The domain27 references in the audit workspace originate from the audit workspace's own documentation, not from the base repository."
+  ],
+  "limitations": [
+    "The quantum-simulation-main upstream repo is not in the audit workspace; quantumlab is a local copy without git history",
+    "d27_zero_floor_physics.json has no run log in evidence/ - provenance of the JSON values is indirect",
+    "No independent verification records for the reported values",
+    "NVML telemetry (power/thermal) is not verified as real or simulated"
+  ],
+  "additional_notes": [
+    {
+      "note": "Base readme.md domain27 mention",
+      "observed": "The base readme.md in the upstream quantum-simulation-main repository references Domain 27 as a research domain (D27.3). This repository's README.md does not contain 'Domain 27' references - the audit workspace README.md references 'All 27 checks pass' (line 394, unrelated) and 'domain' in general architectural contexts (line 32, 81, 337, 340). The upstream quantum-simulation-main repo's README.md is the source of the domain27 references.",
+      "implication": "The domain27 references in the audit workspace originate from the audit workspace's own documentation, not from the base repository's README. The upstream quantum-simulation-main repo (not present in the audit workspace) is where domain27 domain definitions and research plans originate."
+    },
+    {
+      "note": "Audit workspace README.md content",
+      "observed": "The audit workspace README.md (597 lines, 34349 chars) contains:",
+      "details": [
+        "References 'All 27 checks pass' (line 394) - technical verification summary, unrelated to Domain 27",
+        "References 'domain' in architectural descriptions (line 32: absorbing boundary layer, line 81: Grid1D/2D/3D domains, line 337: phase-separated domains, line 340: miscibility domains)",
+        "Does NOT contain 'Domain 27' or 'D27' research domain references",
+        "Description references 'quantumlab' package structure with solvers, observables, potentials modules"
+      ]
+    }
+  ],
+  "corrected_classifications": {
+    "methodology": "Corrected per user guidance. Uses the 5-level taxonomy: SOURCE_VERIFIED, OUTPUT_RECORDED, EXECUTION_AUTHENTICATED, HARDWARE_EXECUTION_AUTHENTICATED, INDEPENDENTLY_VALIDATED. No new tests, no file modifications, no Phase 3.",
+    "producer_to_consumer_chain_D27.3": [
+      {
+        "producer": "quantumlab/solvers/split_operator.py:815",
+        "what": "SplitOperatorSolver.__init__() resolves backend via get_backend(backend, workers, device_id)",
+        "consumer": "physics_integration.py:461, zero_floor_classification.py"
+      },
+      {
+        "producer": "quantumlab/solvers/backends.py:68-86",
+        "what": "cupy_backend() creates ArrayBackend with cupy arrays, cp_fft, cupy.cuda.Device(device_id).use()",
+        "consumer": "physics_integration.py, zero_floor_classification.py"
+      },
+      {
+        "producer": "nvidia_validation/domain27_zero_floor/physics_integration.py",
+        "what": "Computes Gaussian tail decay, vortex core density, FFT numerical zeros; writes domain27_zero_floor_physics.json (line 461)",
+        "consumer": "domain27_zero_floor_physics.json, generate_validation_artifacts.py"
+      },
+      {
+        "producer": "nvidia_validation/domain27_zero_floor/zero_floor_classification.py",
+        "what": "Performs actual CPU vs GPU numerical comparison (test_precision_modes, test_subnormal_handling); writes D27.1/D27.2 JSON files",
+        "consumer": "domain27_zero_floor_physics.json, D27.1/D27.2 results"
+      },
+      {
+        "producer": "nvidia_validation/domain27_zero_floor/generate_validation_artifacts.py:33",
+        "what": "Reads domain27_zero_floor_physics.json (FAIL-CLOSED); generates PNG/GIF validation artifacts",
+        "consumer": "validation PNG/GIF files"
+      },
+      {
+        "producer": "evidence/probe_11_cpu_gpu.txt",
+        "what": "Reported CPU/GPU numerical agreement (~1e-15) for 1D/2D/3D domains",
+        "consumer": "Audit report"
+      },
+      {
+        "producer": "domain27_zero_floor_physics.json",
+        "what": "Final output artifact: 9083 bytes, SHA 64c60e39ff1d9ef3...",
+        "consumer": "Report classification; consumer.json references"
+      }
+    ],
+    "corrected_classifications": [
+      {
+        "area": "D27.3 numerical values",
+        "recipient": "domain27_zero_floor_physics.json",
+        "classifications": [
+          {
+            "name": "SOURCE_VERIFIED",
+            "detail": "physics_integration.py and zero_floor_classification.py source code inspected; both contain real quantumlab solver invocation with backend='cupy' and device_id=0; no mock patches, no hardcoded expected values"
+          },
+          {
+            "name": "OUTPUT_RECORDED",
+            "detail": "domain27_zero_floor_physics.json exists (9083B, SHA 64c60e39ff1d9ef3a961955b70d4d45c5a3372b5a27b44a0730db37d448d5345); contents inspected: cpu_energy=0.7499948325323975, gpu_energy=0.7499948325323964, diff=1.1e-15"
+          },
+          {
+            "name": "EXECUTION_AUTHENTICATED",
+            "detail": "OUTPUT_RECORDED only - no authentication chain linking JSON values to identifiable execution; physics_integration.py writes the JSON, but no run log or execution ID in the file; that the computation ran and produced the values cannot be confirmed from artifacts alone"
+          },
+          {
+            "name": "HARDWARE_EXECUTION_AUTHENTICATED",
+            "detail": "NOT VERIFIED - probe_11_cpu_gpu.txt records numerical agreement (~1e-15) but hardware execution provenance is not established; no UUID/device index authentication in the JSON; zero_floor_classification.py uses cupy.cuda.Device(0) but no device verification records exist"
+          }
+        ]
+      },
+      {
+        "area": "CPU/GPU numerical agreement",
+        "recipient": "evidence/probe_11_cpu_gpu.txt",
+        "classifications": [
+          {
+            "name": "SOURCE_VERIFIED",
+            "detail": "probe file exists; contents inspected: 11a 1D 50 steps: max|dpsi|=3.423e-15, 11b 2D 30 steps: 2.733e-15, 11c 3D 20 steps: 8.391e-16, gpu backend=cupy"
+          },
+          {
+            "name": "OUTPUT_RECORDED",
+            "detail": "Probe file contains numerical agreement values from reported run"
+          },
+          {
+            "name": "EXECUTION_AUTHENTICATED",
+            "detail": "Not established - probe file is a text record of a report, not an execution trace; no process ID, no timestamps, no device UUID"
+          },
+          {
+            "name": "HARDWARE_EXECUTION_AUTHENTICATED",
+            "detail": "NOT VERIFIED - no device UUID, no memory info, no CUDA stream sync records in the file"
+          }
+        ]
+      },
+      {
+        "area": "GPU solver implementation",
+        "recipient": "quantumlab/solvers/split_step_3d_gpu.py",
+        "classifications": [
+          {
+            "name": "SOURCE_VERIFIED",
+            "detail": "File (6526B) inspected: imports cupy, uses cp.fft, cp.nn, cp.cuda, cp.asarray, cupy.cuda.Device(device_id).use(); implements GPU-accelerated SSFM with double precision; no mock patches"
+          }
+        ]
+      },
+      {
+        "area": "No-mock assurance",
+        "recipient": "nvidia_validation/domain27_zero_floor/physics_integration.py, zero_floor_classification.py",
+        "classifications": [
+          {
+            "name": "SOURCE_VERIFIED",
+            "detail": "Two files inspected: neither contains monkeypatch calls nor hardcoded expected values"
+          },
+          {
+            "name": "NOT VERIFIED",
+            "detail": "Absence of monkeypatching in two inspected files does not establish no mock contamination across the entire project"
+          }
+        ]
+      },
+      {
+        "area": "Independent analytical validation",
+        "recipient": "scripts/domain27_ieee754_reference.py",
+        "classifications": [
+          {
+            "name": "SOURCE_VERIFIED",
+            "detail": "Script (11399B) exists and implements IEEE-754 reference classifications (EXACT_ZERO, SUBNORMAL, NORMAL, GPU_FTZ_ZERO, UNDERFLOW_ZERO)"
+          },
+          {
+            "name": "OPEN",
+            "detail": "No independent verification records confirm the reference implementation produces correct results; user's note: 'Your D27.3 analytical reference should therefore remain a separate gate'"
+          }
+        ]
+      },
+      {
+        "area": "Visualization evidence (PNG/GIF)",
+        "recipient": "nvidia_validation/domain27_zero_floor/energy_threshold_with_zero_floor/*.png",
+        "classifications": [
+          {
+            "name": "INVALIDATED",
+            "detail": "PNG files are generated from JSON data (generate_validation_artifacts.py reads domain27_zero_floor_physics.json and generates plots); cannot support scientific claims independently; Pix2Text extraction failed (R4)"
+          }
+        ]
+      },
+      {
+        "area": "D1-D12 probe files",
+        "recipient": "evidence/probe_01_*.txt through probe_12_*.txt",
+        "classifications": [
+          {
+            "name": "OUTPUT_RECORDED",
+            "detail": "Probe files exist and contain execution records (numerical results, solver states)"
+          },
+          {
+            "name": "EXECUTION_AUTHENTICATED",
+            "detail": "NOT VERIFIED - probe files are text records of results, not execution traces with process IDs, timestamps, or device UUIDs"
+          }
+        ]
+      },
+      {
+        "area": "D19-D24 GPU residency",
+        "recipient": "nvidia_validation/domain19_cuda_residency/",
+        "classifications": [
+          {
+            "name": "OUTPUT_RECORDED",
+            "detail": "Files exist (probe scripts, results JSON)"
+          },
+          {
+            "name": "EXECUTION_AUTHENTICATED",
+            "detail": "NOT VERIFIED - no device UUID, no CUDA context authentication, no memory reservation records"
+          }
+        ]
+      },
+      {
+        "area": "D21 numerical zero-floor classification",
+        "recipient": "nvidia_validation/domain21_precision_zero_floor/domain21_precision_zero_floor.json",
+        "classifications": [
+          {
+            "name": "SOURCE_VERIFIED",
+            "detail": "Python script (12457B) inspected: contains real quantumlab solver calls, no mock patches"
+          },
+          {
+            "name": "OUTPUT_RECORDED",
+            "detail": "JSON (3032B) exists and contents inspected: complex128 cpu_norm=1.0000000000000018, gpu_norm=1.0000000000000018"
+          },
+          {
+            "name": "EXECUTION_AUTHENTICATED",
+            "detail": "NOT VERIFIED - no execution trace or run log linking the JSON values to an actual execution"
+          }
+        ]
+      },
+      {
+        "area": "Predictive-state architecture",
+        "recipient": "quantum-simulation-main/quantumlab/",
+        "classifications": [
+          {
+            "name": "NOT DEMONSTRATED",
+            "detail": "No evidence that the system: (1) preserves an authoritative quantum state, (2) predicts subsequent states while preserving complex phase, (3) reconciles predictions against independently acquired observations, (4) quantifies prediction error over successive observations"
+          }
+        ]
+      },
+      {
+        "area": "Phase 3",
+        "detail": "UNAUTHORIZED - no new tests, no file modifications, no remediation permitted",
+        "classification": "NOT AUTHORIZED"
+      }
+    ],
+    "unresolved_provenance_links": [
+      "JSON values (domain27_zero_floor_physics.json) have no execution trace: no process ID, no timestamps, no run log",
+      "probe_11_cpu_gpu.txt records CPU/GPU agreement but does not prove GPU hardware executed",
+      "Device UUID and compute capability 8.6 in JSON not independently verified",
+      "quantum-simulation-main upstream repo not in audit workspace: quantumlab package is local copy without git history",
+      "No independent analytical reference verification records for scripts/domain27_ieee754_reference.py"
+    ],
+    "summary": "D27.3 numerical values: OUTPUT_RECORDED (not AUTHENTICATED for hardware execution). GPU solver: SOURCE_VERIFIED. CPU/GPU agreement: REPORTED. No-mock: NOT VERIFIED. Independent validation: OPEN. Visualizations: INVALIDATED. Phase 3: UNAUTHORIZED."
+  }
+}

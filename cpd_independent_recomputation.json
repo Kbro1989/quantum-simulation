@@ -1,0 +1,59 @@
+{
+  "recomputed": {
+    "energy_threshold": {
+      "cpu_energy": 0.7499948325323975,
+      "gpu_energy": 0.7499948325323964,
+      "energy_disagreement": 1.1102230246251565e-15
+    },
+    "center_variance": {
+      "cpu_center": -0.23911383818807963,
+      "gpu_center": -0.23911383818807755,
+      "cpu_center_variance": 0.46894652786954766,
+      "gpu_center_variance": 0.46894652786955143,
+      "cpu_center_variance_gpu_disagreement": 3.774758283725532e-15
+    },
+    "fft": {
+      "cpu_fft_normalization": 63.99999999999999,
+      "gpu_fft_normalization": 64.0,
+      "relative_l2_error": 1.3848786276065917e-16
+    },
+    "phase": {
+      "max_phase_diff": 7.105427357601002e-15,
+      "phase_diff_std": 2.0898349726113676e-15
+    },
+    "core_density": {
+      "cpu_core_density": 1.2793904313395363,
+      "gpu_core_density": 1.279390431339538,
+      "core_density_rel_error": 1.2148849924161435e-15
+    },
+    "norm": {
+      "initial_norm": 1.0,
+      "cpu_final_norm": 1.000000000000001,
+      "gpu_final_norm": 1.0000000000000038,
+      "cpu_norm_disagreement": 1.1102230246251565e-15,
+      "gpu_norm_disagreement": 3.774758283725532e-15
+    }
+  },
+  "reported": {
+    "cpu_energy": 0.7499948325323975,
+    "gpu_energy": 0.7499948325323964,
+    "cpu_center": -0.23911383818807963,
+    "gpu_center": -0.23911383818807755,
+    "cpu_center_variance": 0.46894652786954766,
+    "gpu_center_variance": 0.46894652786955143,
+    "fft_normalization": 63.99999999999999,
+    "gpu_fft_normalization": 64.0,
+    "relative_l2_error": 1.3848786276065917e-16,
+    "core_density": {
+      "cpu": 1.2793904313395363,
+      "gpu": 1.279390431339538
+    },
+    "final_norm": {
+      "cpu": 1.000000000000001,
+      "gpu": 1.0000000000000038
+    }
+  },
+  "comparison": {
+    "status_summary": "See above"
+  }
+}

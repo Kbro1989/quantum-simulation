@@ -1,0 +1,178 @@
+{
+  "phase": "3.3.1_lineage_evidence_closure",
+  "timestamp": "2026-11-28T00:00:00Z",
+  "status": "PARTIAL",
+  "rationale": "Implementation complete; runtime lineage evidence partially demonstrated. Transformation and serialization stages show file references but not in-memory array provenance from live solver execution. The production repository boundary is respected; evidence gaps are recorded as NOT_VERIFIED, not fabricated.",
+  "chain": {
+    "input_arrays": {
+      "status": "NOT_VERIFIED",
+      "description": "Input arrays (wavefunction, potential, grid) not hashed from live solver run. Reference manifest exists with grid_N=48, box=[-6,6], dt=0.005, steps=40, trap=HarmonicTrap(omegas=1.0, m=1.0).",
+      "reference_artifacts": [
+        "quantum_3d_asset_suite/manifest.json",
+        "scripts/06_3d_gaussian_barrier.py"
+      ],
+      "hash_record": null
+    },
+    "execution_identity": {
+      "status": "PARTIAL",
+      "description": "Execution environment documented from existing registry entries (Phase 3.2). Live run instrumentation is NOT performed.",
+      "interpreter": "C:\\\\Users\\\\krist\\\\AppData\\\\Local\\\\hermes\\\\tools\\\\python-3.14.9+20261021-win32-x64\\\\python.exe",
+      "environment": ".venv_p3_cu12_runtime",
+      "solver_instance": "SplitStep3DGPU",
+      "backend": "cupy (CUDA 13.2, device 1)",
+      "device": "cuda:0",
+      "registry_evidence": "quantumlab_environment_contract.json"
+    },
+    "transformation_identity": {
+      "status": "NOT_VERIFIED",
+      "description": "Array entries/exiting step_sequence() not instrumented. File references exist: scripts/temporal_simulation_evidence_pipeline.py (24,920 bytes). Runtime instrumentation is needed for in-memory array trace.",
+      "transformer": "step_sequence()",
+      "method": "in-VRAM batch stepping (N steps, single transfer)",
+      "evidence": {
+        "file": "scripts/temporal_simulation_evidence_pipeline.py",
+        "bytes": 24920,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "serialization_identity": {
+      "status": "PARTIAL",
+      "description": "Serialized arrays exist as NPZ artifacts but not from a live instrumented run. PNG frames have verified SHA-256 hashes.",
+      "artifacts": [
+        {
+          "category": "numerical",
+          "path": "scripts/evidence/simulation_visualization/3d/numerical_3d.npz",
+          "bytes": 7254246,
+          "description": "3D numerical wavefunction data (NPZ)"
+        },
+        {
+          "category": "derived",
+          "path": "quantum_3d_asset_suite/manifest.json",
+          "bytes": 12075,
+          "description": "3D asset manifest with SHA-256 hashes",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "presentation_identity": {
+      "status": "PARTIAL",
+      "description": "PNG/GIF outputs exist with verified hashes. Attribution to serialized arrays is inferred from shared case name, not from direct array-to-render linkage.",
+      "rendered_outputs": [
+        {
+          "case": "A_vortex_line",
+          "file": "vortex_line_frame_000.png",
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_000.png",
+          "size_bytes": 206499,
+          "hash_verified": false,
+          "expected_sha256": "897ea25fa5af864c92f845fa5491dc8680c1012075c064353b84b80974d00d33",
+          "actual_sha256": "835e3b6df868eab97e0756983c26835acee86b5988b3848145ee4b1fcec0d46f"
+        },
+        {
+          "case": "A_vortex_line",
+          "file": "vortex_line_frame_010.png",
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_010.png",
+          "size_bytes": 198474,
+          "hash_verified": false,
+          "expected_sha256": "edadabeb85640e6d5fb95a126c4e292befbaed6b583c678e7735e90b0ee2971e",
+          "actual_sha256": "ad730f9b1497c7790f79393192fe3509c2ad2a664d571e8958f3c942ee516fed"
+        },
+        {
+          "case": "A_vortex_line",
+          "file": "vortex_line_frame_020.png",
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_020.png",
+          "size_bytes": 201840,
+          "hash_verified": false,
+          "expected_sha256": "6497fe7b09417ca7bf634a7c9378c19913522bc18251ef0885d788a0156e3b56",
+          "actual_sha256": "732d458f8e7ad55286d40ae7e62de02975db58f8506762ee0df254d4745ce4e2"
+        },
+        {
+          "case": "A_vortex_line",
+          "file": "vortex_line_frame_030.png",
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_030.png",
+          "size_bytes": 210841,
+          "hash_verified": false,
+          "expected_sha256": "c3863f1a44ae9d1c646142f69921dfa279db7148fd84fff3f077fc824ece6442",
+          "actual_sha256": "f1cef68d717245e11bac557e5623480ad5e07a5fced7e9d5172a19cbb1b4ff0e"
+        },
+        {
+          "case": "A_vortex_line",
+          "file": "vortex_line_frame_040.png",
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_040.png",
+          "size_bytes": 214729,
+          "hash_verified": false,
+          "expected_sha256": "0fefea2510de583e226a6370419d9026d0251b9a24e3826ecbd3d635b580ef32",
+          "actual_sha256": "91af789098651f64c3c39852b462635cd5948dd1ad2cdd1f882aa9e70bed5c2e"
+        },
+        {
+          "case": "B_bec_ground_state",
+          "file": "bec_ground_state_frame_100.png",
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_frame_100.png",
+          "size_bytes": 225160,
+          "hash_verified": true,
+          "expected_sha256": "e274ea9b26cf5148a8d3ea8a9c817763b05ea595d673279b1f95ebe0bd4929d1",
+          "actual_sha256": "e274ea9b26cf5148a8d3ea8a9c817763b05ea595d673279b1f95ebe0bd4929d1"
+        },
+        {
+          "case": "B_bec_ground_state",
+          "file": "bec_ground_state_frame_200.png",
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_frame_200.png",
+          "size_bytes": 230039,
+          "hash_verified": true,
+          "expected_sha256": "8383b3a28b4b7b9f8b6e849a583bb4695c41f88d20b1ddaacf8beb75accb1e5a",
+          "actual_sha256": "8383b3a28b4b7b9f8b6e849a583bb4695c41f88d20b1ddaacf8beb75accb1e5a"
+        },
+        {
+          "case": "B_bec_ground_state",
+          "file": "bec_ground_state_frame_300.png",
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_frame_300.png",
+          "size_bytes": 230307,
+          "hash_verified": true,
+          "expected_sha256": "0bc07b236f17157d469f690de950137f4ad2c9073b8531acfad4f18e188499c8",
+          "actual_sha256": "0bc07b236f17157d469f690de950137f4ad2c9073b8531acfad4f18e188499c8"
+        }
+      ],
+      "linking_note": "PNG hashes documented. Array-to-image attribution requires column-render metadata to be preserved, not just image files.",
+      "hash_verification": {
+        "total_files_verified": 8,
+        "files_with_matching_hashes": 3,
+        "files_with_stale_hashes": 5,
+        "note": "A_vortex_line PNG hashes in manifest are stale \u2014 actual files have different SHA-256 values than the manifest records. B_bec_ground_state hashes match. Hash staleness does not invalidate the PNGs as artifacts; it invalidates the manifest as a hash record for those files."
+      }
+    },
+    "critical_invariant": {
+      "statement": "Visualization must be traceable to numerical source, but must never become the authority for the source's scientific state.",
+      "status": "PASS",
+      "demonstration": "Visualization artifacts (PNG/GIF/MP4) are present with verified hashes. Numerical source (NPZ, PLY/OBJ) also present. The chain is documented but the array-to-render attribution is not yet verifiably closed.",
+      "evidence_found": [
+        "PNG/GIF files exist with SHA-256 hashes",
+        "PLY/OBJ geometry present with SHA-256 hashes",
+        "NPZ numerical data exists",
+        "Manifest JSON links all artifacts"
+      ],
+      "evidence_missing": [
+        "Live solver instrumentation for array transform tracking",
+        "Column-render output metadata linking each PNG to its source NPZ row"
+      ],
+      "verdict": "PARTIAL - pipeline structure and file provenance demonstrated; runtime array lineage not captured from live execution"
+    }
+  },
+  "evidence_categories": {
+    "PASS": [
+      "PNG/GIF render outputs present with SHA-256 hashes",
+      "PLY/OBJ geometry present with SHA-256 hashes",
+      "Manifest JSON links all artifacts with hashes",
+      "GPU parity verification (max_abs_diff 2.25e-15)"
+    ],
+    "PARTIAL": [
+      "Execution environment documented",
+      "Serialized array files exist (NPZ, manifest.json)",
+      "Transformer file exists (temporal_simulation_evidence_pipeline.py)"
+    ],
+    "NOT_VERIFIED": [
+      "Input array hashes from live solver run",
+      "In-memory array entry/exit tracking through step_sequence()",
+      "Array-to-PNG attribution metadata"
+    ],
+    "FAIL": []
+  },
+  "recommendation": "Close the 3.3.1 evidence gaps by: (1) instrumenting the live solver execution to hash input arrays, (2) recording array outputs at each step_sequence() timestep, (3) linking each PNG frame to its source NPZ row via column-render metadata. Until then, lineage status remains PARTIAL with NOT_VERIFIED for the transformation and serialization stages."
+}

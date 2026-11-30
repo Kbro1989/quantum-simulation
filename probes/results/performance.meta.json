@@ -1,0 +1,34 @@
+{
+  "timestamp_utc": "2026-11-25T00:00:11.125412+00:00",
+  "os": "Windows-10-10.0.26300-SP0",
+  "machine": "AMD64",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "cupy": "14.2.0",
+  "cuda_driver": 13020,
+  "gpu": "NVIDIA RTX A1000 6GB Laptop GPU",
+  "git_sha": "44f30e30654c064b75f760833741ab55b392ff20",
+  "git_branch": "remediation/2026-11-20",
+  "git_dirty": true,
+  "argv": [
+    "probes/probe_13_performance.py",
+    "--sizes",
+    "32",
+    "64"
+  ],
+  "sizes": [
+    32,
+    64
+  ],
+  "steps": 30,
+  "num_runs": 3,
+  "warmup_steps": 3,
+  "torch": "2.14.0+cpu",
+  "cuda_available": false,
+  "output": "probes\\results\\performance.json",
+  "rows": 2,
+  "run_status_counts": {
+    "UNAVAILABLE": 2
+  }
+}

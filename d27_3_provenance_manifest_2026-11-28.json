@@ -1,0 +1,212 @@
+{
+  "document": "quantum-simulation-cpd-audit-2026-11-20",
+  "artifact": "d27_3_provenance_manifest_2026-11-28.json",
+  "title": "D27.3 Provenance Manifest \u2014 Consolidated Evidence Set",
+  "version": "1.0",
+  "date": "2026-11-28",
+  "summary": "Consolidation of existing D27.3 evidence into a small, traceable set of proven producer implementations. No new audit artifacts created. All SHA-256 hashes computed from existing on-disk files.",
+  "provenance_classes": {
+    "SOURCE_VERIFIED": "Producer implementation inspected; dependency relationships established",
+    "OUTPUT_RECORDED": "Numerical values exist in files with recorded hashes",
+    "SOURCE_LINKED": "Producer-to-output file references established at source level",
+    "NOT AUTHENTICATED": "No execution trace ties scripts to output files",
+    "NOT VERIFIED": "Physical hardware execution not independently established",
+    "OPEN": "Verification remains outstanding"
+  },
+  "consolidation": [
+    {
+      "id": "PROD-01",
+      "kind": "producer_script",
+      "path": "nvidia_validation/domain27_zero_floor/physics_integration.py",
+      "bytes": 17726,
+      "sha256": "7d5147f3b805a95d787c3f2a5cca80e5fa8f7f05def39e3dac3568293dc1b0f8",
+      "produces": "domain27_zero_floor_physics.json",
+      "provenance": "SOURCE_VERIFIED",
+      "note": "Implements test_gaussian_tail_decay, test_vortex_core_density_floor, test_fft_numerical_zeros, test_energy_threshold"
+    },
+    {
+      "id": "PROD-02",
+      "kind": "producer_script",
+      "path": "nvidia_validation/domain27_zero_floor/zero_floor_classification.py",
+      "bytes": 15208,
+      "sha256": "02800178c3675b5e008409a557bf52f6123ed6a2d2bfb50b8480513dec4bab3b",
+      "produces": "domain27_zero_floor_comparison.json",
+      "provenance": "SOURCE_VERIFIED",
+      "note": "Implements get_device_info, test_precision_modes, test_subnormal_handling, test_nan_inf_propagation, test_gpu_memory_management"
+    },
+    {
+      "id": "PROD-03",
+      "kind": "producer_script",
+      "path": "nvidia_validation/domain27_zero_floor/generate_validation_artifacts.py",
+      "bytes": 15107,
+      "sha256": "220eaac1bfcc487d11f5f828110c1935d3a54444a7fa17f5989cb4ca65a4bc13",
+      "produces": "PNG/GIF visualizations",
+      "provenance": "SOURCE_VERIFIED",
+      "note": "Reads JSON inputs; FAIL-CLOSED; generates plots from JSON"
+    },
+    {
+      "id": "OUT-01",
+      "kind": "numerical_output",
+      "path": "nvidia_validation/domain27_zero_floor/domain27_zero_floor_physics.json",
+      "bytes": 9083,
+      "sha256": "64c60e39ff1d9ef3028b2ea6924151e0116b52d333ae979aafd9cd1f2f2a93cd",
+      "classification": "OUTPUT_RECORDED",
+      "fields": [
+        "cpu_energy",
+        "gpu_energy",
+        "cpu_kinetic",
+        "gpu_kinetic",
+        "cpu_center",
+        "gpu_center",
+        "tail_analysis",
+        "core_density",
+        "phase_agreement",
+        "cpu_final_norm",
+        "gpu_final_norm"
+      ],
+      "provenance": "OUTPUT_RECORDED (values exist; execution provenance NOT AUTHENTICATED)"
+    },
+    {
+      "id": "OUT-02",
+      "kind": "numerical_output",
+      "path": "nvidia_validation/domain27_zero_floor/domain27_zero_floor_comparison.json",
+      "bytes": 3148,
+      "sha256": "54cc83b25dc97ade91aa08aed8a42dc02cb00acacb2b299bfecd1c5b35353f02",
+      "classification": "OUTPUT_RECORDED",
+      "fields": [
+        "test_precision_modes",
+        "test_subnormal_handling",
+        "test_nan_inf_propagation",
+        "test_gpu_memory_management",
+        "test_device_info"
+      ],
+      "provenance": "OUTPUT_RECORDED (values exist; execution provenance NOT AUTHENTICATED)"
+    },
+    {
+      "id": "VIS-01",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/energy_threshold_with_zero_floor/cpu_vs_gpu_energy.png",
+      "bytes": 36044,
+      "sha256": "6b2d76815ed2f1d0f5d634113131cee0258486091388c630d3697b3f914eabc2",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-02",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/energy_threshold_with_zero_floor/classification_breakdown.png",
+      "bytes": 31485,
+      "sha256": "849474e7bbb5a6382fcb9d7e3167f8599c9b43f14169f516d7e7c49936092d18",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-03",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/energy_threshold_with_zero_floor/energy_distribution.png",
+      "bytes": 35163,
+      "sha256": "2d65d83d8052d67cc83da72fe250a96e429cc568493f84011e6f00cad804f162",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-04",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/fft_numerical_zeros/fft_magnitude_spectrum.png",
+      "bytes": 33504,
+      "sha256": "7903782b442add4ae065031f6f8bef85e7e7501b683a331b147e2c3aeceed363",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-05",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/fft_numerical_zeros/fft_zero_components.png",
+      "bytes": 34869,
+      "sha256": "c47e1344e1249b44dd552ca357e4dfbaf97e780ce0cdff15d19c4d11f4b6d453",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-06",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/fft_numerical_zeros/phase_agreement.png",
+      "bytes": 31095,
+      "sha256": "83bd13eb313493fd805775249aa8b18ddaf1d07a2de88665f26f9fa98cad7a42",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-07",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/gaussian_current_evolution/gaussian_center.png",
+      "bytes": 32924,
+      "sha256": "c31c0f666e324651a9bde3c08096457680a2263883c1439f728d52de45c5194d",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-08",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/gaussian_current_evolution/gaussian_evolution.gif",
+      "bytes": 32875,
+      "sha256": "d3ff0f8f2747410272edbddf697c7c74f65b6f9c00c8ffb261afe8d0bab25efe",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-09",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/gaussian_current_evolution/gaussian_variance.png",
+      "bytes": 35667,
+      "sha256": "41c2b9cac409afdc02415eab1bc14efb91fc25125ba102a7e3a87d6d74a7a5a2",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-10",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/gaussian_tail_decay/gaussian_tail_abs_sq.png",
+      "bytes": 57864,
+      "sha256": "eabf7af2c82f903e8b0945ec7f3bc68c31f9fd341e95ea1d35d00a2d2ccc240a",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-11",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/gaussian_tail_decay/tail_threshold_summary.png",
+      "bytes": 44862,
+      "sha256": "d790de4bb5f5d99ad681be02645b705eece4ae7f3b647891f513474dac70a69d",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-12",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/vortex_core_density_floor/cpu_vs_gpu_density.png",
+      "bytes": 36511,
+      "sha256": "c1a595b4762aab9dd83e4593226ce709d029aa80444b6b65aa985afce04c59f7",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-13",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/vortex_core_density_floor/vortex_core_density.png",
+      "bytes": 32459,
+      "sha256": "15fc12e5456163d53deb5809bc0f7dddc1a676fbfd1c1aa9a60f6f28515b48ce",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    },
+    {
+      "id": "VIS-14",
+      "kind": "visualization",
+      "path": "nvidia_validation/domain27_zero_floor/vortex_core_density_floor/vortex_evolution.gif",
+      "bytes": 78356,
+      "sha256": "fa7ae8ca21ecb5cbc6a2a258732e4e47c27bb16c7d0be0db44e49808a5c44487",
+      "classification": "SYNTHETIC_TEST_FIXTURE",
+      "note": "Generated from JSON by generate_validation_artifacts.py; NOT scientific evidence"
+    }
+  ]
+}

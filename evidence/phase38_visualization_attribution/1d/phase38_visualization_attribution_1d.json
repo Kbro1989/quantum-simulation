@@ -1,0 +1,787 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-11-29T01:37:19.839855+00:00",
+    "environment": "venv_runtime",
+    "executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+    "dimension": "1d",
+    "configuration": {
+      "N": 512,
+      "x_min": -5.0,
+      "x_max": 5.0,
+      "dt": 0.05,
+      "T": 1.0,
+      "hbar": 1.0,
+      "m": 1.0,
+      "omega": 1.0
+    }
+  },
+  "attribution_chain": [
+    {
+      "solver_timestep": {
+        "checkpoint_index": 0,
+        "solver_step": 0,
+        "time": 0.0,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+        "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+        "array_key": "probability_density",
+        "array_index": 0,
+        "array_fingerprint": {
+          "label": "probability_density[0]",
+          "shape": [
+            512
+          ],
+          "dtype": "float64",
+          "norm_l2": 5.374616886592487,
+          "max_abs": 0.7978845608028653,
+          "mean_abs": 0.1,
+          "sha256": "57183da3f50b3600efe28ec92cdc45af0b2d082b7b65ea731d7c9a95ada3cc32",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[0]",
+          "shape": [
+            512
+          ],
+          "dtype": "complex128",
+          "norm_l2": 7.155417527999327,
+          "max_abs": 0.8932438417380023,
+          "mean_abs": 0.15832334870837175,
+          "sha256": "79b71396e6d0c831e1dea2c1b1bae07661b68bad9026e470715e567c5593fa34",
+          "is_finite": true
+        },
+        "npz_density_sha256": "57183da3f50b3600efe28ec92cdc45af0b2d082b7b65ea731d7c9a95ada3cc32",
+        "recomputed_density_sha256": "57183da3f50b3600efe28ec92cdc45af0b2d082b7b65ea731d7c9a95ada3cc32",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_1d_probability_density",
+        "figure_size": [
+          8,
+          5
+        ],
+        "dpi": 150,
+        "line_color": "steelblue",
+        "line_width": 1.8,
+        "xlabel": "x (a.u.)",
+        "ylabel": "|psi(x)|^2",
+        "title_template": "1D Wavepacket Evolution  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "xlim": [
+          -5.0,
+          4.98046875
+        ],
+        "ylim_auto_scale": 1.1,
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_000_t0.000s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_000_t0.000s.png",
+        "frame_sha256": "153a987308d6ff7d932064633449bae4dd63c8471c8a8bc146f6cc3746241e00",
+        "frame_size_bytes": 36101
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 1,
+        "solver_step": 2,
+        "time": 0.1,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+        "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+        "array_key": "probability_density",
+        "array_index": 1,
+        "array_fingerprint": {
+          "label": "probability_density[1]",
+          "shape": [
+            512
+          ],
+          "dtype": "float64",
+          "norm_l2": 5.335135452613796,
+          "max_abs": 0.7861751829356182,
+          "mean_abs": 0.1,
+          "sha256": "636c9ce2da9a4020702c87ed30789c09d71f0ee455e13afa77b6547a8194701a",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[1]",
+          "shape": [
+            512
+          ],
+          "dtype": "complex128",
+          "norm_l2": 7.155417527999327,
+          "max_abs": 0.8866652034086023,
+          "mean_abs": 0.1594949839733239,
+          "sha256": "c36edad97f548345a163a23d3635b6a66a54f70b077c607a6b710d7dcb67cf1b",
+          "is_finite": true
+        },
+        "npz_density_sha256": "636c9ce2da9a4020702c87ed30789c09d71f0ee455e13afa77b6547a8194701a",
+        "recomputed_density_sha256": "636c9ce2da9a4020702c87ed30789c09d71f0ee455e13afa77b6547a8194701a",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_1d_probability_density",
+        "figure_size": [
+          8,
+          5
+        ],
+        "dpi": 150,
+        "line_color": "steelblue",
+        "line_width": 1.8,
+        "xlabel": "x (a.u.)",
+        "ylabel": "|psi(x)|^2",
+        "title_template": "1D Wavepacket Evolution  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "xlim": [
+          -5.0,
+          4.98046875
+        ],
+        "ylim_auto_scale": 1.1,
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_001_t0.100s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_001_t0.100s.png",
+        "frame_sha256": "b6bc923f602cb7f9a763df8fb9ed50ac51adc2bf62a6e321ac8ec0b391682c23",
+        "frame_size_bytes": 36470
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 2,
+        "solver_step": 4,
+        "time": 0.2,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+        "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+        "array_key": "probability_density",
+        "array_index": 2,
+        "array_fingerprint": {
+          "label": "probability_density[2]",
+          "shape": [
+            512
+          ],
+          "dtype": "float64",
+          "norm_l2": 5.226193033624062,
+          "max_abs": 0.7543609285021403,
+          "mean_abs": 0.09999999999999998,
+          "sha256": "d00b57307abba96e6c58fd31c0e4414b2de9e261132e734e4f47b4f565ba8c27",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[2]",
+          "shape": [
+            512
+          ],
+          "dtype": "complex128",
+          "norm_l2": 7.155417527999326,
+          "max_abs": 0.8685395376735249,
+          "mean_abs": 0.16281973092645244,
+          "sha256": "c0177c8dc2e766cde3f38d9cfe00012967ca90b1fe3a891bf182bcdaf8d534db",
+          "is_finite": true
+        },
+        "npz_density_sha256": "d00b57307abba96e6c58fd31c0e4414b2de9e261132e734e4f47b4f565ba8c27",
+        "recomputed_density_sha256": "d00b57307abba96e6c58fd31c0e4414b2de9e261132e734e4f47b4f565ba8c27",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_1d_probability_density",
+        "figure_size": [
+          8,
+          5
+        ],
+        "dpi": 150,
+        "line_color": "steelblue",
+        "line_width": 1.8,
+        "xlabel": "x (a.u.)",
+        "ylabel": "|psi(x)|^2",
+        "title_template": "1D Wavepacket Evolution  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "xlim": [
+          -5.0,
+          4.98046875
+        ],
+        "ylim_auto_scale": 1.1,
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_002_t0.200s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_002_t0.200s.png",
+        "frame_sha256": "379a42dea5c638cb37b8efb9b4c4eff93709c3ed27070a5f95ba53b9f778c76f",
+        "frame_size_bytes": 39975
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 3,
+        "solver_step": 6,
+        "time": 0.30000000000000004,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+        "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+        "array_key": "probability_density",
+        "array_index": 3,
+        "array_fingerprint": {
+          "label": "probability_density[3]",
+          "shape": [
+            512
+          ],
+          "dtype": "float64",
+          "norm_l2": 5.070603077077228,
+          "max_abs": 0.7101410064341024,
+          "mean_abs": 0.09999999999999999,
+          "sha256": "06a946816f98b40dcc4fa4134ce9641b709b394d49fe8b3b76ac1a8c8527a4be",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[3]",
+          "shape": [
+            512
+          ],
+          "dtype": "complex128",
+          "norm_l2": 7.155417527999327,
+          "max_abs": 0.8426986450885645,
+          "mean_abs": 0.16781580623721887,
+          "sha256": "ebe2ac91c69790dafcc38e242606527f14e684f908eabbaaa431a28940c80ffe",
+          "is_finite": true
+        },
+        "npz_density_sha256": "06a946816f98b40dcc4fa4134ce9641b709b394d49fe8b3b76ac1a8c8527a4be",
+        "recomputed_density_sha256": "06a946816f98b40dcc4fa4134ce9641b709b394d49fe8b3b76ac1a8c8527a4be",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_1d_probability_density",
+        "figure_size": [
+          8,
+          5
+        ],
+        "dpi": 150,
+        "line_color": "steelblue",
+        "line_width": 1.8,
+        "xlabel": "x (a.u.)",
+        "ylabel": "|psi(x)|^2",
+        "title_template": "1D Wavepacket Evolution  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "xlim": [
+          -5.0,
+          4.98046875
+        ],
+        "ylim_auto_scale": 1.1,
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_003_t0.300s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_003_t0.300s.png",
+        "frame_sha256": "04359e897d2045d5715a52e5d40164474ec604d5052dbd81e5515cfd8878d15c",
+        "frame_size_bytes": 40377
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 4,
+        "solver_step": 8,
+        "time": 0.4,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+        "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+        "array_key": "probability_density",
+        "array_index": 4,
+        "array_fingerprint": {
+          "label": "probability_density[4]",
+          "shape": [
+            512
+          ],
+          "dtype": "float64",
+          "norm_l2": 4.89329325245205,
+          "max_abs": 0.6613706372549939,
+          "mean_abs": 0.09999999999999996,
+          "sha256": "4d2da48764e49293134fe6d712337f2c99bf740220a7b1c255b9ee9ae3d5ba20",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[4]",
+          "shape": [
+            512
+          ],
+          "dtype": "complex128",
+          "norm_l2": 7.155417527999326,
+          "max_abs": 0.8132469718695507,
+          "mean_abs": 0.17389665851983288,
+          "sha256": "fd0ecefba462478aa68f9fc53747bbac162a5cfd859c9b67643251f6ffa65431",
+          "is_finite": true
+        },
+        "npz_density_sha256": "4d2da48764e49293134fe6d712337f2c99bf740220a7b1c255b9ee9ae3d5ba20",
+        "recomputed_density_sha256": "4d2da48764e49293134fe6d712337f2c99bf740220a7b1c255b9ee9ae3d5ba20",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_1d_probability_density",
+        "figure_size": [
+          8,
+          5
+        ],
+        "dpi": 150,
+        "line_color": "steelblue",
+        "line_width": 1.8,
+        "xlabel": "x (a.u.)",
+        "ylabel": "|psi(x)|^2",
+        "title_template": "1D Wavepacket Evolution  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "xlim": [
+          -5.0,
+          4.98046875
+        ],
+        "ylim_auto_scale": 1.1,
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_004_t0.400s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_004_t0.400s.png",
+        "frame_sha256": "011080bd796f093c7ba2245b19911b5efa840d385b88351bcc05f5a58c94b2fc",
+        "frame_size_bytes": 40000
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 5,
+        "solver_step": 11,
+        "time": 0.55,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+        "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+        "array_key": "probability_density",
+        "array_index": 5,
+        "array_fingerprint": {
+          "label": "probability_density[5]",
+          "shape": [
+            512
+          ],
+          "dtype": "float64",
+          "norm_l2": 4.627040115578854,
+          "max_abs": 0.5913081679282798,
+          "mean_abs": 0.09999999999999995,
+          "sha256": "fdb8bdbd0c9657296fe074fc4119f254e79625c0c7593bc6ce50c4215c12e5c7",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[5]",
+          "shape": [
+            512
+          ],
+          "dtype": "complex128",
+          "norm_l2": 7.155417527999325,
+          "max_abs": 0.7689656480807707,
+          "mean_abs": 0.18390322561563827,
+          "sha256": "3df7640b051d2e04a45cb5c92876d981c82b0cedacd53b8cfce184159590c2e5",
+          "is_finite": true
+        },
+        "npz_density_sha256": "fdb8bdbd0c9657296fe074fc4119f254e79625c0c7593bc6ce50c4215c12e5c7",
+        "recomputed_density_sha256": "fdb8bdbd0c9657296fe074fc4119f254e79625c0c7593bc6ce50c4215c12e5c7",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_1d_probability_density",
+        "figure_size": [
+          8,
+          5
+        ],
+        "dpi": 150,
+        "line_color": "steelblue",
+        "line_width": 1.8,
+        "xlabel": "x (a.u.)",
+        "ylabel": "|psi(x)|^2",
+        "title_template": "1D Wavepacket Evolution  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "xlim": [
+          -5.0,
+          4.98046875
+        ],
+        "ylim_auto_scale": 1.1,
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_005_t0.550s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_005_t0.550s.png",
+        "frame_sha256": "1de8d4992873c88e18d5a84e507840e4e4fe3fe46e3c830600247dd65cf1e69d",
+        "frame_size_bytes": 40508
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 6,
+        "solver_step": 13,
+        "time": 0.65,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+        "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+        "array_key": "probability_density",
+        "array_index": 6,
+        "array_fingerprint": {
+          "label": "probability_density[6]",
+          "shape": [
+            512
+          ],
+          "dtype": "float64",
+          "norm_l2": 4.46477651826658,
+          "max_abs": 0.5506106400280413,
+          "mean_abs": 0.09999999999999999,
+          "sha256": "c9384be4f8be2ef304630da690373b871941a2c4ddfbe402136874265c4c5cb8",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[6]",
+          "shape": [
+            512
+          ],
+          "dtype": "complex128",
+          "norm_l2": 7.155417527999327,
+          "max_abs": 0.7420314279247485,
+          "mean_abs": 0.19058734128243915,
+          "sha256": "62d5c4bf3bafbe23f5570130deefc25a1df96fca2c50c2b8d90053684faaa586",
+          "is_finite": true
+        },
+        "npz_density_sha256": "c9384be4f8be2ef304630da690373b871941a2c4ddfbe402136874265c4c5cb8",
+        "recomputed_density_sha256": "c9384be4f8be2ef304630da690373b871941a2c4ddfbe402136874265c4c5cb8",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_1d_probability_density",
+        "figure_size": [
+          8,
+          5
+        ],
+        "dpi": 150,
+        "line_color": "steelblue",
+        "line_width": 1.8,
+        "xlabel": "x (a.u.)",
+        "ylabel": "|psi(x)|^2",
+        "title_template": "1D Wavepacket Evolution  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "xlim": [
+          -5.0,
+          4.98046875
+        ],
+        "ylim_auto_scale": 1.1,
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_006_t0.650s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_006_t0.650s.png",
+        "frame_sha256": "ed1eebea40d92461cf18ee6acfc80fbb9bc8102fe5acf56e4f73b7365001d3e5",
+        "frame_size_bytes": 40478
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 7,
+        "solver_step": 15,
+        "time": 0.75,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+        "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+        "array_key": "probability_density",
+        "array_index": 7,
+        "array_fingerprint": {
+          "label": "probability_density[7]",
+          "shape": [
+            512
+          ],
+          "dtype": "float64",
+          "norm_l2": 4.320240878555629,
+          "max_abs": 0.515533131021167,
+          "mean_abs": 0.09999999999999996,
+          "sha256": "3732b499fdc9fd82d6c6e9c52bec8383b78d8e8d620eb7f4f8c21843e17ca2ac",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[7]",
+          "shape": [
+            512
+          ],
+          "dtype": "complex128",
+          "norm_l2": 7.155417527999326,
+          "max_abs": 0.7180063586216817,
+          "mean_abs": 0.19696636947269816,
+          "sha256": "97de3e8be7d9f4bc4024f39bf7fdefc3aa0d4aad218f6a7949aab09c9a6fd647",
+          "is_finite": true
+        },
+        "npz_density_sha256": "3732b499fdc9fd82d6c6e9c52bec8383b78d8e8d620eb7f4f8c21843e17ca2ac",
+        "recomputed_density_sha256": "3732b499fdc9fd82d6c6e9c52bec8383b78d8e8d620eb7f4f8c21843e17ca2ac",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_1d_probability_density",
+        "figure_size": [
+          8,
+          5
+        ],
+        "dpi": 150,
+        "line_color": "steelblue",
+        "line_width": 1.8,
+        "xlabel": "x (a.u.)",
+        "ylabel": "|psi(x)|^2",
+        "title_template": "1D Wavepacket Evolution  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "xlim": [
+          -5.0,
+          4.98046875
+        ],
+        "ylim_auto_scale": 1.1,
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_007_t0.750s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_007_t0.750s.png",
+        "frame_sha256": "48a1d2f9d3c917e2071ee9585f04fe7a7ff9cbcc0624014f80bfe95b2ff769db",
+        "frame_size_bytes": 40566
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 8,
+        "solver_step": 17,
+        "time": 0.8500000000000001,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+        "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+        "array_key": "probability_density",
+        "array_index": 8,
+        "array_fingerprint": {
+          "label": "probability_density[8]",
+          "shape": [
+            512
+          ],
+          "dtype": "float64",
+          "norm_l2": 4.194789200734093,
+          "max_abs": 0.4860313755715427,
+          "mean_abs": 0.09999999999999994,
+          "sha256": "2f9fa791545bfa9d141696ea8d6ed5fc0e41938e0344b798f8af7ffffe0f42cd",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[8]",
+          "shape": [
+            512
+          ],
+          "dtype": "complex128",
+          "norm_l2": 7.155417527999325,
+          "max_abs": 0.6971595051145345,
+          "mean_abs": 0.20286739212997731,
+          "sha256": "950190a781a066e7c24496e6d9dc8e6f2b2ca51ef00116dd3259130a8115038c",
+          "is_finite": true
+        },
+        "npz_density_sha256": "2f9fa791545bfa9d141696ea8d6ed5fc0e41938e0344b798f8af7ffffe0f42cd",
+        "recomputed_density_sha256": "2f9fa791545bfa9d141696ea8d6ed5fc0e41938e0344b798f8af7ffffe0f42cd",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_1d_probability_density",
+        "figure_size": [
+          8,
+          5
+        ],
+        "dpi": 150,
+        "line_color": "steelblue",
+        "line_width": 1.8,
+        "xlabel": "x (a.u.)",
+        "ylabel": "|psi(x)|^2",
+        "title_template": "1D Wavepacket Evolution  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "xlim": [
+          -5.0,
+          4.98046875
+        ],
+        "ylim_auto_scale": 1.1,
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_008_t0.850s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_008_t0.850s.png",
+        "frame_sha256": "d910d4e737cc5269e064a84bd386261260bc6b328934b30b6a4b8f7c24f22771",
+        "frame_size_bytes": 40483
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 9,
+        "solver_step": 20,
+        "time": 1.0,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+        "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+        "array_key": "probability_density",
+        "array_index": 9,
+        "array_fingerprint": {
+          "label": "probability_density[9]",
+          "shape": [
+            512
+          ],
+          "dtype": "float64",
+          "norm_l2": 4.041947639851884,
+          "max_abs": 0.451237513762521,
+          "mean_abs": 0.09999999999999995,
+          "sha256": "386f6b9b11b4c8477a273d1cfe74768be43608175cfebd0a8efebd672c25bd52",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[9]",
+          "shape": [
+            512
+          ],
+          "dtype": "complex128",
+          "norm_l2": 7.155417527999325,
+          "max_abs": 0.671742148270094,
+          "mean_abs": 0.21060048763461658,
+          "sha256": "84f0afed65a79761aef06f414267c3f0554042c928fcc1c6da9c0f63214b1070",
+          "is_finite": true
+        },
+        "npz_density_sha256": "386f6b9b11b4c8477a273d1cfe74768be43608175cfebd0a8efebd672c25bd52",
+        "recomputed_density_sha256": "386f6b9b11b4c8477a273d1cfe74768be43608175cfebd0a8efebd672c25bd52",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_1d_probability_density",
+        "figure_size": [
+          8,
+          5
+        ],
+        "dpi": 150,
+        "line_color": "steelblue",
+        "line_width": 1.8,
+        "xlabel": "x (a.u.)",
+        "ylabel": "|psi(x)|^2",
+        "title_template": "1D Wavepacket Evolution  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "xlim": [
+          -5.0,
+          4.98046875
+        ],
+        "ylim_auto_scale": 1.1,
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_009_t1.000s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_009_t1.000s.png",
+        "frame_sha256": "277877c113e53998ae94f4e130af3da04d1762e9576ec2c4c46e59be1ee42ae3",
+        "frame_size_bytes": 41464
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    }
+  ],
+  "gif_attribution": {
+    "gif_path": "evidence\\phase38_visualization_attribution\\1d\\simulation_1d.gif",
+    "gif_sha256": "2ca8c95af92a559669d3d3c41bb4abbf88c19f1ce04903664c0ec7e7610e8dd1",
+    "gif_size_bytes": 117790,
+    "frame_count": 10,
+    "duration_ms": 200,
+    "loop": 0
+  },
+  "combined_attribution": {
+    "generated_at": "2026-11-29T01:37:23.866613+00:00",
+    "dimension": "1d",
+    "npz_sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882",
+    "gif_sha256": "2ca8c95af92a559669d3d3c41bb4abbf88c19f1ce04903664c0ec7e7610e8dd1",
+    "frame_count": 10,
+    "all_frames_reproducible": true,
+    "all_densities_match": true
+  }
+}

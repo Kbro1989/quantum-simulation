@@ -1,0 +1,814 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-11-29T01:38:35.023981+00:00",
+    "environment": "venv_runtime",
+    "executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+    "dimension": "3d",
+    "configuration": {
+      "N_x": 32,
+      "x_min": -5.0,
+      "x_max": 5.0,
+      "N_y": 32,
+      "y_min": -5.0,
+      "y_max": 5.0,
+      "N_z": 32,
+      "z_min": -5.0,
+      "z_max": 5.0,
+      "dt": 0.05,
+      "T": 0.5,
+      "hbar": 1.0,
+      "m": 1.0,
+      "V0": 2.0,
+      "barrier_width": 0.5
+    }
+  },
+  "attribution_chain": [
+    {
+      "solver_timestep": {
+        "checkpoint_index": 0,
+        "solver_step": 0,
+        "time": 0.0,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+        "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+        "array_key": "probability_density",
+        "array_index": 0,
+        "array_fingerprint": {
+          "label": "probability_density[0]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "float64",
+          "norm_l2": 2.425842290457733,
+          "max_abs": 0.5079490874739279,
+          "mean_abs": 0.001,
+          "sha256": "aa1a726bad4087dc0e4fa60ec030920d5bb716e7a6910c492808dbb187a4f1e4",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[0]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "norm_l2": 5.724334022399462,
+          "max_abs": 0.7127054703549902,
+          "mean_abs": 0.003968577824041249,
+          "sha256": "b7ea3b50609d5304d00ab31c9ee530744c5a4820c5cafd5bb1647c669dde569e",
+          "is_finite": true
+        },
+        "npz_density_sha256": "aa1a726bad4087dc0e4fa60ec030920d5bb716e7a6910c492808dbb187a4f1e4",
+        "recomputed_density_sha256": "aa1a726bad4087dc0e4fa60ec030920d5bb716e7a6910c492808dbb187a4f1e4",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_3d_density_slice",
+        "figure_size": [
+          8,
+          6
+        ],
+        "dpi": 150,
+        "cmap": "viridis",
+        "shading": "auto",
+        "z_slice_index": 16,
+        "z_slice_value": 0.0,
+        "xlabel": "x (a.u.)",
+        "ylabel": "y (a.u.)",
+        "title_template": "3D Wavepacket (z = {wf.grid.z[z_idx]:.2f} a.u.)  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "colorbar_label": "|psi|^2 (z-slice)",
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_000_t0.000s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_000_t0.000s.png",
+        "frame_sha256": "731ae1b66e1d52a84a348f9d7e965045afd9d7d3aeb0df55b7b7691f81999af9",
+        "frame_size_bytes": 30270
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 1,
+        "solver_step": 1,
+        "time": 0.05,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+        "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+        "array_key": "probability_density",
+        "array_index": 1,
+        "array_fingerprint": {
+          "label": "probability_density[1]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "float64",
+          "norm_l2": 2.399681811952684,
+          "max_abs": 0.4899967826219694,
+          "mean_abs": 0.0010000000000000002,
+          "sha256": "986c95df43dec1a1cb505c4727b74e0dbfa9ad17b766d0f352f173efe035ad0c",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[1]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "norm_l2": 5.7243340223994625,
+          "max_abs": 0.6999977018690628,
+          "mean_abs": 0.0040019080663935905,
+          "sha256": "c14341aaedbaae93b6671a4aabc6f224ad53e8ad632f5bfff82f9e5c864b70b6",
+          "is_finite": true
+        },
+        "npz_density_sha256": "986c95df43dec1a1cb505c4727b74e0dbfa9ad17b766d0f352f173efe035ad0c",
+        "recomputed_density_sha256": "986c95df43dec1a1cb505c4727b74e0dbfa9ad17b766d0f352f173efe035ad0c",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_3d_density_slice",
+        "figure_size": [
+          8,
+          6
+        ],
+        "dpi": 150,
+        "cmap": "viridis",
+        "shading": "auto",
+        "z_slice_index": 16,
+        "z_slice_value": 0.0,
+        "xlabel": "x (a.u.)",
+        "ylabel": "y (a.u.)",
+        "title_template": "3D Wavepacket (z = {wf.grid.z[z_idx]:.2f} a.u.)  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "colorbar_label": "|psi|^2 (z-slice)",
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_001_t0.050s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_001_t0.050s.png",
+        "frame_sha256": "385efafe3ac91e57445fc8c6d0d3084d95e1cb69bae480d77ca68718434c1514",
+        "frame_size_bytes": 29767
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 2,
+        "solver_step": 2,
+        "time": 0.1,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+        "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+        "array_key": "probability_density",
+        "array_index": 2,
+        "array_fingerprint": {
+          "label": "probability_density[2]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "float64",
+          "norm_l2": 2.326476232713008,
+          "max_abs": 0.4453174184874764,
+          "mean_abs": 0.0010000000000000002,
+          "sha256": "42cbe76e56595972d807e1f9e75b87f500e397890f303e3873689b01743de1b3",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[2]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "norm_l2": 5.7243340223994625,
+          "max_abs": 0.6673210760102489,
+          "mean_abs": 0.004101081057555066,
+          "sha256": "7fdfa23374eac5755c73f498d4b8de667f303a57a97545fcc64545450e8be901",
+          "is_finite": true
+        },
+        "npz_density_sha256": "42cbe76e56595972d807e1f9e75b87f500e397890f303e3873689b01743de1b3",
+        "recomputed_density_sha256": "42cbe76e56595972d807e1f9e75b87f500e397890f303e3873689b01743de1b3",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_3d_density_slice",
+        "figure_size": [
+          8,
+          6
+        ],
+        "dpi": 150,
+        "cmap": "viridis",
+        "shading": "auto",
+        "z_slice_index": 16,
+        "z_slice_value": 0.0,
+        "xlabel": "x (a.u.)",
+        "ylabel": "y (a.u.)",
+        "title_template": "3D Wavepacket (z = {wf.grid.z[z_idx]:.2f} a.u.)  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "colorbar_label": "|psi|^2 (z-slice)",
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_002_t0.100s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_002_t0.100s.png",
+        "frame_sha256": "37a68fe07b4af6a1d2923843b1b2582455174ee108c193d9ee6a289fcc2edad7",
+        "frame_size_bytes": 34152
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 3,
+        "solver_step": 3,
+        "time": 0.15000000000000002,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+        "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+        "array_key": "probability_density",
+        "array_index": 3,
+        "array_fingerprint": {
+          "label": "probability_density[3]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "float64",
+          "norm_l2": 2.2180379669485335,
+          "max_abs": 0.3895713026308232,
+          "mean_abs": 0.0010000000000000002,
+          "sha256": "42598d046ea312cddbff92b2ec0fc498c5025c92a80a48ea806cb100bbb1dc24",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[3]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "norm_l2": 5.7243340223994625,
+          "max_abs": 0.624156472874249,
+          "mean_abs": 0.004264452326571031,
+          "sha256": "9e5796f480485514c06167878b1a46ad92e9bf4606480c50b08b780c41337f99",
+          "is_finite": true
+        },
+        "npz_density_sha256": "42598d046ea312cddbff92b2ec0fc498c5025c92a80a48ea806cb100bbb1dc24",
+        "recomputed_density_sha256": "42598d046ea312cddbff92b2ec0fc498c5025c92a80a48ea806cb100bbb1dc24",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_3d_density_slice",
+        "figure_size": [
+          8,
+          6
+        ],
+        "dpi": 150,
+        "cmap": "viridis",
+        "shading": "auto",
+        "z_slice_index": 16,
+        "z_slice_value": 0.0,
+        "xlabel": "x (a.u.)",
+        "ylabel": "y (a.u.)",
+        "title_template": "3D Wavepacket (z = {wf.grid.z[z_idx]:.2f} a.u.)  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "colorbar_label": "|psi|^2 (z-slice)",
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_003_t0.150s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_003_t0.150s.png",
+        "frame_sha256": "4a4eefe503587bf2a680390b587bf6673e9725423c58524aac8ee105cb9684ca",
+        "frame_size_bytes": 33688
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 4,
+        "solver_step": 4,
+        "time": 0.2,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+        "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+        "array_key": "probability_density",
+        "array_index": 4,
+        "array_fingerprint": {
+          "label": "probability_density[4]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "float64",
+          "norm_l2": 2.087274650194881,
+          "max_abs": 0.34599651124327563,
+          "mean_abs": 0.001,
+          "sha256": "9e3e8e210f58fbeca5dd93fa65215aa1e4b8e6249777bfa100f17d5de3b6ee12",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[4]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "norm_l2": 5.724334022399462,
+          "max_abs": 0.5882146812544512,
+          "mean_abs": 0.004490345504327519,
+          "sha256": "ded995a0bf7261905e80539f6487829be3329083ebcd7880f2c430ac8b46e302",
+          "is_finite": true
+        },
+        "npz_density_sha256": "9e3e8e210f58fbeca5dd93fa65215aa1e4b8e6249777bfa100f17d5de3b6ee12",
+        "recomputed_density_sha256": "9e3e8e210f58fbeca5dd93fa65215aa1e4b8e6249777bfa100f17d5de3b6ee12",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_3d_density_slice",
+        "figure_size": [
+          8,
+          6
+        ],
+        "dpi": 150,
+        "cmap": "viridis",
+        "shading": "auto",
+        "z_slice_index": 16,
+        "z_slice_value": 0.0,
+        "xlabel": "x (a.u.)",
+        "ylabel": "y (a.u.)",
+        "title_template": "3D Wavepacket (z = {wf.grid.z[z_idx]:.2f} a.u.)  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "colorbar_label": "|psi|^2 (z-slice)",
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_004_t0.200s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_004_t0.200s.png",
+        "frame_sha256": "393e7b43d0bb4507d43ef032167180e5e2b65c4a6340ead29c253c12bce3768d",
+        "frame_size_bytes": 32274
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 5,
+        "solver_step": 5,
+        "time": 0.25,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+        "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+        "array_key": "probability_density",
+        "array_index": 5,
+        "array_fingerprint": {
+          "label": "probability_density[5]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "float64",
+          "norm_l2": 1.9455863619107479,
+          "max_abs": 0.29776771068128255,
+          "mean_abs": 0.0010000000000000002,
+          "sha256": "6e7628c14102f61e0f4bc6944ba01b3f88eb0e501a81b376b431cc5183f7501f",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[5]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "norm_l2": 5.7243340223994625,
+          "max_abs": 0.5456809605266456,
+          "mean_abs": 0.00477701093972211,
+          "sha256": "dee125fed8c840928085d087416e8ed4ff400cda2349b8d413f56fdeec8c6937",
+          "is_finite": true
+        },
+        "npz_density_sha256": "6e7628c14102f61e0f4bc6944ba01b3f88eb0e501a81b376b431cc5183f7501f",
+        "recomputed_density_sha256": "6e7628c14102f61e0f4bc6944ba01b3f88eb0e501a81b376b431cc5183f7501f",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_3d_density_slice",
+        "figure_size": [
+          8,
+          6
+        ],
+        "dpi": 150,
+        "cmap": "viridis",
+        "shading": "auto",
+        "z_slice_index": 16,
+        "z_slice_value": 0.0,
+        "xlabel": "x (a.u.)",
+        "ylabel": "y (a.u.)",
+        "title_template": "3D Wavepacket (z = {wf.grid.z[z_idx]:.2f} a.u.)  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "colorbar_label": "|psi|^2 (z-slice)",
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_005_t0.250s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_005_t0.250s.png",
+        "frame_sha256": "d447d0af0238a4129d06475db0e69d4773eac43a65cd9b2438318680e54db89c",
+        "frame_size_bytes": 31785
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 6,
+        "solver_step": 6,
+        "time": 0.30000000000000004,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+        "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+        "array_key": "probability_density",
+        "array_index": 6,
+        "array_fingerprint": {
+          "label": "probability_density[6]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "float64",
+          "norm_l2": 1.8018522227297247,
+          "max_abs": 0.25148142944282087,
+          "mean_abs": 0.001,
+          "sha256": "d20d46a1caa2b71334298e9b61f050ae4627b19a3cb79c20d2e0700d66e84062",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[6]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "norm_l2": 5.724334022399462,
+          "max_abs": 0.5014792412880327,
+          "mean_abs": 0.005122565843726947,
+          "sha256": "13cdf454ccdc703f13b9f69fb38a7dcb44455c4d81e0a85f99e536a577e46039",
+          "is_finite": true
+        },
+        "npz_density_sha256": "d20d46a1caa2b71334298e9b61f050ae4627b19a3cb79c20d2e0700d66e84062",
+        "recomputed_density_sha256": "d20d46a1caa2b71334298e9b61f050ae4627b19a3cb79c20d2e0700d66e84062",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_3d_density_slice",
+        "figure_size": [
+          8,
+          6
+        ],
+        "dpi": 150,
+        "cmap": "viridis",
+        "shading": "auto",
+        "z_slice_index": 16,
+        "z_slice_value": 0.0,
+        "xlabel": "x (a.u.)",
+        "ylabel": "y (a.u.)",
+        "title_template": "3D Wavepacket (z = {wf.grid.z[z_idx]:.2f} a.u.)  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "colorbar_label": "|psi|^2 (z-slice)",
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_006_t0.300s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_006_t0.300s.png",
+        "frame_sha256": "c8d509e30aa7c1cedee0fd30b439278e972ea2a6d84599a871a948d388990394",
+        "frame_size_bytes": 31555
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 7,
+        "solver_step": 7,
+        "time": 0.35000000000000003,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+        "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+        "array_key": "probability_density",
+        "array_index": 7,
+        "array_fingerprint": {
+          "label": "probability_density[7]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "float64",
+          "norm_l2": 1.6622591745322255,
+          "max_abs": 0.2214193226360359,
+          "mean_abs": 0.001,
+          "sha256": "fdb7a33f7d22d13fd6b975a41aef440af91b4b1c591eab28ea5ecc084a2c3a72",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[7]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "norm_l2": 5.724334022399462,
+          "max_abs": 0.47055214656405076,
+          "mean_abs": 0.005525932588267093,
+          "sha256": "a90eed7a3910af7a46abb91830daed6983d65697c172128d923c5e3ee89f04da",
+          "is_finite": true
+        },
+        "npz_density_sha256": "fdb7a33f7d22d13fd6b975a41aef440af91b4b1c591eab28ea5ecc084a2c3a72",
+        "recomputed_density_sha256": "fdb7a33f7d22d13fd6b975a41aef440af91b4b1c591eab28ea5ecc084a2c3a72",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_3d_density_slice",
+        "figure_size": [
+          8,
+          6
+        ],
+        "dpi": 150,
+        "cmap": "viridis",
+        "shading": "auto",
+        "z_slice_index": 16,
+        "z_slice_value": 0.0,
+        "xlabel": "x (a.u.)",
+        "ylabel": "y (a.u.)",
+        "title_template": "3D Wavepacket (z = {wf.grid.z[z_idx]:.2f} a.u.)  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "colorbar_label": "|psi|^2 (z-slice)",
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_007_t0.350s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_007_t0.350s.png",
+        "frame_sha256": "f158c9cef608b5304c5ed77e6b111d022b5b18cef5c9545a4f30f6d357684eda",
+        "frame_size_bytes": 35943
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 8,
+        "solver_step": 8,
+        "time": 0.4,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+        "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+        "array_key": "probability_density",
+        "array_index": 8,
+        "array_fingerprint": {
+          "label": "probability_density[8]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "float64",
+          "norm_l2": 1.5306291785859292,
+          "max_abs": 0.19143328799038736,
+          "mean_abs": 0.0010000000000000002,
+          "sha256": "5a974587a7eae9319f310a7ea66d8258b83ff563e5e6d17237f124c412f7f296",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[8]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "norm_l2": 5.7243340223994625,
+          "max_abs": 0.43753089946926876,
+          "mean_abs": 0.005985818528596249,
+          "sha256": "37b0637b06031ba074815bda00cc3800a26c975e1eb2d636340bb83871e43efd",
+          "is_finite": true
+        },
+        "npz_density_sha256": "5a974587a7eae9319f310a7ea66d8258b83ff563e5e6d17237f124c412f7f296",
+        "recomputed_density_sha256": "5a974587a7eae9319f310a7ea66d8258b83ff563e5e6d17237f124c412f7f296",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_3d_density_slice",
+        "figure_size": [
+          8,
+          6
+        ],
+        "dpi": 150,
+        "cmap": "viridis",
+        "shading": "auto",
+        "z_slice_index": 16,
+        "z_slice_value": 0.0,
+        "xlabel": "x (a.u.)",
+        "ylabel": "y (a.u.)",
+        "title_template": "3D Wavepacket (z = {wf.grid.z[z_idx]:.2f} a.u.)  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "colorbar_label": "|psi|^2 (z-slice)",
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_008_t0.400s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_008_t0.400s.png",
+        "frame_sha256": "c07d65dec654c7e1f4d70200a9e56042151609f2b49319dc6eb21a51f36f5eda",
+        "frame_size_bytes": 34691
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    },
+    {
+      "solver_timestep": {
+        "checkpoint_index": 9,
+        "solver_step": 10,
+        "time": 0.5,
+        "time_units": "a.u."
+      },
+      "npz_array": {
+        "npz_path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+        "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+        "array_key": "probability_density",
+        "array_index": 9,
+        "array_fingerprint": {
+          "label": "probability_density[9]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "float64",
+          "norm_l2": 1.2979668503867927,
+          "max_abs": 0.14345792361910045,
+          "mean_abs": 0.001,
+          "sha256": "2da0c8023b69c0a776e5557313e2c569be9b3fb0e397b21dd758108204c51678",
+          "is_finite": true
+        }
+      },
+      "density_transformation": {
+        "operation": "probability_density = |psi|^2",
+        "source_wavefunction_fingerprint": {
+          "label": "psi[9]",
+          "shape": [
+            32,
+            32,
+            32
+          ],
+          "dtype": "complex128",
+          "norm_l2": 5.724334022399462,
+          "max_abs": 0.3787583974238729,
+          "mean_abs": 0.00707734374942319,
+          "sha256": "37a22f239e8f65252623f86842208027ccdc41d35140cc2b89283876b2cbe8f0",
+          "is_finite": true
+        },
+        "npz_density_sha256": "2da0c8023b69c0a776e5557313e2c569be9b3fb0e397b21dd758108204c51678",
+        "recomputed_density_sha256": "2da0c8023b69c0a776e5557313e2c569be9b3fb0e397b21dd758108204c51678",
+        "match": true,
+        "max_diff": 0.0
+      },
+      "renderer_parameters": {
+        "function": "render_3d_density_slice",
+        "figure_size": [
+          8,
+          6
+        ],
+        "dpi": 150,
+        "cmap": "viridis",
+        "shading": "auto",
+        "z_slice_index": 16,
+        "z_slice_value": 0.0,
+        "xlabel": "x (a.u.)",
+        "ylabel": "y (a.u.)",
+        "title_template": "3D Wavepacket (z = {wf.grid.z[z_idx]:.2f} a.u.)  |  t = {idx * cfg['dt']:.2f} a.u.",
+        "colorbar_label": "|psi|^2 (z-slice)",
+        "tight_layout": true
+      },
+      "output_frame": {
+        "frame_name": "frame_009_t0.500s.png",
+        "frame_path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_009_t0.500s.png",
+        "frame_sha256": "a0b843ee8c1365ff69eb05fc3b38c7d77c778952addd32b0154712a2c768bb90",
+        "frame_size_bytes": 33765
+      },
+      "verification": {
+        "density_reconstruction_match": true,
+        "render_reproducible": true,
+        "reconstructed_frame_sha256": null
+      }
+    }
+  ],
+  "gif_attribution": {
+    "gif_path": "evidence\\phase38_visualization_attribution\\3d\\simulation_3d.gif",
+    "gif_sha256": "15513afad854397735a67057aa2d878b12750530e7f725ac48104c7a9e665461",
+    "gif_size_bytes": 187752,
+    "frame_count": 10,
+    "duration_ms": 200,
+    "loop": 0
+  },
+  "combined_attribution": {
+    "generated_at": "2026-11-29T01:38:39.415994+00:00",
+    "dimension": "3d",
+    "npz_sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a",
+    "gif_sha256": "15513afad854397735a67057aa2d878b12750530e7f725ac48104c7a9e665461",
+    "frame_count": 10,
+    "all_frames_reproducible": true,
+    "all_densities_match": true
+  }
+}

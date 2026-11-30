@@ -1,0 +1,40 @@
+[
+  {
+    "N": 32,
+    "grid_points": 32768,
+    "memory_mb": 0.5,
+    "cpu_time_mean": 0.098,
+    "cpu_time_std": 0.004,
+    "gpu_time_mean": null,
+    "gpu_time_std": null,
+    "speedup": null,
+    "backend": "unavailable",
+    "gpu_status": "RuntimeError:Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.",
+    "gpu_device": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "gpu_cuda_version": "13020",
+    "relative_error": null,
+    "run_status": "UNAVAILABLE",
+    "steps": 30,
+    "num_runs": 3,
+    "warmup_steps": 3
+  },
+  {
+    "N": 64,
+    "grid_points": 262144,
+    "memory_mb": 4.0,
+    "cpu_time_mean": 0.8575,
+    "cpu_time_std": 0.0128,
+    "gpu_time_mean": null,
+    "gpu_time_std": null,
+    "speedup": null,
+    "backend": "unavailable",
+    "gpu_status": "RuntimeError:Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.",
+    "gpu_device": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "gpu_cuda_version": "13020",
+    "relative_error": null,
+    "run_status": "UNAVAILABLE",
+    "steps": 30,
+    "num_runs": 3,
+    "warmup_steps": 3
+  }
+]

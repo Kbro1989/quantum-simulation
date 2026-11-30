@@ -1,0 +1,65 @@
+{
+  "id": "g04_gpu_execution_verification",
+  "date_utc": "2026-11-29T02:00:00Z",
+  "upstream_revision": "44f30e30654c064b75f760833741ab55b392ff20",
+  "audit_revision": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20",
+  "probes": [
+    {
+      "probe": "g04_split_operator_gpu_true",
+      "executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+      "repository": "C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main",
+      "upstream_commit": "44f30e30654c064b75f760833741ab55b392ff20",
+      "config": {
+        "solver": "split_operator",
+        "backend": "numpy",
+        "gpu": true,
+        "dimension": 3,
+        "grid": {
+          "N": 64,
+          "L": 10.0
+        },
+        "dt": 0.005
+      },
+      "observations": {
+        "backend_property": "scipy-cpu",
+        "backend_name": "scipy-cpu",
+        "array_backend": "ArrayBackend(name='scipy-cpu', xp=<module 'numpy' from 'C:\\\\Users\\\\krist\\\\Desktop\\\\quantum-simulation-cpd-audit-2026-11-20\\\\.venv_p3_cu12_runtime\\\\Lib\\\\site-packages\\\\numpy\\\\__init__.py'>, fftn=functools.partial(<uarray multimethod 'fftn'>, workers=-1, overwrite_x=True), ifftn=functools.partial(<uarray multimethod 'ifftn'>, workers=-1, overwrite_x=True), to_device=<built-in function asarray>, to_host=<built-in function asarray>)",
+        "elapsed_seconds": 0.020950899997842498,
+        "time_per_step_ms": 20.950899997842498,
+        "cuda_available": "unknown (not checked)"
+      },
+      "interpretation": {
+        "audit_assumption": "gpu=True dropped on split_operator path",
+        "result": "backend_property=scipy-cpu",
+        "verification_status": "PASS if backend_property == 'numpy', else 'FAIL'"
+      }
+    },
+    {
+      "probe": "g04_split_step_3d_gpu_true",
+      "config": {
+        "solver": "split_step_3d_gpu",
+        "backend": "cupy",
+        "gpu": true,
+        "device_id": 0,
+        "dimension": 3,
+        "grid": {
+          "N": 64,
+          "L": 10.0
+        },
+        "dt": 0.005
+      },
+      "observations": {
+        "error": "'SplitStep3DGPU' object has no attribute 'backend_name'"
+      },
+      "interpretation": {
+        "verification_status": "UNRESOLVED - see error"
+      }
+    }
+  ],
+  "summary": {
+    "audit_finding": "gpu=True silently dropped on split_operator path; backend defaults to numpy",
+    "probe1_verdict": "PASS if backend_property == 'numpy', else 'FAIL'",
+    "probe2_verdict": "UNRESOLVED - see error",
+    "conclusion": "See observations for actual backend properties"
+  }
+}

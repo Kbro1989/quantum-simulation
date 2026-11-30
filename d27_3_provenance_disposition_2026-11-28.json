@@ -1,0 +1,85 @@
+{
+  "document": "quantum-simulation-cpd-audit-2026-11-20",
+  "subject": "D27.3 provenance disposition",
+  "title": "D27.3 Provenance Disposition",
+  "version": "1.0",
+  "date": "2026-11-28",
+  "reviewed_by": "User (reviewed, not independently inspected)",
+  "status": "RESOLVED - provenance disposition",
+  "summary": "The evidence supports three distinct things: (1) producer implementations exist and their source relationships have been inspected; (2) numerical outputs exist and have recorded hashes; (3) the connection between those outputs and a particular authenticated execution remains unresolved. This is a defensible separation.",
+  "classification": {
+    "source_verification": "SOURCE_VERIFIED",
+    "numerical_output": "OUTPUT_RECORDED",
+    "producer_attribution": "SOURCE-LINKED",
+    "specific_execution": "NOT AUTHENTICATED",
+    "physical_gpu_execution": "NOT VERIFIED",
+    "independent_analytical_validation": "OPEN",
+    "scientific_qualification": "OPEN"
+  },
+  "producer_chain": [
+    {
+      "id": 1,
+      "producer": "physics_integration.py",
+      "path": "nvidia_validation/domain27_zero_floor/physics_integration.py",
+      "size": 17726,
+      "writes": "domain27_zero_floor_physics.json (line 461)",
+      "classification": "SOURCE_VERIFIED"
+    },
+    {
+      "id": 2,
+      "producer": "zero_floor_classification.py",
+      "path": "nvidia_validation/domain27_zero_floor/zero_floor_classification.py",
+      "size": 15208,
+      "writes": "domain27_zero_floor_comparison.json (line 416)",
+      "classification": "SOURCE_VERIFIED"
+    },
+    {
+      "id": 3,
+      "producer": "generate_validation_artifacts.py",
+      "path": "nvidia_validation/domain27_zero_floor/generate_validation_artifacts.py",
+      "size": 15107,
+      "writes": "PNG/GIF files in subdirectories",
+      "classification": "SOURCE_VERIFIED"
+    }
+  ],
+  "output_artifacts": [
+    {
+      "file": "domain27_zero_floor_physics.json",
+      "path": "nvidia_validation/domain27_zero_floor/domain27_zero_floor_physics.json",
+      "size": 9083,
+      "sha256": "64c60e39ff1d9ef3028b2ea6924151e0116b52d333ae979aafd9cd1f2f2a93cd",
+      "classification": "OUTPUT_RECORDED"
+    },
+    {
+      "file": "domain27_zero_floor_comparison.json",
+      "path": "nvidia_validation/domain27_zero_floor/domain27_zero_floor_comparison.json",
+      "size": 3148,
+      "sha256": "54cc83b25dc97ade91aa08aed8a42dc02cb00acacb2b299bfecd1c5b35353f02",
+      "classification": "OUTPUT_RECORDED"
+    }
+  ],
+  "rules": [
+    "Never promote JSON values into live hardware observations.",
+    "Never promote source-code capability into execution evidence.",
+    "Never promote CUDA initialization into proof of GPU computation.",
+    "Never promote CPU/GPU agreement into proof of independent implementations.",
+    "Never promote predictions into observations.",
+    "Never promote passing tests into proof that their intended producer actually ran.",
+    "Never overwrite original evidence during remediation."
+  ],
+  "predictive_architecture": {
+    "model": "O_t -> S_t -> S_hat_{t+1} -> O_{t+1} -> epsilon_{t+1}",
+    "variables": {
+      "O_t": "presented observation (not authoritative)",
+      "S_t": "retained authoritative present state",
+      "S_hat_{t+1}": "predicted next state",
+      "O_{t+1}": "subsequently observed state",
+      "epsilon_{t+1}": "prediction residual"
+    },
+    "principle": "The prediction must never overwrite the present observation. The residual measures whether the prediction was useful."
+  },
+  "governance": {
+    "phase3": "NOT AUTHORIZED",
+    "next_action": "Consolidate existing evidence into a small, traceable set of proven producer implementations \u2014 not a new generation of audit artifacts"
+  }
+}

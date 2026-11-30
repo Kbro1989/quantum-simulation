@@ -1,0 +1,272 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-11-29T01:32:05.112754+00:00",
+    "environment": "venv_runtime",
+    "executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+    "solver_class": "SplitStep3DGPU",
+    "num_steps": 10,
+    "grid": {
+      "N_x": 32,
+      "N_y": 32,
+      "N_z": 32,
+      "x_min": -6.0,
+      "x_max": 6.0,
+      "y_min": -6.0,
+      "y_max": 6.0,
+      "z_min": -6.0,
+      "z_max": 6.0,
+      "dx": 0.375,
+      "dy": 0.375,
+      "dz": 0.375
+    },
+    "solver_config": {
+      "dt": 0.02,
+      "hbar": 1.0,
+      "m": 1.0,
+      "potential": "HarmonicTrap(omega=1.0)",
+      "device_id": 0,
+      "renormalize_interval": 0
+    },
+    "cupy_version": "14.2.0",
+    "cuda_runtime": 12090
+  },
+  "step_boundaries": [
+    {
+      "step": 0,
+      "description": "Initial state before any propagation",
+      "fingerprint": {
+        "label": "psi_step_0",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614538,
+        "norm_l1": 212.8278991658998,
+        "max_abs": 0.2509970672507139,
+        "mean_abs": 0.006494992039974969,
+        "sha256": "fdfb1177bfc7ccd5b99e66f54948b07c76f0af0977a836276f58a7852006478b",
+        "is_finite": true
+      }
+    },
+    {
+      "step": 1,
+      "description": "State after step 1",
+      "fingerprint": {
+        "label": "psi_step_1",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614538,
+        "norm_l1": 212.78207334306,
+        "max_abs": 0.2508919267828068,
+        "mean_abs": 0.006493593546846314,
+        "sha256": "bb0677ac86eba7edd00b875839feb037d6fdbc3a3fee4ede8e6c2815a56f0190",
+        "is_finite": true
+      }
+    },
+    {
+      "step": 2,
+      "description": "State after step 2",
+      "fingerprint": {
+        "label": "psi_step_2",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614537,
+        "norm_l1": 212.6402665421084,
+        "max_abs": 0.2508902346040062,
+        "mean_abs": 0.006489265946719617,
+        "sha256": "9c2424fb660b09fd46dd8f78c530ec1555094627cbdd41cc8c72663803984c8f",
+        "is_finite": true
+      }
+    },
+    {
+      "step": 3,
+      "description": "State after step 3",
+      "fingerprint": {
+        "label": "psi_step_3",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614537,
+        "norm_l1": 212.40369738368565,
+        "max_abs": 0.2509921805113417,
+        "mean_abs": 0.006482046428945485,
+        "sha256": "fc2264cbc7fcae28984dd899d9a797c2d0525d1655cb594dd346ea18461349f1",
+        "is_finite": true
+      }
+    },
+    {
+      "step": 4,
+      "description": "State after step 4",
+      "fingerprint": {
+        "label": "psi_step_4",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614536,
+        "norm_l1": 212.07152311275786,
+        "max_abs": 0.2511984020008961,
+        "mean_abs": 0.006471909274681331,
+        "sha256": "38c86ac415f18fb6216df6f283f7f9c50f8ab42bc6e42ed134b3d839ef72f84c",
+        "is_finite": true
+      }
+    },
+    {
+      "step": 5,
+      "description": "State after step 5",
+      "fingerprint": {
+        "label": "psi_step_5",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614536,
+        "norm_l1": 211.64378760240677,
+        "max_abs": 0.251510094662222,
+        "mean_abs": 0.006458855822827355,
+        "sha256": "b4eee0f6b1affece9a049ef689b0de6dcb535e473bb593ad50f8428ee9dbbf30",
+        "is_finite": true
+      }
+    },
+    {
+      "step": 6,
+      "description": "State after step 6",
+      "fingerprint": {
+        "label": "psi_step_6",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614535,
+        "norm_l1": 211.12128500493932,
+        "max_abs": 0.2519286891119107,
+        "mean_abs": 0.006442910308988627,
+        "sha256": "e2177d004fe1d320034c08eb542d96a998f3c9e41ba3f0480ea66a9a83303559",
+        "is_finite": true
+      }
+    },
+    {
+      "step": 7,
+      "description": "State after step 7",
+      "fingerprint": {
+        "label": "psi_step_7",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614535,
+        "norm_l1": 210.50564008573235,
+        "max_abs": 0.2525693661607023,
+        "mean_abs": 0.006424122317069469,
+        "sha256": "47f82bf798b721205effc23edc273ce8f63134ec88e9c56bc923e2bbb9278d72",
+        "is_finite": true
+      }
+    },
+    {
+      "step": 8,
+      "description": "State after step 8",
+      "fingerprint": {
+        "label": "psi_step_8",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614535,
+        "norm_l1": 209.79767677738954,
+        "max_abs": 0.2536106463867575,
+        "mean_abs": 0.0064025169914974835,
+        "sha256": "10f2cbc26aca91a20bb6d5548ef8800a6db5201ee3308805769939582f08f21b",
+        "is_finite": true
+      }
+    },
+    {
+      "step": 9,
+      "description": "State after step 9",
+      "fingerprint": {
+        "label": "psi_step_9",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614534,
+        "norm_l1": 208.99712677738287,
+        "max_abs": 0.2547585085677388,
+        "mean_abs": 0.006378086144329311,
+        "sha256": "72c7ec0e6900f5f6f186d991622e1dbd269efd012eaa89ac563dd5cec1428ad0",
+        "is_finite": true
+      }
+    },
+    {
+      "step": 10,
+      "description": "State after step 10",
+      "fingerprint": {
+        "label": "psi_step_10",
+        "device": "GPU",
+        "shape": [
+          32,
+          32,
+          32
+        ],
+        "dtype": "complex128",
+        "norm_l2": 4.354648431614534,
+        "norm_l1": 208.104950284462,
+        "max_abs": 0.2560153701735691,
+        "mean_abs": 0.00635085907850531,
+        "sha256": "ade12e1445bc377816a3b965eb2328b618469df48faa31a3196619f3a333f04f",
+        "is_finite": true
+      }
+    }
+  ],
+  "invariants": {
+    "norms_per_step": [
+      4.354648431614538,
+      4.354648431614538,
+      4.354648431614537,
+      4.354648431614537,
+      4.354648431614536,
+      4.354648431614536,
+      4.354648431614535,
+      4.354648431614535,
+      4.354648431614535,
+      4.354648431614534,
+      4.354648431614534
+    ],
+    "max_norm_deviation": 3.552713678800501e-15,
+    "norm_conservation": "exact"
+  }
+}
