@@ -1,0 +1,59 @@
+"""
+GPU backend tests.
+
+CUDA is not available on every machine, so the device code path is also
+exercised with a strict emulated device backend: its arrays refuse to mix
+with plain NumPy arrays (as CuPy arrays do), so any host/device mix-up in the
+solver raises a TypeError. Results must match the NumPy backend exactly.
+The real CuPy comparison at the end runs only where a CUDA device exists.
+"""
+"GPU backend tests.
+
+CUDA is not available on every machine, so the device code path is also
+exercised with a strict emulated device backend: its arrays refuse to mix
+with plain NumPy arrays (as CuPy arrays do), so any host/device mix-up in the
+solver raises a TypeError. Results must match the NumPy backend exactly.
+The real CuPy comparison at the end runs only where a CUDA device exists.
+"""
+
+from types import SimpleNamespace
+import numpy as np
+import pytest
+from scipy import fft as sp_fft
+from quantumlab.core.grid import Grid1D, Grid2D, Grid3D
+from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D
+from quantumlab.core.absorbing_boundary import AbsorbingBoundaryLayer
+from quantumlab.potentials import HarmonicTrap, GaussianBarrier, DipoleDrive
+from quantumlab.solvers.split_operator import SplitOperatorSolver
+from quantumlab.solvers.backends import ArrayBackend, get_backend, cupy_available
+from quantumlab.stationary import ground_state
+
+
+class DeviceArray(np.ndarray):
+    """ndarray that, like a CuPy array, refuses implicit mixing with host arrays."""
+    def __array_ufunc__(self, ufunc, method, *inputs, out=None, **kwargs):
+        for x in inputs + (out or ()):
+            if isinstance(x, np.ndarray) and not isinstance(x, DeviceArray) and x.ndim > 0:
+                raise TypeError(f'implicit host/device mixing in {ufunc.__name__}')
+        args = tuple(x.view(np.ndarray) if isinstance(x, DeviceArray) else x for x in inputs)
+        if out is not None:
+            kwargs['out'] = tuple(o.view(np.ndarray) for o in out)
+        result = getattr(ufunc, method)(*args, **kwargs)
+        if out is not None:
+            return out[0] if len(out) == 1 else out
+        return result.view(DeviceArray) if isinstance(result, np.ndarray) else result
+
+
+# Real GPU tests (CuPy 14.x + CUDA 13.5)
+# These replace the old emulated-device fallback tests when a CUDA device is present.
+def test_cupy_available_on_host():
+    """Verify the host has a CUDA device and CuPy 14.x is importable."""
+    assert cupy_available() is True
+    assert cupy.__version__.startswith('14.')
+
+
+def test_backend_cupy_returns_cupy_name():
+    """get_backend('cupy') must return a backend named 'cupy'."""
+    backend = get_backend('cupy')
+    assert backend.name == 'cupy'
+    assert backend.xp is cupy

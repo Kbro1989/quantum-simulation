@@ -13,10 +13,6 @@ htmlcov/
 .venv_p3_audit/
 .venv_p3_cu12_runtime/
 p3_isolated_env/
-*.png
-*.jpg
-*.jpeg
-*.gif
 A-Vortex-line.png
 B—BEC_ground_state.png
 C—GPU_parity.png
@@ -46,3 +42,4 @@ cache/
 __pycache__/
 *.py[cod]
 *.class
+
