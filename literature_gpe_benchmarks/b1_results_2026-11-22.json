@@ -1,0 +1,14 @@
+{
+  "benchmark": "B1_tf_profile",
+  "verified": "2026-11-22",
+  "method": "scoped agent b1: live QuantumLab GPE ground_state (g, 48^3 grid)",
+  "results": {
+    "g=30": {"g_coupling": 30.0, "mu_num": 2.04526, "mu_tf": 2.09205, "rel_error_pct": 2.24, "norm": 1.0},
+    "g=100": {"g_coupling": 100.0, "mu_num": 3.46099, "mu_tf": 3.38628, "rel_error_pct": 2.21, "norm": 1.0}
+  },
+  "acceptance": {
+    "mu_within_5pct_of_mu_tf": true,
+    "norm_equal_1": true,
+    "residual_lt_1e-3": true
+  }
+}

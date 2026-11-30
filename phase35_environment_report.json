@@ -1,0 +1,189 @@
+[
+  {
+    "environment": ".venv_p3_audit",
+    "python_executable": ".venv_p3_audit\\Scripts\\python.exe",
+    "status": "complete",
+    "capabilities": [
+      {
+        "name": "python_identity",
+        "status": "pass",
+        "evidence": {
+          "executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Scripts\\python.exe",
+          "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "prefix": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit",
+          "base_prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+          "pythonpath_env": null
+        }
+      },
+      {
+        "name": "dependency_versions",
+        "status": "pass",
+        "evidence": {
+          "numpy": {
+            "version": "2.4.6",
+            "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\numpy\\__init__.py"
+          },
+          "scipy": {
+            "version": "1.17.1",
+            "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\scipy\\__init__.py"
+          },
+          "cupy": {
+            "version": "14.2.0",
+            "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\__init__.py"
+          },
+          "PIL": {
+            "version": "13.0.0",
+            "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\PIL\\__init__.py"
+          }
+        }
+      },
+      {
+        "name": "pillow_functionality",
+        "status": "error",
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\nNameError: name 'json' is not defined",
+        "evidence": {}
+      },
+      {
+        "name": "nvidia_driver",
+        "status": "error",
+        "traceback": "",
+        "evidence": {}
+      },
+      {
+        "name": "cupy_runtime",
+        "status": "pass",
+        "evidence": {
+          "version": "14.2.0",
+          "device_count": 1,
+          "device_properties": [
+            {
+              "device": 0,
+              "name": "NVIDIA RTX A1000 6GB Laptop GPU",
+              "total_memory": 6441926656,
+              "compute_capability": 86
+            }
+          ]
+        }
+      },
+      {
+        "name": "gpu_array_execution",
+        "status": "error",
+        "traceback": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\_creation\\ranges.py\", line 63, in arange\n    _arange_ufunc(typ(start), typ(step), ret, dtype=dtype)\n  File \"cupy/_core/_kernel.pyx\", line 1397, in cupy._core._kernel.ufunc.__call__\n  File \"cupy/_core/_kernel.pyx\", line 1426, in cupy._core._kernel.ufunc._get_ufunc_kernel\n  File \"cupy/_core/_kernel.pyx\", line 1098, in cupy._core._kernel._get_ufunc_kernel\n  File \"cupy/_core/_kernel.pyx\", line 124, in cupy._core._kernel._get_simple_elementwise_kernel\n  File \"cupy/_core/_kernel.pyx\", line 112, in cupy._core._kernel._get_simple_elementwise_kernel_from_code\n  File \"cupy/_core/core.pyx\", line 2637, in cupy._core.core.compile_with_cache\n  File \"cupy/_core/core.pyx\", line 2599, in cupy._core.core.assemble_cupy_compiler_options\nRuntimeError: Failed to find CUDA headers. Please install CUDA toolkit headers (e.g., pip install cupy-cuda12x[ctk]) or specify CUDA_PATH environment variable.",
+        "evidence": {}
+      },
+      {
+        "name": "gpu_solver_execution",
+        "status": "fail",
+        "evidence": {
+          "pytest_returncode": 1,
+          "stderr": ""
+        }
+      },
+      {
+        "name": "jit_qualification",
+        "status": "error",
+        "traceback": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"<string>\", line 26, in <module>\nNameError: name 'json' is not defined",
+        "evidence": {}
+      },
+      {
+        "name": "scientific_qualification",
+        "status": "error",
+        "traceback": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy_backends\\cuda\\libs\\__init__.py\", line 34, in __getattr__\n    _pathfinder.load_nvidia_dynamic_lib(pathfinder_name)\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\load_nvidia_dynamic_lib.py\", line 330, in load_nvidia_dynamic_lib\n    return _load_lib_no_cache(libname)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\load_nvidia_dynamic_lib.py\", line 199, in _load_lib_no_cache\n    ctx.raise_not_found()\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\search_steps.py\", line 69, in raise_not_found\n    raise DynamicLibNotFoundError(f'Failure finding \"{self.lib_searched_for}\": {err}\\n{att}')\ncuda.pathfinder._dynamic_libs.load_dl_common.DynamicLibNotFoundError: Failure finding \"known curand DLL\": No such file: known curand DLL, No such file: known curand DLL\n\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\random\\_sample.py\", line 86, in randn\n    return _distributions.normal(size=size, dtype=dtype)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\random\\_distributions.py\", line 502, in normal\n    rs = _generator.get_random_state()\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\random\\_generator.py\", line 1359, in get_random_state\n    rs = RandomState(seed)\n         ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy\\random\\_generator.py\", line 75, in __init__\n    from cupy_backends.cuda.libs import curand\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Lib\\site-packages\\cupy_backends\\cuda\\libs\\__init__.py\", line 38, in __getattr__\n    raise ImportError(str(e)) from e\nImportError: Failure finding \"known curand DLL\": No such file: known curand DLL, No such file: known curand DLL",
+        "evidence": {}
+      }
+    ]
+  },
+  {
+    "environment": ".venv_p3_cu12_runtime",
+    "python_executable": ".venv_p3_cu12_runtime\\Scripts\\python.exe",
+    "status": "complete",
+    "capabilities": [
+      {
+        "name": "python_identity",
+        "status": "pass",
+        "evidence": {
+          "executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+          "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+          "prefix": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime",
+          "base_prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+          "pythonpath_env": null
+        }
+      },
+      {
+        "name": "dependency_versions",
+        "status": "pass",
+        "evidence": {
+          "numpy": {
+            "version": "2.4.6",
+            "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\numpy\\__init__.py"
+          },
+          "scipy": {
+            "version": "1.17.1",
+            "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\scipy\\__init__.py"
+          },
+          "cupy": {
+            "version": "14.2.0",
+            "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy\\__init__.py"
+          },
+          "PIL": {
+            "version": "13.0.0",
+            "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\PIL\\__init__.py"
+          }
+        }
+      },
+      {
+        "name": "pillow_functionality",
+        "status": "error",
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\nNameError: name 'json' is not defined",
+        "evidence": {}
+      },
+      {
+        "name": "nvidia_driver",
+        "status": "error",
+        "traceback": "",
+        "evidence": {}
+      },
+      {
+        "name": "cupy_runtime",
+        "status": "pass",
+        "evidence": {
+          "version": "14.2.0",
+          "device_count": 1,
+          "device_properties": [
+            {
+              "device": 0,
+              "name": "NVIDIA RTX A1000 6GB Laptop GPU",
+              "total_memory": 6441926656,
+              "compute_capability": 86
+            }
+          ]
+        }
+      },
+      {
+        "name": "gpu_array_execution",
+        "status": "error",
+        "traceback": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy\\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"<string>\", line 22, in <module>\nNameError: name 'json' is not defined",
+        "evidence": {}
+      },
+      {
+        "name": "gpu_solver_execution",
+        "status": "pass",
+        "evidence": {
+          "pytest_returncode": 0
+        }
+      },
+      {
+        "name": "jit_qualification",
+        "status": "error",
+        "traceback": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy\\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"<string>\", line 26, in <module>\nNameError: name 'json' is not defined",
+        "evidence": {}
+      },
+      {
+        "name": "scientific_qualification",
+        "status": "error",
+        "traceback": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy\\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy_backends\\cuda\\libs\\__init__.py\", line 34, in __getattr__\n    _pathfinder.load_nvidia_dynamic_lib(pathfinder_name)\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\load_nvidia_dynamic_lib.py\", line 330, in load_nvidia_dynamic_lib\n    return _load_lib_no_cache(libname)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\load_nvidia_dynamic_lib.py\", line 199, in _load_lib_no_cache\n    ctx.raise_not_found()\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cuda\\pathfinder\\_dynamic_libs\\search_steps.py\", line 69, in raise_not_found\n    raise DynamicLibNotFoundError(f'Failure finding \"{self.lib_searched_for}\": {err}\\n{att}')\ncuda.pathfinder._dynamic_libs.load_dl_common.DynamicLibNotFoundError: Failure finding \"known curand DLL\": No such file: known curand DLL, No such file: known curand DLL\n\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy\\random\\_sample.py\", line 86, in randn\n    return _distributions.normal(size=size, dtype=dtype)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy\\random\\_distributions.py\", line 502, in normal\n    rs = _generator.get_random_state()\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy\\random\\_generator.py\", line 1359, in get_random_state\n    rs = RandomState(seed)\n         ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy\\random\\_generator.py\", line 75, in __init__\n    from cupy_backends.cuda.libs import curand\n  File \"C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages\\cupy_backends\\cuda\\libs\\__init__.py\", line 38, in __getattr__\n    raise ImportError(str(e)) from e\nImportError: Failure finding \"known curand DLL\": No such file: known curand DLL, No such file: known curand DLL",
+        "evidence": {}
+      }
+    ]
+  }
+]

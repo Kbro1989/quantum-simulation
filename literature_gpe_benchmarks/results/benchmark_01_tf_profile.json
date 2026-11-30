@@ -1,0 +1,15 @@
+{
+  "benchmark": "B1_tf_profile",
+  "results": {
+    "g=30_N=48": {
+      "g": 30.0,
+      "N": 48,
+      "mu_tf": 2.0920452034942807,
+      "mu_num": NaN,
+      "rel_mu_err": NaN,
+      "l2": NaN,
+      "surface_frac": NaN,
+      "norm": NaN
+    }
+  }
+}

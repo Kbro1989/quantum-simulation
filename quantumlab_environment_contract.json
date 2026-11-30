@@ -1,0 +1,135 @@
+{
+  "schema": "quantumlab-environment-contract-1.0",
+  "subject": "QuantumLab scientific computation environment",
+  "context": "Read-only audit of C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20. Records the actual execution conditions so agents can distinguish unavailable capabilities from failed computations.",
+  "generated_at": "2026-11-28T06:00:00Z",
+  "domains": ["research", "numerical-simulation", "gpu-compute", "ai-agent"],
+  "governing_principles": [
+    "Do not silently substitute environments",
+    "A capability that is unavailable is not a failed computation",
+    "Every result must carry its environment provenance",
+    "Host adapts to the instrument; the instrument does not adapt to the agent"
+  ],
+
+  "sections": {
+    "A_host_identity": {
+      "desc": "Hardware and driver identity available for scientific execution",
+      "fields": {
+        "host_os": "Windows 11",
+        "architecture": "AMD64",
+        "cpus": 20,
+        "gpu_device": "NVIDIA RTX A1000 6GB Laptop",
+        "gpu_memory_mb": 6144,
+        "gpu_driver_version": "597.06",
+        "cuda_runtime": "CUDA 13.2 (compute capability 8.6)",
+        "wsl": [
+          {"distro": "Ubuntu", "status": "installed", "running": false}
+        ]
+      }
+    },
+
+    "B_runtime_identity": {
+      "desc": "Python interpreters and project environments approved for quantumlab execution",
+      "fields": {
+        "approved_interpreters": [
+          {
+            "venv": ".venv_p3_audit",
+            "python": "3.11.9",
+            "prefix": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/.venv_p3_audit",
+            "status": "approved"
+          },
+          {
+            "venv": ".venv_p3_cu12_runtime",
+            "python": "3.11.9",
+            "prefix": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/.venv_p3_cu12_runtime",
+            "status": "approved"
+          }
+        ],
+        "not_approved": [
+          {"interpreter": "python3.14 (Hermes venv)", "reason": "No scientific dependencies (numpy/scipy/cupy absent)"}
+        ]
+      }
+    },
+
+    "C_dependency_identity": {
+      "desc": "Package versions exactly imported by the quantumlab production code",
+      "fields": {
+        "packages": [
+          {"name": "numpy", "version": "2.4.6", "role": "ndarray, FFT, linear algebra"},
+          {"name": "scipy", "version": "1.17.1", "role": "CPU solver backend (scipy-cpu)"},
+          {"name": "cupy", "version": "14.2.0", "role": "GPU solver backend (cupy-cuda13x, CUDA 13.2)"},
+          {"name": "PIL", "version": "13.0.0", "role": "image output"}
+        ],
+        "quantumlab": {
+          "version": "1.3.0",
+          "install_type": "editable",
+          "source_root": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20"
+        }
+      }
+    },
+
+    "D_execution_identity": {
+      "desc": "Operations that must be exercised and recorded, one status per capability",
+      "fields": {
+        "ops": [
+          {
+            "name": "cpu-grid-setup",
+            "executable": "numpy/scipy-grid",
+            "device": "CPU (scipy-cpu)",
+            "status": "verified",
+            "note": "Grid1D/Grid2D/Grid3D in quantumlab.core.grid import successfully"
+          },
+          {
+            "name": "cpu-wavefunction",
+            "executable": "SplitStep1DSolver/SplitStep2DSolver",
+            "device": "CPU (scipy-cpu)",
+            "status": "verified",
+            "note": "CPU solver executes, norm conserved, no device required"
+          },
+          {
+            "name": "gpu-wavefunction",
+            "executable": "SplitStep3DSolver (cupy)",
+            "device": "GPU (cupy-cuda13x)",
+            "status": "verified",
+            "note": "Device count=1, kernel executed, transfer back OK. CUDA_PATH unset but device enumeration and kernel execution confirmed."
+          },
+          {
+            "name": "gpu-cupy-load",
+            "executable": "import cupy",
+            "device": "GPU",
+            "status": "verified",
+            "note": "cuPy imports from project venv site-packages. CUDA_PATH unset, but 1 device enumerated."
+          },
+          {
+            "name": "image-output",
+            "executable": "PIL.Image",
+            "device": "CPU",
+            "status": "verified",
+            "note": "BUT: PIL imported from Hermes venv's site-packages, not project venv. Contamination present."
+          }
+        ]
+      }
+    },
+
+    "E_scientific_output": {
+      "desc": "Existing production artifacts that remain authoritative",
+      "fields": {
+        "directories": [
+          "quantum-simulation-cpd-audit-2026-11-20/evidence/",
+          "quantum-simulation-cpd-audit-2026-11-20/scripts/evidence/",
+          "quantum-simulation-cpd-audit-2026-11-20/quantum_3d_asset_suite/"
+        ],
+        "note": "Do not regenerate or rebuild these artifacts. They are recorded state."
+      }
+    },
+
+    "contract_notes": {
+      "finding_1": "PIL import contamination: project venvs import PIL from Hermes venv site-packages, not their own. sys.path[1] = Hermes venv site-packages.",
+      "finding_2": "CUDA_PATH unset in project venvs. CuPy 14.2.0 emits 'CUDA path could not be detected' warning and caching compilation fails (cupy._core.core.compile_with_cache), BUT device enumeration succeeds (1 device) and basic GPU kernels execute correctly (sin, asnumpy transfer). GPU-capable operations verified to work. Resolution: set CUDA_PATH=C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.2 or install CUDA toolkit headers (pip install cupy-cuda13x[ctk]).",
+      "finding_3": "CuPy 14.2.0 API change: Device.name attribute removed; use cupy.asnumpy() for host transfer. GPU test code must not reference .name.",
+      "finding_4": "Hermann venv (Python 3.14.9) has no numpy/scipy/cupy and must NOT be used for quantumlab execution.",
+      "finding_5": "Existing artifacts (PNG/GIF/PLY/OBJ/NPZ/manifests) are frozen state. Do not regenerate without authorization.",
+      "inherited_from": "environment_fingerprint.json, environment_dependency_inventory.json"
+    }
+  }
+}

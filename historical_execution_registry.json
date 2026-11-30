@@ -1,0 +1,496 @@
+{
+  "generated": "2026-11-29",
+  "workspace": "quantum-simulation-cpd-audit-2026-11-20",
+  "purpose": "Historical execution provenance recovery — catalog of demonstrated capabilities with evidence references and confidence classifications",
+  "methodology": "Read-only recovery. No regeneration, no overwriting, no reinterpretation of historical results as new measurements.",
+  "classification_summary": {
+    "HISTORICALLY_DEMONSTRATED": 14,
+    "CURRENTLY_REPRODUCED": 1,
+    "CURRENTLY_UNVERIFIED": 0
+  },
+  "evidence_classes": {
+    "HISTORICALLY_DEMONSTRATED": "Successful execution with identifiable provenance (executable, environment, command, output, test results, artifacts)",
+    "CURRENTLY_REPRODUCED": "Independently repeated under documented environment in current session",
+    "CURRENTLY_UNVERIFIED": "Insufficient evidence to establish either class"
+  },
+  "environments_referenced": {
+    "venv_runtime": ".venv_p3_cu12_runtime (CUDA-capable, 91 headers, NVIDIA runtime trio)",
+    "venv_audit": ".venv_p3_audit (CPU-only, no NVIDIA packages)",
+    "p2_epoch": "WindowsApps Python 3.11 (preserved remediated epoch, cupy-cuda13x, CUDA 13.5 wheels)",
+    "hermes_venv": "Hermes agent venv (used for G0 Domain 19 probe)",
+    "quantum_simulation_main": "quantum-simulation-main production repo (HEAD 44f30e3)"
+  },
+  "registry": [
+    {
+      "id": "HE-001",
+      "capability": "GPU device enumeration and CuPy basic operations",
+      "description": "CuPy detects RTX A1000, reports device count, compute capability, basic ufunc execution (a*2+1)",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "venv_runtime",
+          "executable": ".venv_p3_cu12_runtime/Scripts/python.exe",
+          "timestamp": "2026-11-25T21:56-06:00",
+          "command": "pytest tests/test_3d_gpu_solver.py tests/test_backends.py -v",
+          "result": "25/25 GPU tests passed (11+14)",
+          "artifacts": ["priority3_execution_audit_report_2026-11-25.md", "p3_cu12_controlled_verify.json"],
+          "metrics": {
+            "device": "NVIDIA RTX A1000 6GB Laptop GPU",
+            "compute_capability": "8.6",
+            "cuda_runtime": "12090",
+            "driver": "597.06 (CUDA 13.2)",
+            "nvrtc_version": "[12, 9]"
+          }
+        },
+        {
+          "environment": "p2_epoch",
+          "executable": "WindowsApps Python 3.11",
+          "timestamp": "2026-11-25",
+          "command": "pytest tests/ -v (from reconciliation_audit_report)",
+          "result": "205 passed (recorded when viz3d present)",
+          "artifacts": ["reconciliation_audit_report_2026-11-26.md", "p2_cu13_remediated_verify.json"],
+          "metrics": {
+            "cupy_distribution": "cupy-cuda13x==14.2.0",
+            "cuda_runtime": "13020",
+            "nvrtc_version": "[13, 5]"
+          }
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/priority3/priority3_execution_audit_report_2026-11-25.md (lines 53-58)",
+        "benchmarks/priority3/p3_cu12_controlled_verify.json",
+        "benchmarks/priority3/p2_cu13_remediated_verify.json",
+        "benchmarks/priority3/p3_pytest_cu12_runtime.log"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "HE-002",
+      "capability": "NVRTC JIT compilation (RawKernel)",
+      "description": "NVRTC available, version query successful, raw kernel execution produces correct results",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "venv_runtime",
+          "timestamp": "2026-11-25T21:56-06:00",
+          "result": "PASS — nvrtc_version=[12, 9], kernel output [1.0, 1.0, 1.0, 1.0]",
+          "artifacts": ["priority3_execution_audit_report_2026-11-25.md (line 54)"]
+        },
+        {
+          "environment": "p2_epoch",
+          "timestamp": "2026-11-25",
+          "result": "PASS — nvrtc_version=[13, 5], kernel output [1.0, 1.0, 1.0, 1.0]",
+          "artifacts": ["priority3_execution_audit_report_2026-11-25.md (line 54)"]
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/priority3/priority3_execution_audit_report_2026-11-25.md (line 54)",
+        "benchmarks/readiness_verify/p3_cu12_controlled_verify.json (nvrtc_version)"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "HE-003",
+      "capability": "cuFFT operations (cp.fft, cupyx.scipy.fft)",
+      "description": "cuFFT forward/inverse transforms execute with max_diff_vs_numpy = 0.0",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "venv_runtime",
+          "timestamp": "2026-11-25T21:56-06:00",
+          "result": "PASS — max_diff_vs_numpy = 0.0",
+          "artifacts": ["priority3_execution_audit_report_2026-11-25.md (line 55)"]
+        },
+        {
+          "environment": "p2_epoch",
+          "timestamp": "2026-11-25",
+          "result": "PASS — max_diff_vs_numpy = 0.0",
+          "artifacts": ["priority3_execution_audit_report_2026-11-25.md (line 55)"]
+        },
+        {
+          "environment": "hermes_venv",
+          "timestamp": "2026-11-21",
+          "result": "Domain 20 FFT benchmarks: 1D (64-16384), 2D (32-1024), 3D (16-256) — forward/inverse FFT ms timing captured",
+          "artifacts": ["nvidia_validation/domain20_fft_performance/domain20_fft_performance.json"]
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/priority3/priority3_execution_audit_report_2026-11-25.md (line 55)",
+        "nvidia_validation/domain20_fft_performance/domain20_fft_performance.json",
+        "benchmarks/readiness_verify/p3_cu12_controlled_verify.json"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "HE-004",
+      "capability": "SplitOperatorSolver GPU execution (1D/2D/3D)",
+      "description": "SplitOperatorSolver with backend='cupy' executes with relative error ~1e-15 vs CPU",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "venv_runtime",
+          "timestamp": "2026-11-25T21:56-06:00",
+          "repo": "quantum-simulation-cpd-audit-2026-11-20 (audit repo)",
+          "result": "PASS — rel_err = 1.058e-15 (both SplitOperatorSolver and SplitStep3DGPU)",
+          "artifacts": ["priority3_execution_audit_report_2026-11-25.md (lines 56-57)"]
+        },
+        {
+          "environment": "p2_epoch",
+          "timestamp": "2026-11-25",
+          "repo": "quantum-simulation-main (production repo, HEAD 44f30e3)",
+          "result": "PASS — rel_err = 1.058e-15",
+          "artifacts": ["priority3_execution_audit_report_2026-11-25.md (lines 56-57)"]
+        },
+        {
+          "environment": "hermes_venv",
+          "timestamp": "2026-11-21",
+          "repo": "quantum-simulation-main (production repo, HEAD 44f30e3)",
+          "result": "G0 Domain 19: 7/8 residency tests passed (SplitOperator 1D/2D/3D cupy explicit/auto, invalid device handling)",
+          "artifacts": ["nvidia_validation/domain19_cuda_residency/g0_domain19_results.json (summary: 7 passed, 1 failed)"]
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/priority3/priority3_execution_audit_report_2026-11-25.md (lines 56-57)",
+        "nvidia_validation/domain19_cuda_residency/g0_domain19_results.json",
+        "benchmarks/readiness_verify/p3_cu12_controlled_verify.json"
+      ],
+      "confidence": "HIGH",
+      "scope_note": "HE-004 and HE-005 remain separate entries until source inspection establishes whether SplitOperatorSolver and SplitStep3DGPU are distinct implementations, wrappers, or aliases. Current evidence: both exist in quantumlab/solvers/ as separate classes."
+    },
+    {
+      "id": "HE-005",
+      "capability": "SplitStep3DGPU solver execution",
+      "description": "SplitStep3DGPU with backend='cupy' executes GPU time-stepping correctly in venv_runtime (audit repo). G0 Domain 19 failure in hermes_venv is a separate execution path (different repo checkout, different solver class) with AttributeError: '_advance' — code defect, not environment limitation.",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "venv_runtime",
+          "executable": ".venv_p3_cu12_runtime/Scripts/python.exe",
+          "timestamp": "2026-11-25T21:56-06:00",
+          "repo": "quantum-simulation-cpd-audit-2026-11-20 (audit repo)",
+          "result": "PASS — rel_err = 1.058e-15, 11/11 test_3d_gpu_solver.py tests passed",
+          "artifacts": ["priority3_execution_audit_report_2026-11-25.md (line 57)", "p3_pytest_cu12_runtime.log"]
+        },
+        {
+          "environment": "hermes_venv",
+          "timestamp": "2026-11-21",
+          "repo": "quantum-simulation-main (production repo, HEAD 44f30e3)",
+          "result": "G0 Domain 19: SplitStep3DGPU test FAILED (AttributeError: 'SplitStep3DSolver' object has no attribute '_advance') — code defect in production repo solver, not environment",
+          "artifacts": ["nvidia_validation/domain19_cuda_residency/g0_domain19_results.json (SplitStep3DGPU entry: passed=false)"]
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/priority3/priority3_execution_audit_report_2026-11-25.md (line 57)",
+        "nvidia_validation/domain19_cuda_residency/g0_domain19_results.json",
+        "benchmarks/priority3/p3_pytest_cu12_runtime.log"
+      ],
+      "confidence": "HIGH (venv_runtime) / PARTIAL (hermes_venv code defect)",
+      "scope_qualifier": "venv_runtime execution uses audit repo SplitStep3DGPU (SplitStep3DSolver with _advance). hermes_venv G0 probe uses production repo SplitStep3DSolver (different class, missing _advance). Results are not contradictory — they reflect different code revisions."
+    },
+    {
+      "id": "HE-006",
+      "capability": "CPU/GPU numerical parity (correctness_results)",
+      "description": "CPU vs GPU norm and position expectation match within ~1e-14 across grid sizes 32, 64, 96",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "venv_runtime (implied)",
+          "timestamp": "2026-11-26",
+          "result": "3/3 grid sizes PASS — norm_diff ~1e-15, position_diff ~1e-14",
+          "artifacts": ["benchmarks/priority2/cpu_gpu_crossover/correctness_results.json"]
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/priority2/cpu_gpu_crossover/correctness_results.json",
+        "benchmarks/priority2/cpu_gpu_crossover/raw_samples.jsonl",
+        "benchmarks/priority2/cpu_gpu_crossover/statistical_analysis.json"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "HE-007",
+      "capability": "Historical CUDA benchmarks (results_2026-11-20_cuda.json)",
+      "description": "6 grid sizes (32-192), speedups 3.98x-16.81x, relative error ~1e-14, run_status=PASSED",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "Unknown (pre-Priority 3 epoch, likely P2 or earlier)",
+          "timestamp": "2026-11-20",
+          "result": "6/6 PASSED — GPU time 0.01-1.99s, CPU time 0.04-32.57s, relative_error ~1e-14",
+          "artifacts": ["benchmarks/results_2026-11-20_cuda.json", "benchmarks/results_2026-11-20_cuda.meta.json"]
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/results_2026-11-20_cuda.json",
+        "benchmarks/results_2026-11-20_cuda.meta.json"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "HE-008",
+      "capability": "Full pytest suite execution (CPU tests)",
+      "description": "176 passed, 1 skipped in venv_audit; 195 passed, 1 skipped in venv_runtime; 205 passed in P2",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "venv_audit",
+          "timestamp": "2026-11-25T21:56-06:00",
+          "result": "19 failed (GPU), 176 passed, 1 skipped — GPU failures due to missing CUDA headers",
+          "artifacts": ["priority3_execution_audit_report_2026-11-25.md (line 58)"]
+        },
+        {
+          "environment": "venv_runtime",
+          "timestamp": "2026-11-25T21:56-06:00",
+          "result": "195 passed, 1 skipped (skimage/plotly importorskip)",
+          "artifacts": ["priority3_execution_audit_report_2026-11-25.md (line 58)", "p3_pytest_cu12_runtime.log"]
+        },
+        {
+          "environment": "p2_epoch",
+          "timestamp": "2026-11-25",
+          "result": "205 passed (recorded with viz3d present)",
+          "artifacts": ["reconciliation_audit_report_2026-11-26.md"]
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/priority3/priority3_execution_audit_report_2026-11-25.md (line 58)",
+        "benchmarks/priority3/p3_pytest_cu12_runtime.log",
+        "benchmarks/reconciliation_audit_report_2026-11-26.md"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "HE-009",
+      "capability": "Quantum 3D asset suite — real PLY/OBJ mesh generation",
+      "description": "Marching-cubes isosurfaces from quantumlab physics (vortex line, BEC ground state, GPU parity) with SHA-256 verified artifacts",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "quantum_simulation_main (production repo)",
+          "timestamp": "2026-11-22",
+          "result": "3 cases × 3 isosurface levels = 9 meshes (PLY+OBJ), each with SHA-256, readback_ok=true",
+          "artifacts": [
+            "quantum_3d_asset_suite/manifest.json",
+            "quantum_3d_asset_suite/A_vortex_line/*.ply/*.obj",
+            "quantum_3d_asset_suite/B_bec_ground_state/*.ply/*.obj",
+            "quantum_3d_asset_suite/C_gpu_parity/*.ply/*.obj"
+          ],
+          "metrics": {
+            "vortex_line": "vertices 646-2518, faces 1292-5036 across 3 levels",
+            "bec_ground_state": "vertices 686-1384, faces 1368-2712 across 3 levels",
+            "gpu_parity": "identical meshes to vortex_line (CPU/GPU parity verified)",
+            "max_abs_diff": "2.25e-15 (norm)"
+          }
+        }
+      ],
+      "evidence_refs": [
+        "quantum_3d_asset_suite/manifest.json",
+        "cpd_quantum_3d_asset_suite.py (generator)"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "HE-010",
+      "capability": "Temporal simulation evidence pipeline (1D/2D/3D)",
+      "description": "10 temporally ordered PNG frames + GIF + NPZ numerical arrays per dimension, with SHA-256 manifests and energy metrics",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "quantum_simulation_main (production repo)",
+          "timestamp": "2026-11-20/21",
+          "result": "1D/2D/3D pipelines complete — 10 frames each, GIFs, NPZ archives, frame_metrics.csv, combined_manifest.json",
+          "artifacts": [
+            "evidence/simulation_visualization/1d/{frames, numerical, manifest, GIF}",
+            "evidence/simulation_visualization/2d/{frames, numerical, manifest, GIF}",
+            "evidence/simulation_visualization/3d/{frames, numerical, manifest, GIF}",
+            "evidence/simulation_visualization/combined_manifest.json"
+          ],
+          "metrics": {
+            "configs": "1D: N=512, T=0.5, dt=0.05; 2D: 128², T=0.5, dt=0.05; 3D: 32³, T=0.5, dt=0.05",
+            "energy_metrics": "kinetic_energy_raw, potential_energy_raw, total_energy_raw preserved (no clipping)"
+          }
+        }
+      ],
+      "evidence_refs": [
+        "scripts/temporal_simulation_evidence_pipeline.py",
+        "evidence/simulation_visualization/*/manifest.json",
+        "evidence/simulation_visualization/combined_manifest.json"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "HE-011",
+      "capability": "Domain 27 zero-floor investigation",
+      "description": "Energy threshold, vortex core density, FFT numerical zeros, Gaussian current evolution — with PNG/GIF evidence",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "unknown (nvidia_validation workspace)",
+          "timestamp": "2026-11-22",
+          "result": "6 sub-investigations with visual evidence — energy_distribution.png, cpu_vs_gpu_energy.png, vortex_core_density.png, fft_magnitude_spectrum.png, gaussian_center.png, vortex_evolution.gif",
+          "artifacts": [
+            "nvidia_validation/domain27_zero_floor/energy_threshold_with_zero_floor/*",
+            "nvidia_validation/domain27_zero_floor/vortex_core_density_floor/*",
+            "nvidia_validation/domain27_zero_floor/fft_numerical_zeros/*",
+            "nvidia_validation/domain27_zero_floor/gaussian_current_evolution/*",
+            "nvidia_validation/domain27_zero_floor/domain27_zero_floor_physics.json",
+            "nvidia_validation/domain27_zero_floor/validation_index.html"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "nvidia_validation/domain27_zero_floor/*",
+        "cpd_vortex_provenance_2026-11-22.md"
+      ],
+      "confidence": "MEDIUM (environment not fully characterized)"
+    },
+    {
+      "id": "HE-012",
+      "capability": "G9L measurement — clock state characterization",
+      "description": "Randomized trial order, warmup characterization, cold start, idle recovery, steady state samples, statistical analysis",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "venv_runtime (implied)",
+          "timestamp": "2026-11-25/26",
+          "result": "Clock state characterization complete — raw_samples.jsonl, statistical_analysis.json, telemetry.csv",
+          "artifacts": [
+            "benchmarks/priority2/clock_state/*",
+            "benchmarks/priority2/warmup_characterization/*",
+            "benchmarks/priority2/reports/clock_state_report.md"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/priority2/clock_state/*",
+        "benchmarks/priority2/warmup_characterization/*",
+        "benchmarks/priority2/reports/clock_state_report.md"
+      ],
+      "confidence": "MEDIUM (environment inferred)"
+    },
+    {
+      "id": "HE-013",
+      "capability": "Priority 2 profiling harness readiness verification",
+      "description": "H2D timing, pure device kernel timing, D2H timing, step_sequence E2E, concurrent nvidia-smi telemetry — verified on venv_runtime and P2",
+      "evidence_class": "CURRENTLY_REPRODUCED",
+      "executions": [
+        {
+          "environment": "venv_runtime",
+          "timestamp": "2026-11-26T03:55:43Z",
+          "result": "VERIFIED — cupy-cuda12x 14.2.0, runtime 12090, NVRTC [12,9]",
+          "artifacts": ["benchmarks/priority2/readiness_verify/p3_cu12_controlled_verify.json"]
+        },
+        {
+          "environment": "p2_epoch",
+          "timestamp": "2026-11-25",
+          "result": "VERIFIED — cupy-cuda13x 14.2.0, runtime 13020, NVRTC [13,5]",
+          "artifacts": ["benchmarks/priority2/readiness_verify/p2_cu13_remediated_verify.json"]
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/priority2/p2_profiling_harness.py",
+        "benchmarks/priority2/PRIORITY2_PROFILING_PROTOCOL.md",
+        "benchmarks/priority2/readiness_verify/p3_cu12_controlled_verify.json",
+        "benchmarks/priority2/readiness_verify/p2_cu13_remediated_verify.json"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "HE-014",
+      "capability": "Environment provisioning with NVIDIA CUDA 12 runtime trio",
+      "description": "Minimal runtime packages (nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cufft-cu12, nvidia-nvjitlink-cu12) enable full GPU execution",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "venv_runtime (created 2026-11-25)",
+          "timestamp": "2026-11-25T21:56-06:00",
+          "result": "29 packages (25 base + 4 CUDA), pip check rc=0, 301 MiB compressed, 91 CUDA headers",
+          "artifacts": [
+            "benchmarks/priority3/p3_cu12_runtime_install_report.json",
+            "benchmarks/priority3/p3_cu12_runtime_install_transcript.log",
+            "benchmarks/priority3/p3_cu12_runtime_postinstall_inventory.json",
+            "benchmarks/priority3/resolved_cupy12_ctk.txt",
+            "benchmarks/priority3/resolved_pyproject_full_gpu_dev.txt"
+          ],
+          "metrics": {
+            "nvidia_cuda_runtime_cu12": "12.9.79 (sha256:8e018af8...)",
+            "nvidia_cuda_nvrtc_cu12": "12.9.86 (sha256:72972ebd...)",
+            "nvidia_cufft_cu12": "11.4.1.4 (sha256:8e5bfaac...)",
+            "nvidia_nvjitlink_cu12": "12.9.86 (sha256:cc6fcec2...)"
+          }
+        }
+      ],
+      "evidence_refs": [
+        "benchmarks/priority3/p3_cu12_runtime_install_report.json",
+        "benchmarks/priority3/p3_cu12_runtime_postinstall_inventory.json",
+        "benchmarks/priority3/resolved_cupy12_ctk.txt"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "HE-015",
+      "capability": "G0 Domain 19 CUDA residency verification",
+      "description": "1D/2D/3D SplitOperator residency checks — H2D/D2H transfer tracking, device identity verification across advance phases",
+      "evidence_class": "HISTORICALLY_DEMONSTRATED",
+      "executions": [
+        {
+          "environment": "hermes_venv (Hermes agent venv)",
+          "timestamp": "2026-11-21",
+          "result": "7/8 passed — SplitOperator 1D/2D/3D cupy explicit/auto, invalid device handling; SplitStep3DGPU failed (code defect)",
+          "artifacts": [
+            "nvidia_validation/domain19_cuda_residency/g0_domain19_results.json",
+            "nvidia_validation/domain19_cuda_residency/g0_domain19_run.log",
+            "nvidia_validation/domain19_cuda_residency/g0_domain19_probe.py"
+          ],
+          "metrics": {
+            "device": "NVIDIA RTX A1000 6GB Laptop GPU, CC 8.6",
+            "residency_checks": "16 phases tracked per test (_upload, _advance_input, _advance_output, _download_input, _download_output, final_result)",
+            "transfer_tracking": "h2d_count, h2d_bytes, d2h_count, d2h_bytes per test"
+          }
+        }
+      ],
+      "evidence_refs": [
+        "nvidia_validation/domain19_cuda_residency/g0_domain19_results.json",
+        "nvidia_validation/domain19_cuda_residency/g0_domain19_probe.py"
+      ],
+      "confidence": "HIGH"
+    }
+  ],
+  "gaps_unconnected": [
+    {
+      "id": "GAP-001",
+      "description": "Phase 3.4 instrumentation artifacts (temporal_simulation_evidence_pipeline.py output) not connected to Phase 3.6 registry — need to verify NPZ arrays, frame_metrics.csv, combined_manifest.json exist and match declared configs",
+      "locations": ["evidence/simulation_visualization/*/manifest.json", "evidence/simulation_visualization/combined_manifest.json"]
+    },
+    {
+      "id": "GAP-002",
+      "description": "Quantum 3D asset suite PLY/OBJ meshes not linked to their numerical source snapshots (which timestep, which solver step, which density threshold)",
+      "locations": ["quantum_3d_asset_suite/manifest.json", "scripts/cpd_quantum_3d_asset_suite.py"]
+    },
+    {
+      "id": "GAP-003",
+      "description": "Domain 27 zero-floor sub-investigations lack explicit connection to solver timestep and numerical source",
+      "locations": ["nvidia_validation/domain27_zero_floor/*"]
+    },
+    {
+      "id": "GAP-004",
+      "description": "Historical CUDA benchmarks (results_2026-11-20_cuda.json) environment not fully identified — which interpreter, which venv, which CuPy distribution",
+      "locations": ["benchmarks/results_2026-11-20_cuda.json", "benchmarks/results_2026-11-20_cuda.meta.json"]
+    },
+    {
+      "id": "GAP-005",
+      "description": "SplitStep3DGPU G0 Domain 19 failure (AttributeError: '_advance') — code defect in hermes_venv execution, need to verify if same defect exists in production repo",
+      "locations": ["nvidia_validation/domain19_cuda_residency/g0_domain19_results.json", "quantumlab/solvers/split_step_3d_gpu.py"]
+    },
+    {
+      "id": "GAP-006",
+      "description": "P2 epoch (WindowsApps Python, cupy-cuda13x) not fully characterized for CUDA 13.5 wheel dependencies — only test results preserved",
+      "locations": ["benchmarks/priority3/p2_cu13_remediated_verify.json", "benchmarks/reconciliation_env_inventory_2026-11-26.json"]
+    }
+  ],
+  "next_actions": [
+    "Phase 3.7: Instrument actual SplitStep3DGPU.step() operations (apply_potential → apply_kinetic → ifftn → apply_potential → renormalize) with intermediate fingerprints",
+    "Phase 3.8: Connect solver timestep → NPZ array → density array → renderer parameters → PNG/GIF frame with hash verification",
+    "Phase 3.9: Connect PLY/OBJ generation to numerical source (isosurface params, density threshold, source snapshot, timestep, mesh counts, SHA-256)",
+    "Resolve GAP-001 through GAP-006 by tracing evidence chains in existing artifacts"
+  ]
+}

@@ -1,0 +1,1430 @@
+# Query: pass
+# ContextLines: 1
+
+453 results - 79 files
+
+cpd_artifact_recovery_and_pipeline_readiness_assessment.md:
+  161  |---|---|---|---|---|---|---|
+  162: | `nvidia_validation/**/**/*.py` + `*.json` | QuantumLab source | plot PNGs | per-probe execution logs | PASS/FAIL per probe | — | P3 (requires CI wrapper + reconciliation tooling) |
+  163  | `validation_artifacts/**/*.png` | nvidia_validation outputs | 2D/3D validation renders | — | — | — | P3 |
+
+  177  |---|---|---|---|---|---|---|
+  178: | `cpd_vortex_*.py` (regularized state, detector v3, gate derivation, domain experiment) | QuantumLab simulation | detector metrics + gate outputs | per-run execution logs | D1 FAIL, D2 PASS, D4 PASS, D3 NOT VALIDATED | — | P3 (Gate 2 NOT TESTED) |
+  179  
+
+  244  ### 6.2 WS2 — Math/physics validation
+  245: - **Reproduction command:** two passes:
+  246    1. `python nvidia_validation/<domain>/<domain>_<phase>.py` (per-domain probe)
+  247    2. `python validation_ext_generator.py` (extended domains)
+  248: - **Acceptance:** each probe's run.log shows expected PASS/FAIL; plot PNGs regenerated with matching SHA
+  249: - **Regression test:** re-run all 12 domain probes; assert the 11 validated domains still pass and the 1 unvalidated (D3) still shows expected behavior
+  250  - **Pitfall:** `nvidia_validation/domain27_zero_floor/` has failed pix2text extraction — the extraction pipeline is broken for the PNGs; the SHAs are stale
+
+  259  - **Reproduction command:** `python cpd_vortex_<name>_2026-11-22.py` (per script)
+  260: - **Acceptance:** D1 FAIL, D2 PASS, D4 PASS, D3 NOT VALIDATED (accepted as known)
+  261  - **Regression test:** assert D3 localization error stays in the expected band (0.24–0.74 at N=48, rev 2 geometry)
+
+  284  |---|---|
+  285: | D3 spatial localization | `NOT VALIDATED` — 2 remediation revisions failed; revision 4's circle fit passes C1/C2/C3 but fails blind holdout (C5) and sector-drop (C6) |
+  286  | Gate 1 | `FAIL` — detector bias (winding-centroid is ill-conditioned, not physical motion) |
+
+cpd_consumer_inventory.md:
+  450  1. Identity: `IsosurfaceRenderer(grid, levels=(0.5,0.15,0.03), alphas=None, color_by='phase', reference_peak=None, potential=None, potential_level=0.5, theme='dark', step_size=1, …)` (87).
+  451: 2. Producer inputs: `grid` (93-95), `potential.evaluate(grid)` (112), `psi` passed to `draw`
+  452     (167,193-194).
+
+  459     - `reference_peak=None` → per-frame peak (195), so levels are not comparable across frames
+  460:      unless the caller passes the global peak.
+  461     - `V.max() > V.min()` guard (113) skips a flat potential silently.
+
+  546  2. Producer inputs: the `backend` spec (69-79).
+  547: 3. Transformation: passes through `ArrayBackend` (69-70); `'numpy'`→C49 (71-72);
+  548     `'cupy'`→C50 or `RuntimeError` (73-76); `'auto'`→C50 if available else C49 (77-78);
+
+  744  2. Producer inputs: the measured `error` and `tolerance` (32).
+  745: 3. Transformation: `passed = error <= tolerance` (32); appends to global `RESULTS` (33);
+  746:    prints PASS/FAIL (34).
+  747  4. Information handling: `RESULTS` is module-global mutable state (28,33); no precision guard.
+
+  756  3. Transformation: formats markdown rows `|cat|name|ref|metric|err|tol|result|` (338-340);
+  757:    `cell()` escapes `|` (335-336); appends `n_pass/len(RESULTS)` (341-342); `Path.write_text`
+  758     (343).
+
+  781    propagated to `kinetic_energy_expectation` (expectation.py:154,171).
+  782: - Solver configuration: runner.py:101-102 reads `hbar`/`m` from cfg (default 1.0) and passes them
+  783    to the solver (runner.py:107,115-120).
+
+  819    `(2.5,-1.5)` (grid node) → `n=0`; `(0.5,2.5)` with `q=-1` → **two** plaquettes, both charge
+  820:   `-1` (double count). The committed test passes only because the three-vortex product moves
+  821    the winding onto plaquettes and the tolerance is `dx` (tests/test_new_potentials_and_observables.py:139).
+
+CPD_CROSS_REFERENCE_INDEX.md:
+  91  || VORTEX-DETECT-V2 | `pks_research_index/quantum_vortex_detector_v2.json` | quantum_physics | NOT_APPLICABLE | superseded detector | DETECT-V3 |
+  92: || VORTEX-DETECT-V3 | `pks_research_index/pks_vortex_detector_v3_2026-11-22.md` | quantum_physics | NOT_APPLICABLE | CURRENT detector (D1 FAIL_INITIAL_CONDITION, D2 PASS_WITH_CAVEAT, D3 INITIAL_CONDITION_ONLY, D4 PASS_WITH_CAVEAT) | — |
+  93: || VORTEX-REGULARIZED | `pks_research_index/pks_vortex_regularized_2026-11-22.md` | quantum_physics | NOT_APPLICABLE | CURRENT regularized state (D1 PASS, D2 PASS, D3 uncertified late, D4 independent 0.99-1.02) | — |
+  94  || VORTEX-D3-REV1 | `pks_research_index/quantum_vortex_d3_remediation.json` | quantum_physics | NOT_APPLICABLE | superseded (clamped out-of-domain samples) | REV2 |
+
+  96  || VORTEX-D3-REV3 | `pks_research_index/quantum_vortex_d3_remediation_v3.json` | quantum_physics | NOT_APPLICABLE | superseded (root cause: domain_exit) | REV4 |
+  97: || VORTEX-D3-REV4 | `pks_research_index/quantum_vortex_d3_remediation_v4.json` | quantum_physics | NOT_APPLICABLE | CURRENT D3 estimator (circle fit; C1/C2/C3 PASS, C5/C6 FAIL; coverage-gated) | — |
+  98  || VORTEX-GATE1 | `pks_research_index/quantum_vortex_gate1_d3.json` | quantum_physics | NOT_APPLICABLE | Gate 1 FAILS acceptance (detector bias) | — |
+
+cpd_defect_register.json:
+  45        "status": "OPEN",
+  46:       "regression_coverage": "partial — tests/test_new_potentials_and_observables.py:127 passes because its configuration avoids the branch-cut placement"
+  47      },
+
+cpd_domain_variable_evidence_matrix.md:
+  61  |--------|--------|--------|-----------|
+  62: | D1 | probe_01_strang_ordering.txt | Passed | Strang splitting O(dt^3): max |step - manual| = 2.289e-16 |
+  63: | D2 | probe_02_hermiticity.txt | Passed | max|H-H^dagger| = 9.339e-16 |
+  64: | D3 | probe_03_normalization.txt | Passed | Norm drift < 2.887e-15 |
+  65: | D4 | probe_04_fourier.txt | Passed | Parseval diff = 0.0 |
+  66: | D5 | probe_05_potentials.txt | Passed | All potentials finite/real |
+  67: | D6 | probe_06_time_dependent.txt | Passed | Time-dependent V(x,t) evaluated correctly at all t |
+  68: | D7 | probe_07_convergence.txt | Passed | Order=2 convergence observed |
+  69: | D8 | probe_08_energy_momentum.txt | Passed | Energy conserved |
+  70: | D9 | probe_09_vortex.txt | Passed | Vortex charges detected |
+  71: | D10 | probe_10_absorber.txt | Passed | Absorbing boundary mask works |
+  72: | D11 | probe_11_cpu_gpu.txt | Passed | CPU/GPU max|dpsi| = 3.423e-15 |
+  73: | D12 | probe_12_resolution.txt | Passed | Resolution sweep stable |
+  74  
+
+cpd_domain_verdict_register.json:
+   8        "status": "Verified through execution records",
+   9:       "note": "Strang splitting probes passed"
+  10      },
+
+  13        "status": "Verified through execution records",
+  14:       "note": "Hermiticity probes passed"
+  15      },
+
+  18        "status": "Verified through execution records",
+  19:       "note": "Normalization probes passed"
+  20      },
+
+  23        "status": "Verified through execution records",
+  24:       "note": "Fourier probes passed"
+  25      },
+
+  28        "status": "Verified through execution records",
+  29:       "note": "Potential probes passed"
+  30      },
+
+  33        "status": "Verified through execution records",
+  34:       "note": "Time-dependent probes passed (V(x,t) evaluated at multiple t)"
+  35      },
+
+  38        "status": "Verified through execution records",
+  39:       "note": "Convergence probes passed"
+  40      },
+
+  43        "status": "Verified through execution records",
+  44:       "note": "Energy/momentum probes passed"
+  45      },
+
+  48        "status": "Verified through execution records",
+  49:       "note": "Vortex probes passed"
+  50      },
+
+  53        "status": "Verified through execution records",
+  54:       "note": "Absorber probes passed"
+  55      },
+
+  58        "status": "Verified through execution records",
+  59:       "note": "CPU/GPU probes passed (max|dpsi| ~3.4e-15)"
+  60      },
+
+  63        "status": "Verified through execution records",
+  64:       "note": "Resolution probes passed"
+  65      },
+
+cpd_domain27_index_repair_verify_2026-11-22.py:
+  53  ok = not broken_after and not bad_shape
+  54: print("\nVERDICT:", "PASS" if ok else "FAIL")
+  55  sys.exit(0 if ok else 1)
+
+cpd_final_audit.md:
+   27  The governing governing criterion was **physics and mathematical validity**, not test
+   28: coverage: "a module can have passing unit tests, be imported, and still produce physically
+   29  incorrect information that downstream components consume without detecting the error."
+
+  107  - **L5 GPU (runner.py:103,106-113).** Runtime-confirmed: `solver: split_operator, gpu: true`
+  108:   prints `[scipy-cpu]` — the `gpu` flag is computed (line 103) but never passed to
+  109    `SplitOperatorSolver` (106-113).
+
+  172  separate 3D vortex-line animation was re-measured with a corrected detector:
+  173: D1 core depletion **FAILS** for the imposed state, D2/D4 pass with caveats, D3 is
+  174  validated at t=0 only, and full evolution is **NOT_CERTIFIED**.
+
+  184  ψ = A·r⊥·exp(−(r⊥²+z²)/4σ²)·exp(iθ)) then closed two further gates: D1 core
+  185: depletion now **passes** (axis ρ = 0.000000 vs annulus 0.016170) and D4 circulation
+  186  is now an **independent velocity-field integral** (Γ/(h/m) = 0.99–1.02, converging
+
+  257  |---|---|
+  258: | bounded error ≤ 1.0 | **FAIL** — disc intersection coverage 9–33/33; bisection passes all 6 runs |
+  259  | refinement not worse | **FAIL** — disc intersection 0.1326 at N=64 vs 0.0994 at N=48 |
+  260: | B/C agreement ≤ 0.5 | **PASS** — 0.029–0.133 |
+  261: | unambiguous | **PASS** — competing minima = 1 |
+  262  | blind displaced ≤ 0.5 | **FAIL** — bisection returns nothing on 2 of 3 |
+
+  291  
+  292: C1 bounded **PASS**, C2 refinement **PASS**, C3 radius gate **PASS**, C5 reserved blind
+  293: holdout **FAIL** (14 pass / 4 gated-out / 2 ungated), C6 sector-drop **FAIL**. The
+  294  estimator SHA-256 is identical across development and holdout runs.
+
+  304  `coverage ≥ 0.90`, `largest_gap ≤ 40°`, `centre_std ≤ 0.25`. Evaluated on a 6-profile new
+  305: holdout (18 runs): 8 pass, 10 rejected, 0 ungated failures. The gate rejects all
+  306  short-arc fits — a measurement improvement, not a domain fix. D3 stays `NOT VALIDATED`.
+
+  311  |---|---|
+  312: | Gate rejects all inaccurate short-arc fits | PASS |
+  313: | Gate never accepts an inaccurate estimate | PASS (0 ungated) |
+  314: | L=8 recovers coverage and fills the blind set | PASS |
+  315  | Gate 2 | NOT TESTED |
+
+cpd_mock_and_fixture_register.json:
+  32        "domain": "D1-D12 (legacy solvers)",
+  33:       "item": "204 tests passed, 1 skipped (2026-11-21)",
+  34        "source": "Historical execution report",
+
+cpd_mock_fixture_forensics.md:
+  39  - Hardcoded constants in producer functions
+  40: - Fallback branches that bypass solver
+  41  - Synthetic substitutions (cheating: precomputing expected results)
+
+cpd_pipeline_blueprint_2026-11-23.md:
+  30  dirty flag, argv, grid sizes `[32…192]`, steps 50, runs 3, warmup 3, rows 6,
+  31: `run_status_counts {PASSED: 6}`. That is the template for the measurement layer.
+  32  
+
+  41  Final stage: **real, importable 3-D assets instead of GIFs** — and that stage is reached **only
+  42: after every preceding stage passes without forcing any value**.
+  43  
+
+  84  the solver state rather than drawn from it.
+  85: **Gate G4:** entered only when Stages 1–3 pass with **no forced values**. Any forced value
+  86  sends the work back to the stage that produced it.
+
+  91  
+  92: 1. **Nothing passes by forcing.** A failing value is never edited to fit; the producing stage
+  93     is fixed instead.
+
+cpd_pks_equation_audit_2026-11-22.py:
+  230              "status_counts": counts,
+  231:             "reading": ("status is a verification classification, not a pass/fail. "
+  232                          "ALGEBRAICALLY_VERIFIED_UNDER_STATED_INPUTS means the algebra "
+
+cpd_producer_inventory.md:
+  23  Independent-validation legend: **VERIFIED** = checked against an exact/analytic or independent numerical
+  24: reference in `benchmarks/validation_suite.py` (report `benchmarks/validation_report.md`, 27/27 pass) or the GPU
+  25  benchmark (`benchmarks/results_2026-11-20_cuda.json`); **PARTIALLY** = unit tests only, or indirect exercise
+
+cpd_progression_audit_execution_verified_2026-11-23.md:
+   29     numerically unstable (values ~1e25–1e29 where ~1e-2 is expected), so **gate verdicts flip
+   30:    between runs on identical inputs**. Documented `8 pass / 10 rejected`; fresh re-runs give
+   31:    `6 pass / 12 rejected`, with individual rows flipping (§3.4).
+   32  6. **No event damaged the whole research progress.** Everything found is either a narrow
+
+   69  | 22 | `2f2bd24` | 22:06 | manifest v8 |
+   70: | 23 | `14704a1` | 23:09 | final R1–R6 consistency pass |
+   71  | 24 | `ccb786a` | 23:20 | manifest v8 regenerated |
+
+   87  | `quantum_vortex_d3_remediation_v2.json` (rev2) | Reproduces the documented table exactly (below) |
+   88: | acceptance evaluator on fresh rev2 | **C1 FAIL · C2 FAIL · C3 PASS · C4 PASS · C5 FAIL · OVERALL FAIL** — exact match |
+   89  
+
+  137  is 0.0534. **The estimator was not failing on its merits — it was running out of domain.**
+  138: This is why the blind evaluation was superseded: the later tests that "passed" are the
+  139  `L = 8`/`L = 12` enlargements, not a change to the estimator.
+
+  150  |---|---|---|---|
+  151: | 8.0 | [2.0, 2.0] | 0 → **pass** | None → **reject** |
+  152: | 8.0 | [−2.0, 1.0] | 0 → **pass** | 4.12e27 → **reject** |
+  153: | 12.0 | [2.0, 2.0] | 0 → **pass** | 2.05e25 → **reject** |
+  154: | 12.0 | [1.0, −2.0] | 2.35e28 → **reject** | 0 → **pass** |
+  155: | 12.0 | [−2.0, 1.0] | 4.16e28 → **reject** | 0 → **pass** |
+  156  
+  157: Identical inputs, opposite verdicts. `holdout_summary`: tracked `{pass: 8, rejected: 10}`;
+  158: fresh `{pass: 6, rejected: 12}`. `ungated` stays 0. Runs whose coverage is a perfect 1.000
+  159  and whose centre error is 0.003–0.07 are rejected purely because `centre_std` explodes.
+
+  161  **Status: OPEN.** The gate's headline numbers are not stable under re-execution, so the
+  162: documented "8 pass / 10 rejected" should not be quoted as a reproducible result until
+  163  `centre_std` is replaced with a numerically stable statistic.
+
+  166  `c1aec197…`, matching the artifact's own record) with only the output directory redirected.
+  167: Both returned `pass=6 rejected=12` and were semantically identical to each other — so the
+  168  discrepancy is **not** run-to-run nondeterminism. The current code deterministically produces
+
+  221  | `L = 8` recovers coverage and fills the blind set | **confirmed** (0 domain exits) |
+  222: | Independent gate 8 pass / 10 rejected / 0 ungated | **not reproducible** (6/12/0 fresh) |
+  223  | Regularized vortex closes D1 and D4 | plausible; detector drift reproduced |
+
+cpd_progression_audit_report_2026-11-23.md:
+   46  | 11 | `8bfcd92` | 02:40 | Certification manifest v4 reconciled to 9e06858. |
+   47: | 12 | `2a55c5a` | 02:57 | **D3 rev4: circle-fitting as a distinct estimator** (C1/C2/C3 pass). |
+   48  | 13 | `38fbec6` | 02:58 | Certification manifest v5 reconciled to 2a55c5a. |
+
+   62  | 22 | `2f2bd24` | 22:06 | Issue manifest v8 against remediated HEAD. |
+   63: | 23 | `14704a1` | 23:09 | Final R1–R6 consistency pass; notation normalization. |
+   64  | 24 | `ccb786a` | 23:20 | Issue manifest v8 regenerated. |
+
+  135  
+  136: ### 3.12 `2a55c5a` (02:57) — D3 rev4 (C1/C2/C3 pass)
+  137  - **Established:** D3 rev3.
+
+  139  - **Decision:** superseded D3 rev3.
+  140: - **Failure:** none (C1/C2/C3 pass).
+  141  - **Damage:** none.
+
+  147  ### 3.14 `6db90df` (03:24) — rev4 + experiment 2
+  148: - **Established:** D3 rev4 (4/5 conditions pass).
+  149  - **Change:** added L=8 domain enlargement; independent gate.
+
+  188  
+  189: ### 4.3 `14704a1` (23:09) — Final R1–R6 pass
+  190: - **Change:** final consistency pass on R1–R6; notation normalization.
+  191  - **Decision:** finalized the taxonomy.
+
+  232  | 1 | `0848997` | D1, D4 closed (balance-corrected) |
+  233: | 2 | `2a55c5a` | D3 rev4: C1/C2/C3 pass (circle-fitting estimator) |
+  234  | 3 | `1a4132a` | Domain 27 index: 28/28 targets resolved, 0 broken |
+  235  | 4 | `c708ff8` | Citation index extended to 10 records |
+  236: | 5 | `6db90df` | L=8 domain enlargement PASS |
+  237: | 6 | `6db90df` | Independent gate: 8 pass / 10 reject / 0 ungated-fail |
+  238  | 7 | `b17836b` | R1–R6 taxonomy unified |
+
+cpd_rasidi_kingwen_lineage_2026-11-22.md:
+  129  | "releases v1.1–v1.3" | **PARTLY VERIFIED** | `v1.1` is a docs commit (`1689547`); tags present locally are **v1.2.0** (`91022fc`) and **v1.3.0** (`bf2d342`); no `v1.1` tag |
+  130: | "25/25 passing" | **UNVERIFIED** | commit `b59a20e` message says "25 tests green"; not re-executed here |
+  131  | "Your contributions included Grid3D, WaveFunction3D, SplitStep3DSolver, Gaussian 2D/3D barriers, 3D ABL, multidimensional observables, probability-current, GPU 3D, CPU/GPU benchmarking, examples and tests" | **VERIFIED** | file lists of `b59a20e`, `5ff82af`, `44b3d5e` |
+
+cpd_remediation_plan.md:
+   79  - **C2 — Default density.** Change `vortex_positions` default `min_density` from `0.2` to
+   80:   `0.0` and require the caller to pass the threshold when they need it. **Acceptance:**
+   81    `probe_09b`: core at `rho/rho.max() = 0.185` found at the default.
+
+  109  
+  110: ## 3. Acceptance gates (all must pass before any item is closed)
+  111  
+
+  114  | G1 | each open defect has a commit or PR with regression test |
+  115: | G2 | regression tests pass against the committed baseline `7cb98a7` and the remediation branch |
+  116  | G3 | independent verification for every new test (analytic or second-implementation reference) |
+
+cpd_schauberger_research_atlas_2026-11-22.md:
+   13  | **RECOVERED** | Recovered from prior sessions of this project (Sept 27, Oct 25–26 2026 per the source). Not re-verified this session. |
+   14: | **SOURCED** | Supplied by an external research pass, with a URL. **Not yet fetched.** Treat as a lead, not as fact. |
+   15: | **DERIVED** | Arithmetic or algebra performed in the source pass. Reproducible, but the inputs are SOURCED. |
+   16  | **PROPOSED** | Future work. Not executed. |
+
+  450  **URLs fetched and content-checked 2026-11-22** (live fetch, not from the source
+  451: pass). All seven load-bearing sources resolve and match the description given above.
+  452  
+
+cpd_shared_node_index_2026-11-23.json:
+  4958      ],
+  4959:     "n_pass": [
+  4960        "cpd_vortex_d3_acceptance_v4_2026-11-22.py",
+
+  5444      ],
+  5445:     "passed": [
+  5446        "cpd_vortex_d3_acceptance_v4_2026-11-22.py",
+
+cpd_solver_fix_evidence.md:
+    7  **Baseline:** `7cb98a7`
+    8: **Result:** 204 passed, 1 skipped (205 collected)
+    9  
+
+   67  python -m pytest tests/ -x --tb=short -q
+   68: # 204 passed, 1 skipped (205 collected)
+   69  ```
+
+   84  ```
+   85: tests/test_3d_gpu_solver.py - 7 passed
+   86  ```
+
+   91  |---|---|
+   92: | `test_3d_gpu_norm_conservation` | PASS |
+   93: | `test_3d_gpu_evolve` | PASS |
+   94: | `test_split_step_3d_gpu_build` | PASS |
+   95  
+
+  111  | All 4 legacy solver files fixed | DONE |
+  112: | Test suite green | DONE (204 pass, 1 skip) |
+  113  | Defect register updated | DONE |
+
+cpd_solver_lifecycle_audit.md:
+  64    `SplitOperatorSolver` at matching substep discipline.
+  65: - The test that the solver honours `time_dependent = True` must pass.
+  66  
+
+cpd_stage1_cpd_v1_reproduction_2026-11-23.md:
+  46  
+  47: `RESULT: PASS`
+  48  
+
+  61  **Consequence for the fix:** robustness must be established at exact node placement, not merely
+  62: on generic states. A fix that passes only because evolved states are perturbed would be a false
+  63: pass.
+  64  
+
+cpd_stage1_cupy_conditional_failures_2026-11-23.md:
+   6  > **UPDATE (same date):** CuPy installed (`cupy-cuda13x[ctk]` → cupy-cuda13x 14.2.0,
+   7: > cuda-toolkit 13.5.0). All four now pass, and the full suite is
+   8: > **204 passed, 1 skipped, 0 failed**. The four are reclassified
+   9  > UNAVAILABLE → RESOLVED-with-recorded-device-condition, not product defects.
+
+  40  
+  41: - `tests/test_benchmark_failure_handling.py` → **14 passed** (was 4 failed)
+  42: - full `tests/` → **204 passed, 1 skipped, 0 failed**
+  43  
+
+cpd_stage1_qualifications_2026-11-23.md:
+  78  
+  79: ## Q6 — Nothing passes by forcing
+  80  
+
+cpd_stage1_remediation_evidence_cpd_p0_1_2026-11-23.md:
+  57  RandomDisorder       (12,12,12)  shape_ok=True  values match analytic reference: True
+  58: RESULT: PASS
+  59  ```
+
+  61  Existing suite (no regression):
+  62: - `tests/test_potentials.py`, `tests/test_new_potentials_and_observables.py` → **19 passed**
+  63: - full `tests/` → **188 passed, 13 skipped, 4 failed**
+  64  
+
+  81  **Q4 — agreement on the same input.** All five producers share one input key
+  82: (grid + parameters) and all agree with their references simultaneously (`RESULT: PASS`).
+  83  No disagreement recorded.
+
+cpd_stage1_test_consumer_contract.py:
+  90      if all(results):
+  91:         print("RESULT: PASS — consumer enforces the shape contract")
+  92          return 0
+
+cpd_stage1_test_cpd_p0_1.py:
+  111          return 1
+  112:     print("RESULT: PASS — all potentials match shape and analytic reference")
+  113      return 0
+
+cpd_stage1_test_cpd_v1_gpu.py:
+  83      ok = abs(q_ref - q_det) <= 0.05
+  84:     print("\nRESULT:", "PASS — detector agrees on the GPU-evolved state" if ok
+  85            else "FAIL — node-centred winding still lost on the GPU-evolved state")
+
+cpd_stage1_test_cpd_v1.py:
+  95          return 1
+  96:     print("RESULT: PASS — detector agrees with the independent circulation reference")
+  97      return 0
+
+cpd_v1_acceptance_predicate_audit.py:
+    4  Reproduces the reporting defect and searches for an ADVERSE FALSE POSITIVE:
+    5: a measurement tuple for which the production acceptance logic returns PASS
+    6  while at least one scientific dimension is actually violated.
+
+   36      return {"detected": detected, "multiplicity": mult, "conservation": cons,
+   37:             "gate_pass": bool(detected and mult and cons)}
+   38  
+
+   91          t_all = t["detected"] and t["multiplicity"] and t["conservation"]
+   92:         if g["gate_pass"] and not t_all:
+   93              cls = "** FALSE POSITIVE **"
+   94              fp += 1
+   95:         elif not g["gate_pass"] and t_all:
+   96              cls = "** FALSE NEGATIVE **"
+   97              fn += 1
+   98:         elif g["gate_pass"] and t_all:
+   99:             cls = "agree (pass)"
+  100          else:
+
+  102          print(f"{label:<42s} {str(g['detected'])[0]:>5s} {str(g['multiplicity'])[0]:>5s} "
+  103:               f"{str(g['conservation'])[0]:>5s} {str(g['gate_pass'])[0]:>6s} "
+  104                f"{str(t['detected'])[0]:>6s} {str(t['multiplicity'])[0]:>6s} "
+
+  107      print("-" * 96)
+  108:     print(f"  false positives (gate PASS, science FAIL): {fp}")
+  109:     print(f"  false negatives (gate FAIL, science PASS): {fn}")
+  110  
+
+  123      print(f"  conservation predicate: |{bc} - {s_q}| <= {TOL} -> {g['conservation']}")
+  124:     print(f"  GATE = {g['gate_pass']}   but detections={len(charges)} for {nv} vortex "
+  125            f"-> scientific truth = {t['detected'] and t['multiplicity'] and t['conservation']}")
+
+cpd_v1_b_mechanism_isolated_2026-11-23.md:
+  71  
+  72: All rows of the research matrix pass for methods B, C, D, E: node-centred +1, off-node +1,
+  73  antivortex −1, sub-grid arbitrary offset, two opposite vortices, sign agreement between
+
+  75  
+  76: Method A passes only off-node. It is retained unchanged as the **production baseline**.
+  77  
+
+cpd_v1_b_phase_defect_verification.py:
+  210      for tag, exp, got, ok, det in rows:
+  211:         print(f"  {'PASS' if ok else 'FAIL'}  {tag:<34s} expected={exp:<12s} got={got}")
+  212:     print("\n" + ("RESULT: PASS — all acceptance rows satisfied" if not failures
+  213                    else f"RESULT: FAIL — {len(failures)} row(s): {failures}"))
+
+cpd_v1_closure_gate.py:
+  176      r1 = (n_bad > 0) and (n_ok == 0)
+  177:     print(f"  R1 {'PASS' if r1 else 'FAIL'}")
+  178  
+
+  191      r2 = err < ZERO_TOL
+  192:     print(f"  R2 {'PASS' if r2 else 'FAIL'}")
+  193  
+
+  221      r3 = (len(seeds) == 2 and len(uniq) == 1)
+  222:     print(f"  R3 {'PASS' if r3 else 'FAIL'} — two plaquettes, ONE physical zero")
+  223  
+
+  252                f"{'CONSERVED' if ok else 'VIOLATION'}")
+  253:     print(f"  R4 {'PASS' if r4 else 'FAIL'}  (invalid contours excluded: {n_invalid})")
+  254  
+
+  287      print(f"  detection accuracy      : "
+  288:           f"{'PASS' if not acc_fail else f'FAIL {len(acc_fail)} case(s)'}")
+  289      print(f"  localization multiplicity: "
+  290:           f"{'PASS' if not mult_fail else f'FAIL {len(mult_fail)} case(s)'}")
+  291      print(f"  charge conservation     : "
+  292:           f"{'PASS' if not cons_fail else f'FAIL {len(cons_fail)} case(s)'}")
+  293      print(f"\n  baseline (production detector) fails detection at exact node placement;")
+  294:     print(f"  off-node placements conserve. Alternative estimators B/C/D/E pass R1-R4.")
+  295      return 0
+
+cpd_v1_evaluator_contract.py:
+   21  
+   22: Domain rule carried in: a contour passing through an exact zero is INVALID, not a
+   23  rounded winding. Localized zeros with no circulation are reported as zeros, not
+
+  353      c1 = {
+  354:         "status": "PASS" if (not missing and not extra
+  355                               and len(matched) == len(expected_cores)) else "FAIL",
+
+  370      c2 = {
+  371:         "status": "PASS" if not suppressed else "FAIL",
+  372          "suppressed_by_default": suppressed,
+
+  377      c3 = {
+  378:         "status": "PASS" if len(validated) == len(expected_cores) else "FAIL",
+  379          "validated_count": len(validated),
+
+  393      c4 = {
+  394:         "status": "PASS" if ok else "FAIL",
+  395          "charge_sum": charge_sum,
+
+cpd_v1_field_adversarial_tests.py:
+   35  
+   36: PASS = FAIL = 0
+   37  
+
+   39  def report(name, ok, detail=""):
+   40:     global PASS, FAIL
+   41      if ok:
+   42:         PASS += 1
+   43:         print(f"  PASS  {name}")
+   44      else:
+
+  132  def test_exact_zero_contour_is_invalid():
+  133:     """A contour that passes through an exact zero is INVALID, not rounded.
+  134  
+  135:     The contour is centered at (dx, 0) with radius dx, so it passes exactly
+  136      through the zero at (0, 0) -- a grid node with psi == 0. The metric must
+
+  177      except ImportError:
+  178:         pass
+  179      print("   cupy available: %s (CPU/NumPy tests run here, no GPU claim)" % has_cupy)
+
+  191      print("=" * 60)
+  192:     print(f"RESULTS: {PASS} passed, {FAIL} failed")
+  193      return 1 if FAIL else 0
+
+cpd_v1_nested_contour_surface_2026-11-24.md:
+  21    and the change must be recorded — never rounded away.
+  22: - If a contour passes through an exact zero, the result is `INVALID`: no integer
+  23    is forced from it.
+
+cpd_vortex_d3_acceptance_2026-11-22.py:
+    8    * replacement estimators only -- the baseline centroid is a CONTROL and is
+    9:     excluded from the PASS criterion
+   10    * spatial refinement uses N = 48, 64, 96
+
+   55                  print(f"  true={r['displacement']}  " + " | ".join(line))
+   56:             print(f"  -> {group}: {'PASS' if ok_all else 'FAIL'}")
+   57          print("\nDiagnostic termination reasons observed:")
+
+   73      print("criteria fixed before the run:", json.dumps(acc))
+   74:     print("control (excluded from PASS):", CONTROL)
+   75      print("=" * 78)
+
+  124          c1 &= ok
+  125:         print(f"   N={N} dt={dt} {est:>18s} max={mx} answers={ans}/{tot} -> {'PASS' if ok else 'FAIL'}")
+  126  
+
+  151              c3 &= ok
+  152:             print(f"   N={run['N']} dt={run['dt']}: n={len(diffs)} max|B-C|={max(diffs):.4f} -> {'PASS' if ok else 'FAIL'}")
+  153          else:
+
+  163      c4 = max(comp) == 1
+  164:     print(f"   max competing = {max(comp)}, distinct = {sorted(set(comp))} -> {'PASS' if c4 else 'FAIL'}")
+  165  
+
+  182                      ("C4 unambiguous", c4), ("C5 blind", c5)):
+  183:         print(f"  {name:16s} {'PASS' if v else 'FAIL'}")
+  184      verdict = c1 and c2 and c3 and c4 and c5
+  185:     print("  OVERALL          " + ("PASS" if verdict else "FAIL"))
+  186      print("=" * 78)
+
+cpd_vortex_d3_acceptance_v4_2026-11-22.py:
+   11    C4 coverage     angular coverage reported; a minimum is an OPERATING CONSTRAINT,
+   12:                   not a silent pass
+   13    C5 blind        reserved holdout centre error <= 0.5
+
+   15  
+   16: The four-crossing mean is a CONTROL, excluded from the PASS criterion.
+   17  """
+
+   63          mx = max([err(p) for p in ok], default=None)
+   64:         passed = ok and all(err(p) <= BOUND for p in ok)
+   65:         c1 &= passed
+   66          print(f"  N={key[0]} dt={key[1]}: radius-gated {len(ok)}/{len(D[key])} "
+   67                f"max_err={'None' if mx is None else '%.4f' % mx} "
+   68:               f"rejected_by_gate={len(bad)} -> {'PASS' if passed else 'FAIL'}")
+   69  
+
+  100      c5 = True
+  101:     n_pass = n_gate = n_ungated_fail = 0
+  102      for p in hold["profiles"]:
+
+  105          if gated and e is not None and e <= BLIND:
+  106:             n_pass += 1
+  107          elif not gated:
+
+  114                f"gate={'P' if gated else 'F'} err={'None' if e is None else '%.4f' % e} "
+  115:               f"-> {'pass' if (gated and e is not None and e <= BLIND) else ('gated-out' if not gated else 'UNGATED FAIL')}")
+  116:     print(f"  pass={n_pass} gated-out={n_gate} ungated_fail={n_ungated_fail}")
+  117:     print(f"  -> {'PASS' if c5 else 'FAIL'} (PASS = no ungated failure; gated-out is a declared rejection)")
+  118  
+
+  136                        f"{'degraded-but-gated' if bad else 'ok'}")
+  137:     print(f"  -> {'PASS' if c6 else 'FAIL'} (PASS = every sector-drop degradation is caught by the radius gate)")
+  138  
+
+  147                   ("C5 blind holdout", c5), ("C6 sensitivity", c6)):
+  148:         print(f"  {n:18s} {'PASS' if v else 'FAIL'}")
+  149      verdict = c1 and c2 and c3 and c5 and c6
+  150:     print("  OVERALL          " + ("PASS" if verdict else "FAIL"))
+  151      print("=" * 70)
+
+cpd_vortex_d3_remediation_2026-11-22.py:
+  287                               "error": round(math.dist(r["core"], disp), 4)}
+  288:         row["PASS"] = all(row[n] and row[n]["error"] <= ACC_BLIND for n in ESTIMATORS)
+  289          blind.append(row)
+
+  291                f"A={row['baseline_centroid']} B={row['disc_intersection']} "
+  292:               f"C={row['boundary_bisection']} PASS={row['PASS']}")
+  293      out["blind_tests"] = blind
+
+cpd_vortex_d3_remediation_v2_2026-11-22.py:
+   25    6. The original centroid is kept as a baseline CONTROL, excluded from the
+   26:      replacement-estimator PASS criterion.
+   27    7. Acceptance is a separate executable (cpd_vortex_d3_acceptance_2026-11-22.py).
+
+  295                 "blind": 0.5, "unambiguous": "competing minima == 1",
+  296:                "note": "control excluded from the replacement PASS criterion"},
+  297             "radii": list(RADII), "frames": list(FRAMES), "z_slices": list(Z_SLICES),
+
+cpd_vortex_detector_v2_2026-11-22.py:
+  13    * Winding is measured at several loop radii, on several z-slices, so a
+  14:     single-radius result cannot pass by accident.
+  15    * Circulation Gamma = (hbar/m) * sum(dphi) is compared with h/m.
+
+cpd_vortex_gate_derivation_2026-11-22.py:
+  213      hold = collect(HOLDOUT_PROFILES, (6.0, 8.0, 12.0), "holdout")
+  214:     n_pass = n_rej = n_ungated = 0
+  215      for f in hold:
+
+  223          elif f["gate_accept"]:
+  224:             n_pass += 1
+  225          else:
+
+  231                   ("UNGATED FAIL" if (f["gate_accept"] and f["error_vs_true"] > 1.0)
+  232:                   else ("pass" if f["gate_accept"] else "rejected"))))
+  233:     print("\nholdout: pass=%d rejected=%d UNGATED=%d" % (n_pass, n_rej, n_ungated))
+  234  
+
+  244             "development": dev, "holdout": hold,
+  245:            "holdout_summary": {"pass": n_pass, "rejected": n_rej, "ungated": n_ungated}}
+  246      p = IDX / "quantum_vortex_gate_derivation.json"
+
+cpd_vortex_provenance_2026-11-22.md:
+   94  | D1 core depletion | axis ρ = 0.063494 vs annulus ρ = 0.009062 — the axis is a density **maximum** | **FAIL_INITIAL_CONDITION** |
+   95: | D2 phase winding | +1 at radii 2/3/4/5, z = −2/0/+2, every step (two wall-contaminated readings at r=5) | **PASS_WITH_BOUNDARY_CAVEAT** |
+   96  | D3 blind localisation | exact at t=0 (error 0.0000); drift 1.11–2.65 by step 40 | **INITIAL_CONDITION_VALIDATED_ONLY** |
+   97: | D4 circulation | Γ = h/m wherever winding is 1 | **PASS_WITH_INDEPENDENCE_CAVEAT** |
+   98  
+
+  117  |---|---|---|
+  118: | D1 core depletion | FAIL (axis ρ 0.063494 > annulus 0.009062) | **PASS** (axis ρ = 0.000000) |
+  119: | D2 winding | PASS with caveat | **PASS** (+1.000, r = 2/3/4, N=48 and N=64) |
+  120  | D3 localisation | exact at t=0 only | exact at t = 0–20 (N=48); drifts to 1.20–1.77 by step 40 |
+
+  159  | the two new estimators agree | **FAIL** — no frame where both answer |
+  160: | unambiguous | **PASS** — competing minima = 1 |
+  161  | blind displaced profiles | **FAIL** — disc intersection empty on all three |
+
+  191  Acceptance (separable evaluator, N=96 included, control excluded): bounded **FAIL**,
+  192: refinement **FAIL**, agreement **PASS**, unambiguous **PASS**, blind **FAIL**.
+  193  **D3 remains `NOT VALIDATED`.**
+
+  241  
+  242: Acceptance: C1 bounded **PASS**, C2 refinement **PASS**, C3 radius gate **PASS**,
+  243: C5 reserved blind holdout **FAIL** (14 pass / 4 gated-out / 2 ungated), C6 sector-drop
+  244  sensitivity **FAIL**. The estimator SHA-256 is identical across development and
+
+  267  ≤ 40°`, `centre standard error ≤ 0.25`. Evaluated on a 6-profile new holdout (18 runs):
+  268: 8 pass, 10 rejected, **0 ungated failures**. The gate rejects all short-arc fits — it is
+  269  a measurement improvement, not a domain fix. D3 stays `NOT VALIDATED`.
+
+  274  |---|---|
+  275: | Gate rejects all inaccurate short-arc fits | PASS |
+  276: | Gate never accepts an inaccurate estimate | PASS (0 ungated) |
+  277: | L=8 recovers coverage and fills the blind set | PASS |
+  278  | Gate 2 | NOT TESTED |
+
+CUSTOM-INSTRUCTIONS.md:
+  135     aggregate scores. Certification requires: (a) implementation present,
+  136:    (b) test suite passing, (c) measurements recorded, (d) independent
+  137     verification, (e) deployment if applicable.
+
+  426  4. **Instruction-file version** — `CUSTOM-INSTRUCTIONS.md` hash.
+  427: 5. **Implementation state** — tests passing, failing.
+  428  6. **Latest verified test results** — test counts from last successful run.
+
+  436  1. What changed (file, line, behavior).
+  437: 2. What was tested — suite, test count, passed/failed.
+  438  3. What failed — why; whose work is in progress.
+
+README.md:
+  170  **Implemented ≠ tested ≠ accepted.** A script that runs is not a validated result.
+  171: A probe that passes is not a certified instrument. Nothing in this repository is
+  172  certified; the production library is explicitly *not yet certified*
+
+  219  | D1 core depletion | axis density 0.063494 vs annulus 0.009062 — the imposed state has **no depleted core** | **FAIL_INITIAL_CONDITION** |
+  220: | D2 phase winding | +1 at radii 2/3/4/5, z = −2/0/+2, every step (two wall-contaminated readings at r=5) | **PASS_WITH_BOUNDARY_CAVEAT** |
+  221  | D3 blind localisation | exact at t=0 (error 0.0000); drifts 1.11–2.65 by step 40 | **INITIAL_CONDITION_VALIDATED_ONLY** |
+  222: | D4 circulation | Γ = h/m wherever winding is 1 | **PASS_WITH_INDEPENDENCE_CAVEAT** |
+  223  | full vortex-line evolution | — | **NOT_CERTIFIED** |
+
+  236  |---|---|---|
+  237: | D1 core depletion | FAIL | **PASS** — axis ρ = 0.000000 vs annulus 0.016170, every frame |
+  238: | D2 winding = 1 | PASS with caveat | **PASS** — +1.000 at r = 2/3/4, both grids |
+  239  | D3 localisation | exact at t=0 only | exact at t = 0–20 (N=48); **still uncertified late** |
+
+  269  rejected counts are now constant (80 at R=2, 188 at R=3). Acceptance: bounded
+  270: **FAIL** (disc-intersection coverage), refinement **FAIL**, B/C agreement **PASS**,
+  271: unambiguous **PASS**, blind displaced **FAIL** (bisection empty on 2 of 3).
+  272  Artifacts: `pks_research_index/quantum_vortex_d3_remediation_v2.json`,
+
+  300  
+  301: Acceptance: C1 bounded **PASS**, C2 refinement **PASS**, C3 radius gate **PASS**,
+  302: C5 reserved blind holdout **FAIL** (14 pass, 4 gated-out, 2 ungated), C6 sector-drop
+  303  sensitivity **FAIL**. Estimator SHA-256 identical across dev and holdout runs — frozen
+
+  319  **Script:** `cpd_vortex_domain_experiment_2026-11-22.py` (estimator imported, unmodified).
+  320: **Result: PASS.** At L=6 the estimator has coverage 0.75–1.0 (degrades below 0.9) and
+  321  errors 0.02–0.55. At L=8 (N=85, dx=0.188) every profile has **100% coverage** and errors
+
+  333  `coverage ≥ 0.90`, `largest angular gap ≤ 40°`, `centre standard error ≤ 0.25`. Evaluated
+  334: on a 6-profile new holdout (18 runs): 8 pass, 10 rejected, **0 ungated failures** — the
+  335  gate rejects all short-arc fits. The gate is a measurement improvement, not a domain fix;
+
+  341  |---|---|
+  342: | Gate rejects all inaccurate short-arc fits | PASS |
+  343: | Gate never accepts an inaccurate estimate | PASS (0 ungated) |
+  344: | L=8 recovers coverage and fills the blind set (Experiment 1) | PASS |
+  345  | Gate 2 | NOT TESTED |
+
+  402    but **Gate 1 failed** and **four D3 remediation revisions failed** — revision 4's
+  403:   circle fit confirmed the hypothesis and passes C1/C2/C3, but fails the blind
+  404    holdout and the sector-drop sensitivity, and is bound by a coverage ≥ 0.9 operating
+
+B1_tf_profile\benchmark_01_tf_profile.py:
+  113                                                      res["l2"],
+  114:                                                     "PASS" if crit else "CHECK"))
+  115:     print("\nVERDICT:", "PASS" if ok else "INDETERMINATE")
+  116      print("written:", out)
+
+docs\existing_test_coverage_map.md:
+  171  |------|------------------------|---------|--------|
+  172: | G1 | probe_01_strang_ordering | **PASS** | None |
+  173  | G2 | probe_11_cpu_gpu | PARTIAL (GPU blocked) | Extend probe_11 to record device fields |
+  174: | G3 | probe_08_energy_momentum | PASS (1D); PARTIAL (2D/3D) | Extend probe_08 + probe_07 to 2D/3D |
+  175: | G4 | probe_07 (order=2: stable) | PASS (order 2) + diagnostic | Extend probe_07 for GCI; monitor order-4 degradation |
+  176: | G5 | probe_03 (norm) | PASS (norm) + PARTIAL (energy) | Extend probe_03 to 2D/3D |
+  177: | G6 | probe_09 (vortex) | PASS (vortex detection) + PARTIAL (no circulation) | Extend probe_09 for circulation + boundary |
+  178  | G7 | validation_artifacts_ext PGN | FAIL (no provenance) | Add SHA-256 provenance to PNGs |
+
+docs\qualification_gap_matrix.json:
+    4        "G1_producer_authenticity": {
+    5:         "status": "PASS",
+    6          "evidence": [
+
+  203      "aggregate": {
+  204:       "G_passing": [
+  205          "G1",
+
+  223    "aggregate": {
+  224:     "G_passing": [
+  225        "G1",
+
+docs\recommended_verification_suite.md:
+   31    evidence* for computing the actual error and deciding whether the test
+   32:   population passes on its own merit.
+   33  
+
+  388  
+  389: 1. Run Phase A (correctness) — must pass before any further phases
+  390  2. Run Phase B (conservation) — verify unitary evolution
+
+  405  
+  406: 1. All G1 tests are PASS
+  407: 2. All G2 tests are PASS (GPU execution evidence recorded)
+  408: 3. All G4 tests are PASS (convergence)
+  409: 4. All G6 tests are PASS (physical validation)
+  410: 5. All G8 tests are PASS (reproducibility)
+  411: 6. All G9 tests are PASS (performance validity)
+  412: 7. All G10 tests are PASS (uncertainty quantification)
+  413  
+
+evidence\_gen.py:
+  1340  out.append("Independent-validation legend: **VERIFIED** = checked against an exact/analytic or independent numerical")
+  1341: out.append("reference in `benchmarks/validation_suite.py` (report `benchmarks/validation_report.md`, 27/27 pass) or the GPU")
+  1342  out.append("benchmark (`benchmarks/results_2026-11-20_cuda.json`); **PARTIALLY** = unit tests only, or indirect exercise")
+
+evidence\_refs.json:
+  25045      155,
+  25046:     "run_status = \"PASSED\" if (status[\"state\"] == \"ok\" and backend == \"cupy\") else \"UNAVAILABLE\""
+  25047     ],
+
+  26403      155,
+  26404:     "run_status = \"PASSED\" if (status[\"state\"] == \"ok\" and backend == \"cupy\") else \"UNAVAILABLE\""
+  26405     ],
+
+  29692      155,
+  29693:     "run_status = \"PASSED\" if (status[\"state\"] == \"ok\" and backend == \"cupy\") else \"UNAVAILABLE\""
+  29694     ],
+
+  35355      155,
+  35356:     "run_status = \"PASSED\" if (status[\"state\"] == \"ok\" and backend == \"cupy\") else \"UNAVAILABLE\""
+  35357     ],
+
+evidence\_refs.md:
+  5180    benchmarks/perf_comparison.py:149: backend = "unavailable"
+  5181:   benchmarks/perf_comparison.py:155: run_status = "PASSED" if (status["state"] == "ok" and backend == "cupy") else "UNAVAILABLE"
+  5182    benchmarks/perf_comparison.py:168: 'backend': backend,
+
+  5466    benchmarks/perf_comparison.py:149: backend = "unavailable"
+  5467:   benchmarks/perf_comparison.py:155: run_status = "PASSED" if (status["state"] == "ok" and backend == "cupy") else "UNAVAILABLE"
+  5468    benchmarks/perf_comparison.py:168: 'backend': backend,
+
+  6132    benchmarks/perf_comparison.py:149: backend = "unavailable"
+  6133:   benchmarks/perf_comparison.py:155: run_status = "PASSED" if (status["state"] == "ok" and backend == "cupy") else "UNAVAILABLE"
+  6134    benchmarks/perf_comparison.py:168: 'backend': backend,
+
+  7340    benchmarks/perf_comparison.py:149: backend = "unavailable"
+  7341:   benchmarks/perf_comparison.py:155: run_status = "PASSED" if (status["state"] == "ok" and backend == "cupy") else "UNAVAILABLE"
+  7342    benchmarks/perf_comparison.py:168: 'backend': backend,
+
+evidence\_scan.json:
+    4199     true,
+    4200:    "print(f\"[PASS] Classical\u2194Quantum interlocking invariants held over {n_seeds} seeds.\")"
+    4201    ],
+
+    4661     false,
+    4662:    "print(f\"[PASS] Classical\u2194Quantum interlocking invariants held over {n_seeds} seeds.\")"
+    4663    ],
+
+    5116     false,
+    5117:    "print(f\"[PASS] Classical\u2194Quantum interlocking invariants held over {n_seeds} seeds.\")"
+    5118    ],
+
+    6551     false,
+    6552:    "run_status = \"PASSED\" if (status[\"state\"] == \"ok\" and backend == \"cupy\") else \"UNAVAILABLE\""
+    6553    ],
+
+    8854     false,
+    8855:    "run_status = \"PASSED\" if (status[\"state\"] == \"ok\" and backend == \"cupy\") else \"UNAVAILABLE\""
+    8856    ],
+
+    9421     false,
+    9422:    "run_status = \"PASSED\" if (status[\"state\"] == \"ok\" and backend == \"cupy\") else \"UNAVAILABLE\""
+    9423    ],
+
+   10425    [
+   10426:    "passed",
+   10427     "benchmarks/validation_suite.py",
+
+   10429     false,
+   10430:    "passed = error <= tolerance"
+   10431    ],
+
+   10436     true,
+   10437:    "RESULTS.append((category, name, reference, measured_desc, error, tolerance, passed))"
+   10438    ],
+
+   10443     true,
+   10444:    "print(f'  [{\"PASS\" if passed else \"FAIL\"}] {name}: error {error:.2e} (tolerance {tolerance:.0e})')"
+   10445    ],
+
+   11923    [
+   11924:    "n_pass",
+   11925     "benchmarks/validation_suite.py",
+
+   11927     false,
+   11928:    "n_pass = sum(r[-1] for r in RESULTS)"
+   11929    ],
+
+   11934     true,
+   11935:    "n_pass = sum(r[-1] for r in RESULTS)"
+   11936    ],
+
+   11941     false,
+   11942:    "lines += ['', f'**{n_pass}/{len(RESULTS)} checks passed.**', '']"
+   11943    ],
+
+   12000    [
+   12001:    "n_pass",
+   12002     "benchmarks/validation_suite.py",
+
+   12004     false,
+   12005:    "n_pass = sum(r[-1] for r in RESULTS)"
+   12006    ],
+
+   12011     true,
+   12012:    "n_pass = sum(r[-1] for r in RESULTS)"
+   12013    ],
+
+   12018     true,
+   12019:    "print(f'\\n{n_pass}/{len(RESULTS)} checks passed \u2014 report written to {out}')"
+   12020    ],
+
+   12039     false,
+   12040:    "passed = error <= tolerance"
+   12041    ],
+
+   12046     false,
+   12047:    "passed = error <= tolerance"
+   12048    ],
+
+   12053     false,
+   12054:    "RESULTS.append((category, name, reference, measured_desc, error, tolerance, passed))"
+   12055    ],
+
+   12060     false,
+   12061:    "print(f'  [{\"PASS\" if passed else \"FAIL\"}] {name}: error {error:.2e} (tolerance {tolerance:.0e})')"
+   12062    ],
+
+   14489     false,
+   14490:    "n_pass = sum(r[-1] for r in RESULTS)"
+   14491    ],
+
+   14678     false,
+   14679:    "n_pass = sum(r[-1] for r in RESULTS)"
+   14680    ],
+
+   14685     false,
+   14686:    "print(f'\\n{n_pass}/{len(RESULTS)} checks passed \u2014 report written to {out}')"
+   14687    ],
+
+   14706     false,
+   14707:    "RESULTS.append((category, name, reference, measured_desc, error, tolerance, passed))"
+   14708    ],
+
+   14713     false,
+   14714:    "RESULTS.append((category, name, reference, measured_desc, error, tolerance, passed))"
+   14715    ],
+
+   14720     false,
+   14721:    "RESULTS.append((category, name, reference, measured_desc, error, tolerance, passed))"
+   14722    ],
+
+   14727     false,
+   14728:    "RESULTS.append((category, name, reference, measured_desc, error, tolerance, passed))"
+   14729    ],
+
+   14734     false,
+   14735:    "RESULTS.append((category, name, reference, measured_desc, error, tolerance, passed))"
+   14736    ],
+
+   14741     false,
+   14742:    "RESULTS.append((category, name, reference, measured_desc, error, tolerance, passed))"
+   14743    ],
+
+   14748     false,
+   14749:    "RESULTS.append((category, name, reference, measured_desc, error, tolerance, passed))"
+   14750    ],
+   14751    [
+   14752:    "passed",
+   14753     "benchmarks/validation_suite.py",
+
+   14755     false,
+   14756:    "RESULTS.append((category, name, reference, measured_desc, error, tolerance, passed))"
+   14757    ],
+
+   16494    [
+   16495:    "n_pass",
+   16496     "benchmarks/validation_suite.py",
+
+   16498     false,
+   16499:    "return 0 if n_pass == len(RESULTS) else 1"
+   16500    ],
+
+   16505     true,
+   16506:    "return 0 if n_pass == len(RESULTS) else 1"
+   16507    ],
+
+   16526     false,
+   16527:    "print(f'  [{\"PASS\" if passed else \"FAIL\"}] {name}: error {error:.2e} (tolerance {tolerance:.0e})')"
+   16528    ],
+
+   16533     false,
+   16534:    "print(f'  [{\"PASS\" if passed else \"FAIL\"}] {name}: error {error:.2e} (tolerance {tolerance:.0e})')"
+   16535    ],
+
+   16540     false,
+   16541:    "print(f'  [{\"PASS\" if passed else \"FAIL\"}] {name}: error {error:.2e} (tolerance {tolerance:.0e})')"
+   16542    ],
+
+   17758     false,
+   17759:    "n_pass = sum(r[-1] for r in RESULTS)"
+   17760    ],
+
+   17765     false,
+   17766:    "n_pass = sum(r[-1] for r in RESULTS)"
+   17767    ],
+
+   17772     false,
+   17773:    "n_pass = sum(r[-1] for r in RESULTS)"
+   17774    ],
+   17775    [
+   17776:    "n_pass",
+   17777     "benchmarks/validation_suite.py",
+
+   17779     false,
+   17780:    "lines += ['', f'**{n_pass}/{len(RESULTS)} checks passed.**', '']"
+   17781    ],
+
+   17786     true,
+   17787:    "lines += ['', f'**{n_pass}/{len(RESULTS)} checks passed.**', '']"
+   17788    ],
+
+   17835     false,
+   17836:    "n_pass = sum(r[-1] for r in RESULTS)"
+   17837    ],
+
+   17842     false,
+   17843:    "n_pass = sum(r[-1] for r in RESULTS)"
+   17844    ],
+
+   17849     false,
+   17850:    "n_pass = sum(r[-1] for r in RESULTS)"
+   17851    ],
+   17852    [
+   17853:    "n_pass",
+   17854     "benchmarks/validation_suite.py",
+
+   17856     false,
+   17857:    "print(f'\\n{n_pass}/{len(RESULTS)} checks passed \u2014 report written to {out}')"
+   17858    ],
+
+   17863     true,
+   17864:    "print(f'\\n{n_pass}/{len(RESULTS)} checks passed \u2014 report written to {out}')"
+   17865    ],
+
+   17870     false,
+   17871:    "print(f'\\n{n_pass}/{len(RESULTS)} checks passed \u2014 report written to {out}')"
+   17872    ],
+
+   17877     false,
+   17878:    "return 0 if n_pass == len(RESULTS) else 1"
+   17879    ],
+
+   17884     false,
+   17885:    "return 0 if n_pass == len(RESULTS) else 1"
+   17886    ],
+   17887    [
+   17888:    "passed",
+   17889     "benchmarks/validation_suite.py",
+
+   17891     false,
+   17892:    "print(f'  [{\"PASS\" if passed else \"FAIL\"}] {name}: error {error:.2e} (tolerance {tolerance:.0e})')"
+   17893    ],
+
+   18794     false,
+   18795:    "lines += ['', f'**{n_pass}/{len(RESULTS)} checks passed.**', '']"
+   18796    ],
+
+   18801     false,
+   18802:    "lines += ['', f'**{n_pass}/{len(RESULTS)} checks passed.**', '']"
+   18803    ],
+
+   18829     false,
+   18830:    "print(f'\\n{n_pass}/{len(RESULTS)} checks passed \u2014 report written to {out}')"
+   18831    ],
+
+   18836     false,
+   18837:    "print(f'\\n{n_pass}/{len(RESULTS)} checks passed \u2014 report written to {out}')"
+   18838    ],
+
+   19634     false,
+   19635:    "f'{\"pass\" if ok else \"**FAIL**\"} |')"
+   19636    ],
+
+  145445     false,
+  145446:    "assert first[\"run_status\"] == \"PASSED\""
+  145447    ],
+
+  145627     false,
+  145628:    "assert meta[\"run_status_counts\"] == {\"PASSED\": 1}"
+  145629    ],
+
+  145970     false,
+  145971:    "assert rec[\"run_status\"] == \"PASSED\""
+  145972    ],
+
+evidence\build_relationship_graph.py:
+  135  
+  136:     # pass 1: definitions index (bare name -> definitions)
+  137      index = defaultdict(list)
+
+  150  
+  151:     # pass 2: walk with qualification
+  152      all_nodes, all_edges, all_imports = [], [], []
+
+evidence\cpd_v1_before_upstream_2026-11-24.json:
+  14      "total": 17,
+  15:     "passed": 7,
+  16      "failed": 10,
+
+  20      "C1_node_alignment": "FAIL - single +1 node core not detected (charge_sum 0 vs boundary 1); pair core at (1.0,0) misses",
+  21:     "C2_density_threshold": "PASS - no genuine core suppressed by the default threshold in these states",
+  22      "multiplicity": "FAIL - pair yields 1 validated core for 2 physical cores; two-same-sign yields 0",
+
+  87    "assessment_principal":
+  88:     "This artifact records the current upstream failure state only. It is not an acceptance verdict on the producer and must not be read as such. C1/C2 are specified in cpd_v1_evaluator_contract.py (REQUIREMENTS + conformance_report) and will be accepted only when the upstream producer (quantumlab/observables/current.py) satisfies them and a fresh run of the same suite passes against that new producer.",
+  89    "retained_subject":
+
+literature_gpe_benchmarks\benchmark_01_tf_profile.py:
+  109          print(f"  g={g} N={n}: mu_err={results[(g, n)]['rel_mu_err']:.4f} "
+  110:               f"L2={results[(g, n)]['l2']:.4f} -> {'PASS' if crit else 'CHECK'}")
+  111:     print("\nVERDICT:", "PASS" if ok else "INDETERMINATE")
+  112      print("written:", out)
+
+literature_gpe_benchmarks\BENCHMARK_SPEC.md:
+  52  | relative L2 error of `\|psi\|^2` vs `rho_TF` | dominated by surface region, reported separately (see below) |||
+  53: | chemical potential vs `mu_TF` | relative error `< 0.05` | 0.022 / 0.022 | PASS |
+  54: | norm conservation | `\| psi \| = 1` to `1e-10` | `1.000000` | PASS |
+  55: | wavefunction converged (residual < 1e-3) | `< 1e-3` | 4.4e-04 / 4.8e-04 | PASS |
+  56  
+
+nvidia_validation\domain19_cuda_residency\g0_domain19_probe.py:
+  293          "should_fail": should_fail,
+  294:         "passed": False,
+  295          "errors": [],
+
+  307              result["errors"].append("CuPy not available but cupy backend expected")
+  308:             result["passed"] = False
+  309              return result
+
+  416              ok, msg = verify_array_on_device(wf_current.psi, expected_device_id or cupy.cuda.Device().id, "final result (should be host)")
+  417:             # For final result, we expect ok=False (host array), so not ok = True = PASS
+  418              residency_checks.append({"phase": "final_result", "ok": not ok, "msg": msg})
+
+  432          
+  433:         result["passed"] = len(result["errors"]) == 0
+  434          
+
+  436          result["errors"].append(f"Exception: {type(e).__name__}: {e}")
+  437:         result["passed"] = False
+  438      finally:
+
+  441      
+  442:     status = "PASS" if result["passed"] else "FAIL"
+  443      print(f"  Result: {status}")
+
+  510          r = run_residency_test("SplitOperator_invalid_device", cfg, expected_backend_name='cupy', expected_device_id=None, should_fail=True)
+  511:         # For this test, pass = it correctly raises an error
+  512:         r["passed"] = not r["passed"]  # invert: we expect it to fail
+  513          all_results.append(r)
+
+  524      print("=" * 70)
+  525:     passed = sum(1 for r in all_results if r["passed"])
+  526      total = len(all_results)
+  527:     print(f"Tests passed: {passed}/{total}")
+  528      for r in all_results:
+  529:         status = "PASS" if r["passed"] else "FAIL"
+  530          print(f"  [{status}] {r['name']}")
+
+  542          "results": all_results,
+  543:         "summary": {"passed": passed, "total": total}
+  544      }
+
+  550      
+  551:     return passed == total
+  552  
+
+nvidia_validation\domain19_cuda_residency\g0_domain19_results.json:
+   47        "should_fail": false,
+   48:       "passed": true,
+   49        "errors": [],
+
+  197        "should_fail": false,
+  198:       "passed": true,
+  199        "errors": [],
+
+  347        "should_fail": false,
+  348:       "passed": true,
+  349        "errors": [],
+
+  415        "should_fail": false,
+  416:       "passed": true,
+  417        "errors": [],
+
+  566        "should_fail": false,
+  567:       "passed": true,
+  568        "errors": [],
+
+  698        "should_fail": false,
+  699:       "passed": false,
+  700        "errors": [
+
+  771        "should_fail": true,
+  772:       "passed": true,
+  773        "errors": [
+
+  841        "should_fail": false,
+  842:       "passed": true,
+  843        "errors": [],
+
+  878    "summary": {
+  879:     "passed": 7,
+  880      "total": 8
+
+nvidia_validation\domain19_cuda_residency\g0_domain19_run.log:
+   22    Running 5 evolution steps...
+   23:   Result: PASS
+   24  
+
+   33    Running 5 evolution steps...
+   34:   Result: PASS
+   35  
+
+   44    Running 5 evolution steps...
+   45:   Result: PASS
+   46  
+
+   55    Running 5 evolution steps...
+   56:   Result: PASS
+   57  
+
+   66    Running 3 evolution steps...
+   67:   Result: PASS
+   68  
+
+   99    Running 3 evolution steps...
+  100:   Result: PASS
+  101  
+
+  104  ======================================================================
+  105: Tests passed: 7/8
+  106:   [PASS] SplitOperator_1D_cupy_explicit
+  107:   [PASS] SplitOperator_1D_auto
+  108:   [PASS] SplitOperator_1D_gpu_true
+  109:   [PASS] SplitOperator_2D_cupy
+  110:   [PASS] SplitOperator_3D_cupy
+  111    [FAIL] SplitStep3DGPU
+
+  113      ERROR: Exception: AttributeError: 'SplitStep3DSolver' object has no attribute '_advance'
+  114:   [PASS] SplitOperator_invalid_device
+  115      ERROR: Exception: ValueError: Invalid CUDA device_id 1; 1 device(s) available
+  116:   [PASS] SplitOperator_1D_numpy
+  117  
+
+nvidia_validation\domain24_architecture_comparison\domain24_architecture_comparison.json:
+  207      "ready": true,
+  208:     "note": "Framework ready to accept measurements from additional GPUs (T4, A100, H100) when available. Pass gpu_id parameter to run_benchmark_with_telemetry to profile additional devices.",
+  209      "supported_measurements": [
+
+nvidia_validation\domain24_architecture_comparison\domain24_architecture_comparison.py:
+  129      
+  130:     # Upload once (pass full wavefunction)
+  131      psi = solver._upload(wf)
+
+  398              "ready": True,
+  399:             "note": "Framework ready to accept measurements from additional GPUs (T4, A100, H100) when available. Pass gpu_id parameter to run_benchmark_with_telemetry to profile additional devices.",
+  400              "supported_measurements": [
+
+pks_research_index\pks_printed_math_recovery_2026-11-22.md:
+  113  diagram conventions on pages 7–8 (the two-point and point-slope forms), which were
+  114: not recoverable in this pass.
+  115  
+
+pks_research_index\pks_vortex_d3_remediation_2026-11-22.md:
+   7  
+   8: Remediation **candidate**. It does not pass and is not promoted.
+   9  
+
+  29  | B/C agreement | **FAIL** — no frame where both answer |
+  30: | unambiguous | **PASS** — competing minima = 1 in every frame of every run |
+  31  | blind displaced profiles | **FAIL** — B returns nothing on all three |
+
+pks_research_index\pks_vortex_d3_remediation_v2_2026-11-22.md:
+  23  |---|---|---|
+  24: | baseline centroid (**control**, excluded from PASS) | 2.71–3.36 | 0.49–1.48 |
+  25  | disc intersection | empty / 0.13 | 0.0994–0.1326, coverage 9–33 of 33 |
+
+  44     retains all four crossing coordinates.
+  45: 6. The original centroid is kept as a **control**, excluded from the PASS criterion.
+  46  7. Acceptance is a separate executable, includes N=96 in refinement, and reports
+
+  55  |---|---|
+  56: | bounded error ≤ 1.0 | **FAIL** — disc intersection coverage 9–33/33; bisection passes all 6 runs |
+  57  | refinement not worse (N=64 ≤ 1.2·N=48; N=96 reported) | **FAIL** — disc intersection 0.1326 vs 0.0994 |
+  58: | B/C agreement ≤ 0.5 | **PASS** — 0.029–0.133 |
+  59: | unambiguous | **PASS** — competing minima = 1 |
+  60  | blind displaced ≤ 0.5 | **FAIL** — bisection returns nothing on 2 of 3 |
+
+  75  strength of the centred case alone. **Disc intersection is accurate but
+  76: inconsistent.** Neither passes the predeclared criteria, so **D3 remains
+  77  `NOT VALIDATED`**.
+
+  91  - Only then re-run the acceptance evaluator; do not promote until every criterion
+  92:   passes on valid loops, including displaced cores.
+
+pks_research_index\pks_vortex_d3_remediation_v4_2026-11-22.md:
+  58  |---|---|
+  59: | C1 bounded ≤ 1.0 (radius-gated) | **PASS** — all four runs, max 0.547 |
+  60: | C2 refinement 48→64 | **PASS** (0.5023 → 0.5473) |
+  61: | C3 radius gate | **PASS** — 7/7 in every run, R ∈ [1.94, 2.17] |
+  62: | C5 reserved blind holdout ≤ 0.5 | **FAIL** — 14 pass, 4 gated-out, **2 ungated failures** |
+  63  | C6 sector-drop sensitivity | **FAIL** — 4 ungated degradations the ±0.35 gate misses |
+
+  97  - **D2** topology detection works.
+  98: - **D3** circle fitting is a real improvement and confirms the hypothesis; it passes
+  99    C1/C2/C3 and the centred time evolution, but **fails C5 and C6**, so **D3 remains
+
+pks_research_index\pks_vortex_detector_v3_2026-11-22.md:
+  80  | D1 core depletion | **FAILS** — the imposed state has no depleted core |
+  81: | D2 winding = 1 | **PASSES** on the analytical axis (4 radii × 3 slices × 5 steps) |
+  82  | D3 blind localisation | **VALIDATED at t=0 only**; not certified for t > 0 |
+  83: | D4 circulation = h/m | **PASSES** wherever the winding is 1 |
+  84: | line straightness along z | **PASSES** (identical at z = −2, 0, +2) |
+  85  
+
+pks_research_index\pks_vortex_gate_derivation_2026-11-22.md:
+  41  
+  42: **result: 8 pass, 10 rejected, 0 ungated failures.**
+  43  
+
+  45  matrix is near-singular, the fit is a short arc. The gate correctly rejects them. The
+  46: passes are L=8/L=12 fits with `cov=1.0`, `gap=10°`, `err ≤ 0.07`.
+  47  
+
+  51  |---|---|
+  52: | Gate rejects all inaccurate short-arc fits | **PASS** |
+  53: | Gate never accepts an inaccurate estimate | **PASS** (0 ungated) |
+  54: | L=8 recovers coverage / fills the blind set | **PASS** (experiment 1) |
+  55  
+
+pks_research_index\pks_vortex_gate1_d3_2026-11-22.md:
+  96  GPE stationarity remains `NOT_TESTED`. It is a separate gate and is not started in
+  97: this pass.
+
+pks_research_index\pks_vortex_regularized_2026-11-22.md:
+  43  
+  44: ### D1 — core depletion: **PASSES**
+  45  
+
+  53  
+  54: ### D2 — winding: **PASSES**
+  55  
+
+  57  
+  58: ### D4 — independent circulation: **PASSES, qualified**
+  59  
+
+  85  |---|---|---|
+  86: | D1 core depletion | FAIL | **PASS** |
+  87: | D2 winding = 1 | PASS with caveat | **PASS** |
+  88  | D3 localisation | exact at t=0 only | exact at t=0–20 (N=48); **still not certified late** |
+
+pks_research_index\quantum_vortex_d3_remediation_v2.json:
+  12      "unambiguous": "competing minima == 1",
+  13:     "note": "control excluded from the replacement PASS criterion"
+  14    },
+
+pks_research_index\quantum_vortex_d3_remediation.json:
+  12726        },
+  12727:       "PASS": false
+  12728      },
+
+  12752        },
+  12753:       "PASS": false
+  12754      },
+
+  12778        },
+  12779:       "PASS": false
+  12780      }
+
+pks_research_index\quantum_vortex_gate_derivation.json:
+  1168    "holdout_summary": {
+  1169:     "pass": 8,
+  1170      "rejected": 10,
+
+schauberger_sources_2026-11-22\pks_ei-kurve_extracted_text.md:
+  314  
+  315: Bahnradius passenden Geschwindigkeit nicht herabfallen. Dieser Trichter (auf die 
+  316  
+
+  846  
+  847: Körpers (die Formel aus [8] wurde passend umgerechnet): 
+  848  
+
+schauberger_sources_2026-11-22\ia-knowledge-base\bots_automated_access.md:
+  55  
+  56: Pass the suffix when creating a session:
+  57  
+
+schauberger_sources_2026-11-22\ia-knowledge-base\USAGE_NOTE.md:
+  72  CDX results can be restricted per-URL and per-field; access is granted by an
+  73: **API key passed as a cookie**:
+  74  
+
+schauberger_sources_2026-11-22\ia-knowledge-base\wayback_cdx.md:
+  155  It is possible to customize the fields returned from the cdx server using the **fl=** param.
+  156: Simply pass in a comma separated list of fields and only those fields will be returned:
+  157  
+
+  366  
+  367: The cdx server provides greanting permissions to restricted data via an API key that is passed in as a cookie.
+  368  
+
+scripts\independent_verification_report.md:
+  98  
+  99: **Verification status: PASSED — Independently Qualified**
+
+scripts\temporal_simulation_evidence_pipeline.py:
+   33  # Output goes to the audit repository evidence directory.
+   34: # After tests pass, outputs are promoted to the main program repo (quantum-simulation-main).
+   35  AUDIT_ROOT = Path(__file__).resolve().parent.parent
+
+  398      except ImportError:
+  399:         pass
+  400  
+
+  658  
+  659:     print("\nAll verification passed. Pipeline complete.")
+  660      print(f"Output: {OUT_ROOT}")

@@ -1,0 +1,323 @@
+{
+  "metadata": {
+    "project": "quantum-simulation-cpd-audit-2026-11-20",
+    "base_commit": "44f30e30654c064b75f760833741ab55b392ff20",
+    "branch": "remediation/2026-11-20",
+    "date": "2026-11-29",
+    "evidence_layers": [
+      "source_code_inventory",
+      "consumer_producer_audit",
+      "execution_numerical_evidence"
+    ]
+  },
+  "defect_register": [
+    {
+      "id": "DEF-001",
+      "title": "Time-dependent potential lag in SplitStep1DSolver",
+      "priority": "P1",
+      "workstream": "solver_correctness",
+      "severity": "P1",
+      "file": "quantumlab/solvers/split_step_1d.py",
+      "lines": "36-47",
+      "summary": "step() calls _update_operators(self.t) AFTER first half-step, so both half-steps use stale U_V at time t",
+      "original_audit_finding": "Legacy 1D/2D/3D time-dependent potential lag: step() calls _update_operators(self.t) AFTER first half-step, so U_V at time t is stale for the first half-step and both half-steps use the same time",
+      "current_source": {
+        "file": "quantumlab/solvers/split_step_1d.py",
+        "line_ranges": {
+          "step_definition": "36-47",
+          "first_half_step": "38-39: psi *= U_V (stale from step 0). The potential operator was last updated at time self.t - dt (from the previous iteration's _update_operators(self.t) call at line 44).",
+          "kinetic_step": "40-42: FFT of psi, multiply by U_T (precomputed at step 0)",
+          "operator_update": "44: _update_operators(self.t) — recomputes U_V at the CURRENT time self.t (which is still the previous step's time because self.t += self.dt happens at line 46, too late)",
+          "second_half_step": "45: psi *= U_V — applies the freshly updated operator, but at the same time t as the first half-step (because self.t was not yet incremented).",
+          "time_increment": "46: self.t += self.dt — happens AFTER both half-steps, so the time variable used for potential evaluation is not advanced"
+        },
+        "numerical_method": "Symmetric Strang splitting: ψ(t+dt) = U_V(t) · F⁻¹[U_T · F[U_V(t) · ψ(t)]]",
+        "temporal_sampling_scheme": {
+          "recommended": "Symmetric evaluation around the kinetic step: U_V(t) → kinetic → U_V(t+dt). Each half-step must evaluate the potential at the correct time: the first half-step uses V(t), the second uses V(t+dt). The time variable must be advanced BEFORE applying the second half-step.",
+          "implementation": "Advance self.t to t+dt BEFORE applying both half-steps, then evaluate U_V(t+dt) once and apply it to both half-steps. Equivalently: update operators at t, apply first half-step, FFT, apply U_T, update operators at t+dt, apply second half-step.",
+          "status": "TEMPLATE_NOT_YET_VERIFIED"
+        },
+        "measured": "Measured max |Δψ| vs SplitOperatorSolver(order=2) over 20 steps: 0.00909 (1D), 0.00925 (2D), 0.00675 (3D CPU)"
+      },
+      "reproduction_status": {
+        "historical": "Reconstructed from audit source-code trace",
+        "current": "Verified on disk at base_commit 44f30e3 (lines verified via read_file, content matches audit claim)"
+      },
+      "reproduction_command": "cd quantum-simulation-main && .venv_p3_cu12_runtime/bin/python -c \"from quantumlab.solvers.split_step_1d import SplitStep1DSolver; import inspect; print(inspect.signature(SplitStep1DSolver.step))\"",
+      "numerical_acceptance_criteria": {
+        "metric": "Energy conservation error over 20 steps at dt=0.05 with DipoleDrive",
+        "threshold": "max |ΔE|/E0 < 1e-8 (2nd-order symmetric Strang)",
+        "reference": "SplitOperatorSolver(order=2) energy drift should be within factor of 2 of SplitStep1DSolver after fixing",
+        "test": "Run 20-step simulation with DipoleDrive and compute energy drift; compare to SplitOperatorSolver baseline"
+      },
+      "remediation_scope": "Fix step() sequence to advance time before applying both half-steps, with symmetric potential evaluation around the kinetic step",
+      "remediation_steps": [
+        "Recompute U_V at the CURRENT time before the first half-step",
+        "Apply first half-step with U_V(t)",
+        "Apply FFT and U_T",
+        "Recompute U_V at time t+dt (or advance self.t first, then recompute)",
+        "Apply second half-step with U_V(t+dt)",
+        "Increment self.t += dt"
+      ],
+      "authorization_status": "NOT_APPROVED",
+      "remediation_authorization": "Pending explicit authorization before implementation"
+    },
+    {
+      "id": "DEF-002",
+      "title": "Time-dependent potential frozen at t=0 in SplitStep3DGPU",
+      "priority": "P1",
+      "workstream": "solver_correctness",
+      "severity": "P1",
+      "file": "quantumlab/solvers/split_step_3d_gpu.py",
+      "lines": "76-160",
+      "summary": "step(), step_sequence(), and _step_gpu_internal() never call _update_operators, so potential frozen at t=0 for time-dependent potentials",
+      "original_audit_finding": "SplitStep3DGPU still freezes time-dependent potentials at t=0 - no _update_operators call in step(), step_sequence(), or _step_gpu_internal()",
+      "current_source": {
+        "file": "quantumlab/solvers/split_step_3d_gpu.py",
+        "line_ranges": {
+          "step_definition": "109-127",
+          "step": "109: Does not call _update_operators; directly calls _step_gpu_internal(psi_gpu). No time advancement in the step() method.",
+          "step_sequence": "129-145: Loops _step_gpu_internal without time advancement; no _update_operators call at all.",
+          "_step_gpu_internal": "147-159: Applies U_V twice (first half-step and second half-step at same time t). No time-aware update; U_V is computed at t=0 in __init__ and never recomputed."
+        },
+        "numerical_method": "SplitStep3DGPU uses the same Strang-splitting structure as SplitStep3DSolver, but does not advance V(t) during stepping",
+        "temporal_sampling_scheme": {
+          "recommended": "Symmetric evaluation around kinetic step: U_V(t) → FFT → U_T → U_V(t+dt). The time variable must be advanced and the potential updated at each half-step boundary. For GPU: compute U_V(t) on device, apply first half-step, FFT, apply U_T, update operators at t+dt, apply second half-step.",
+          "implementation": "In _step_gpu_internal(): (1) advance self.t by dt; (2) evaluate potential_at(self.t); (3) recompute U_V; (4) apply first half-step; (5) FFT + U_T; (6) recompute U_V at t+dt; (7) apply second half-step.",
+          "status": "TEMPLATE_NOT_YET_VERIFIED"
+        },
+        "measured": "Measured max |Δψ| vs SplitOperatorSolver(backend='cupy') over 20 steps: 0.06849 (GPU frozen at t=0 vs CPU reference). The GPU solver does not advance potential with time."
+      },
+      "reproduction_status": {
+        "historical": "Reconstructed from audit source-code trace",
+        "current": "Verified on disk at base_commit 44f30e3 (lines verified via read_file, content matches audit claim)"
+      },
+      "reproduction_command": "cd quantum-simulation-main && .venv_p3_cu12_runtime/bin/python -c \"from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU; import inspect; print(inspect.signature(SplitStep3DGPU.step))\"",
+      "numerical_acceptance_criteria": {
+        "metric": "Energy conservation error over 20 steps at dt=0.05 with DipoleDrive",
+        "threshold": "max |ΔE|/E0 < 1e-8 (2nd-order symmetric Strang)",
+        "reference": "SplitOperatorSolver CPU energy drift should be within factor of 2 of SplitStep3DGPU after fixing; GPU should match CPU within floating-point precision",
+        "test": "Run 20-step simulation with DipoleDrive on GPU; compare energy drift to SplitOperatorSolver CPU baseline"
+      },
+      "remediation_scope": "Wire _update_operators into step(), step_sequence(), and _step_gpu_internal() with correct temporal sampling; advance self.t; ensure GPU kernel receives updated V(t)",
+      "remediation_steps": [
+        "Advance self.t by dt before each half-step",
+        "Recompute U_V at the appropriate time for each half-step (symmetric evaluation around kinetic step)",
+        "Ensure _step_gpu_internal() uses the updated U_V on device",
+        "Verify GPU solver matches SplitOperatorSolver CPU energy conservation within tolerance"
+      ],
+      "authorization_status": "NOT_APPROVED",
+      "remediation_authorization": "Pending explicit authorization before implementation"
+    },
+    {
+      "id": "DEF-003",
+      "title": "SplitStep3DGPU missing backend_name/array_backend properties",
+      "priority": "P1",
+      "workstream": "gpu_backend_integrity",
+      "severity": "P1",
+      "file": "quantumlab/solvers/split_step_3d_gpu.py",
+      "lines": "161-163",
+      "summary": "Only exposes backend string property; missing backend_name and array_backend",
+      "original_finding": "SplitStep3DGPU lacks backend_name / array_backend properties; only exposes backend string",
+      "current_source": "Lines 161-163: backend property returns \"cupy\" if self._gpu else \"scipy-cpu\"; no backend_name or array_backend properties",
+      "verification": "Probe: solver_gpu.backend returns \"cupy\"; solver_gpu.backend_name raises AttributeError",
+      "severity": "P1",
+      "reproduction_status": "Reproduced in source",
+      "remediation_recommendation": "Add backend_name and array_backend properties, delegating to ArrayBackend from backends.py",
+      "acceptance_criteria": "solver_gpu.backend_name == 'cupy' and solver_gpu.array_backend.name == 'cupy' in .venv_p3_cu12_runtime"
+    },
+    {
+      "id": "DEF-004",
+      "title": "Silent CPU fallback on CUDA device error in SplitStep3DGPU",
+      "priority": "P1",
+      "workstream": "gpu_backend_integrity",
+      "severity": "P1",
+      "file": "quantumlab/solvers/split_step_3d_gpu.py",
+      "lines": "55-57",
+      "summary": "Silent fallback to CPU on device error; no observable warning",
+      "original_finding": "SplitStep3DGPU silently falls back to CPU on CUDA device error (lines 55-57)",
+      "current_source": "Lines 55-57: try/except around device selection; on CUDA device error, sets self._gpu = False with [WARN] Failed to select CUDA device {device_id}. Falling back to CPU.",
+      "verification": "Probe: device selection failure -> self._gpu = False -> operations proceed on CPU silently",
+      "severity": "P1",
+      "reproduction_status": "Reproduced in source",
+      "remediation_recommendation": "Expose fallback behavior via strict_gpu mode; log fallback at WARNING level; do not swallow device errors silently",
+      "acceptance_criteria": "Fallback observable: solver._gpu = False emits warning; strict_gpu=True raises on device error"
+    },
+    {
+      "id": "DEF-005",
+      "title": "runner.py: gpu=True config mapping to backend=\"cupy\"",
+      "priority": "P1",
+      "workstream": "runner_integrity",
+      "severity": "P1",
+      "file": "quantumlab/runner.py",
+      "lines": "105-117",
+      "summary": "Local uncommitted edit maps gpu=True to backend=\"cupy\" for solver=\"split_operator\" (not upstream)",
+      "original_finding": "Local uncommitted edit maps gpu=True to backend=\"cupy\" for solver=\"split_operator\" (verified live: returns cupy)",
+      "current_source": "Lines 105-117: if cfg.get(\"gpu\") and solver == \"split_operator\": backend = \"cupy\"",
+      "verification": "Probe: SimulationRunner._build_solver with gpu=True, solver=\"split_operator\" returns solver with backend == \"cupy\"",
+      "severity": "P1",
+      "reproduction_status": "Verified live in workspace",
+      "remediation_recommendation": "Document as intentional compatibility shim; do not commit without explicit approval since it differs from upstream",
+      "acceptance_criteria": "Config intent (gpu=True) resolves to actual GPU execution; documented"
+    },
+    {
+      "id": "DEF-006",
+      "title": "tests/test_usage_acceptance.py: zero asserts + recursive pytest",
+      "priority": "P1",
+      "workstream": "test_integrity",
+      "severity": "P1",
+      "file": "tests/test_usage_acceptance.py",
+      "lines": "31-60",
+      "summary": "Zero assert statements; returns (bool, str, dict) tuples so pytest marks failures as PASSED; causes recursive pytest invocation",
+      "original_finding": "Zero assert statements; returns (bool, str, dict) tuples so pytest marks failing checks PASSED; causes recursive pytest invocation via test_regression()",
+      "current_source": "Lines 31-60: function returns (passed, detail, data) tuple; test_regression() at lines 224-228 invokes pytest tests/, causing unbounded recursive pytest fork",
+      "verification": "Probe: Run pytest tests/test_usage_acceptance.py: exit code 5 (skipped), no assertions executed; recursion confirmed",
+      "severity": "P1",
+      "reproduction_status": "Reproduced in source",
+      "remediation_recommendation": "Replace returns-with-no-assert with explicit assert statements; move test_regression() out of tests/ directory or guard against recursion",
+      "acceptance_criteria": "pytest tests/test_usage_acceptance.py executes all tests with real assertions; no recursive pytest fork"
+    },
+    {
+      "id": "DEF-007",
+      "title": "examples/06_3d_gaussian_barrier.py: module-level execution + duplicate simulation + dropped k0_x",
+      "priority": "P1",
+      "workstream": "runner_integrity",
+      "file": "examples/06_3d_gaussian_barrier.py",
+      "lines": "10-61, 63-116",
+      "summary": "Entire simulation runs at module import time (10-61) AND inside main() (63-116); k0_x=k0_x removed",
+      "original_finding": "Module-level code at lines 10-61 has duplicate simulation inside main() at lines 63-116; k0_x=k0_x removed while k0_x=3.0 sits unused",
+      "current_source": "Lines 10-61: module-level execution of the full simulation; lines 63-116: duplicate inside main()",
+      "verification": "Probe: python examples/06_3d_gaussian_barrier.py shows module-level code at lines 10-61; script executes twice",
+      "severity": "P1",
+      "reproduction_status": "Reproduced in source",
+      "remediation_recommendation": "Remove module-level execution block (lines 10-61); keep only main() with if __name__ == \"__main__\": guard",
+      "acceptance_criteria": "Module import has no side effects; script executes once from main()"
+    },
+    {
+      "id": "DEF-008",
+      "title": "runner.py: multiple configuration defects (dim2, wavefunction.type, log_interval, energy, np.savez)",
+      "priority": "P1",
+      "workstream": "runner_integrity",
+      "severity": "P1",
+      "file": "quantumlab/runner.py",
+      "lines": "56, 65, 173, 174, 186",
+      "summary": "dim 2 ignores Nx/Ny/Lx/Ly; wavefunction.type ignored; log_interval division by zero; total_energy_expectation omits cfg hbar/m; np.savez requires allow_pickle=True",
+      "original_finding": "dim==2 ignores Nx/Ny/Lx/Ly; wavefunction.type ignored; log_interval=0 raises ZeroDivisionError; total_energy_expectation omits cfg hbar/m; np.savez requires allow_pickle=True",
+      "current_source": "Line 56: if dim == 2: N_y = N_x (ignores Nx/Ny/Lx/Ly); line 65: wavefunction_type = wfc.get(\"type\", \"gaussian\") (no validation); line 173: log_interval division without zero check; line 174: total_energy_expectation(wf, potential) called without cfg hbar/m; line 186: np.savez(params=cfg) requires allow_pickle=True",
+      "verification": "Probe: runner.py:56 - dim 2 with N=64, Nx=128, Ny=256 -> N_y=64 (Nx/Ny dropped)",
+      "severity": "P1",
+      "reproduction_status": "Verified live in workspace",
+      "remediation_recommendation": "Add cfg validation; honor Nx/Ny/Lx/Ly; guard log_interval=0; pass cfg hbar/m to energy expectation; use allow_pickle=False or explicit serialization",
+      "acceptance_criteria": "All defects fixed; tests pass in .venv_p3_cu12_runtime"
+    },
+    {
+      "id": "DEF-009",
+      "title": "CPD-V1/CPD-V2 vortices not detected at grid nodes",
+      "priority": "P2",
+      "workstream": "numerical_observables",
+      "severity": "P2",
+      "file": "quantumlab/observables/current.py",
+      "lines": "40-78",
+      "summary": "A unit vortex placed on a grid node (0,0) on an even 64x64 grid returns 0 vortices even with min_density=0.0; off-node returns 1 vortex",
+      "original_finding": "CPD-V1/CPD-V2: a unit vortex placed on a grid node (0,0) on an even 64x64 grid returns 0 vortices even with min_density=0.0; off-node (0.13, 0.07) returns 1 vortex",
+      "current_source": "Lines 40-78: vortex_positions() uses minimum density threshold to detect vortex cores; grid point vortex at (0,0) may be discarded by density filter",
+      "verification": "Probe: vortex at (0,0) with min_density=0.0 returns 0 vortices; off-node (0.13, 0.07) returns 1 vortex",
+      "severity": "P2",
+      "reproduction_status": "Reproduced in source",
+      "remediation_recommendation": "Remove min_density filter from vortex detection; use phase-winding angle (atan2) around candidate core to confirm vortex",
+      "acceptance_criteria": "Unit vortex at grid node (0,0) detected with min_density=0.0"
+    },
+    {
+      "id": "DEF-010",
+      "title": "quantumlab/config.py unreferenced and incompatible with SimulationRunner",
+      "priority": "P2",
+      "workstream": "runner_integrity",
+      "severity": "P2",
+      "file": "quantumlab/config.py",
+      "lines": "1-21",
+      "summary": "Unreferenced and incompatible with SimulationRunner; module-level config definitions",
+      "original_finding": "Unreferenced and incompatible with SimulationRunner",
+      "current_source": "Lines 1-21: module-level config definitions, no SimulationRunner integration",
+      "verification": "Probe: quantumlab.config module not imported by SimulationRunner; incompatible schema",
+      "severity": "P2",
+      "reproduction_status": "Reproduced in source",
+      "remediation_recommendation": "Either remove unused config.py or wire it into SimulationRunner as documented config source",
+      "acceptance_criteria": "No unreferenced config module; SimulationRunner uses documented schema consistently"
+    }
+  ],
+  "workstreams": {
+    "evidence_reconciliation": {
+      "priority": "P0",
+      "workstream": "evidence_reconciliation",
+      "description": "Resolve contradictions between audit reports and actual source. Findings are used for diagnosis only.",
+      "status": "P0 (evidence reconciliation)"
+    },
+    "solver_correctness": {
+      "priority": "P1",
+      "workstream": "solver_correctness",
+      "description": "Time-dependent potential correctness across CPU/GPU",
+      "status": "P1 (solver correctness)"
+    },
+    "test_integrity": {
+      "priority": "P1",
+      "workstream": "test_integrity",
+      "description": "Eliminate false-positive tests and recursive pytest execution",
+      "status": "P1 (test integrity)"
+    },
+    "gpu_backend_integrity": {
+      "priority": "P1",
+      "workstream": "gpu_backend_integrity",
+      "description": "Prevent silent CPU fallback from masquerading as GPU execution",
+      "status": "P1 (GPU backend integrity)"
+    },
+    "numerical_observables": {
+      "priority": "P2",
+      "workstream": "numerical_observables",
+      "description": "Resolve vortex detection and other CPD defects",
+      "status": "P2 (numerical observables)"
+    },
+    "runner_integrity": {
+      "priority": "P2",
+      "workstream": "runner_integrity",
+      "description": "Resolve configuration loss and dimensional handling",
+      "status": "P2 (runner integrity)"
+    },
+    "visualization": {
+      "priority": "P3",
+      "workstream": "visualization",
+      "description": "Preserve historical rendering quality while establishing provenance",
+      "status": "P3 (visualization)"
+    },
+    "dependency_governance": {
+      "priority": "P3",
+      "workstream": "dependency_governance",
+      "description": "Reconcile CUDA extras, environment contracts, and installation metadata",
+      "status": "P3 (dependency governance)"
+    }
+  },
+  "unresolved_items": [
+    {
+      "item": "NUMERICAL_EXECUTION",
+      "status": "pending",
+      "notes": "All probes verified source-level; numerical verification of time-dependent energy conservation pending"
+    }
+  ],
+  "audit_reconciliation_status": {
+    "performer": "Second agent (independent)",
+    "date": "2026-11-29",
+    "base_commit": "44f30e30654c064b75f760833741ab55b392ff20",
+    "findings": [
+      "STAGE1_capability_dependency_matrix.md mislabels CoupledGPESolver as SplitStep3DGPU",
+      "STAGE1_STAGE2_CROSSREFERENCE.md:13-37 falsely claims runner.py drops gpu=True on split_operator (runner.py:105-117 maps gpu=True -> cupy)",
+      "cpd_web2_environment_qualification.md self-contradicts (SplitStep3DGPU PASS L59 vs FAIL L115)",
+      "gpu_verification_g04.json invalid probe: passes backend=\"numpy\" directly to SplitOperatorSolver, times __init__ as time_per_step_ms"
+    ],
+    "resolved_in_this_register": true
+  },
+  "provenance": {
+    "source_inventory": "quantum-simulation-main @ 44f30e30654c064b75f760833741ab55b392ff20",
+    "consumer_audit": "cpd_consumer_inventory.md (C04: quantumlab/solvers/split_operator.py)",
+    "execution_evidence": "evidence/gpu_verification_g04.json (probe 1: backend=scipy-cpu)",
+    "cross_reference": "STAGE1_STAGE2_CROSSREFERENCE.md (P0 workstream)"
+  }
+}
