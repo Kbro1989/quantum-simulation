@@ -40,7 +40,7 @@ full = [
     "plotly>=5.10",
 ]
 gpu = [
-    "cupy-cuda12x>=12.0.0",
+    "cupy-cuda13x>=13.0.0",
 ]
 dev = [
     "pytest>=7.0.0",
