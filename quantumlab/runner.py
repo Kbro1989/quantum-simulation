@@ -103,13 +103,17 @@ class SimulationRunner:
         gpu = bool(cfg.get("gpu", False))
 
         if cfg.get("solver") == "split_operator":
+            # gpu=True maps to backend='cupy' for split_operator solvers
+            solver_backend = cfg.get("backend", "numpy")
+            if cfg.get("gpu", False):
+                solver_backend = "cupy"
             return SplitOperatorSolver(
                 grid, potential, dt, hbar, m,
                 order=int(cfg.get("order", 2)),
                 nonlinearity=float(cfg.get("nonlinearity", 0.0)),
                 rotation=float(cfg.get("rotation", 0.0)),
                 damping=float(cfg.get("damping", 0.0)),
-                backend=cfg.get("backend", "numpy"),
+                backend=solver_backend,
             )
         if dim == 1:
             return SplitStep1DSolver(grid, potential, dt, hbar, m)

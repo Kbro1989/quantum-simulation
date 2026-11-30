@@ -139,8 +139,15 @@ class SplitOperatorSolver(Solver):
 
         self._V_static = None
         if not self.time_dependent:
-            self._V_static = (np.zeros(grid.shape) if potential is None
-                              else np.asarray(potential.evaluate(grid), dtype=float))
+            if potential is None:
+                self._V_static = np.zeros(grid.shape)
+            else:
+                V = np.asarray(potential.evaluate(grid), dtype=float)
+                if V.shape != tuple(grid.shape):
+                    raise ValueError(
+                        f'potential shape {V.shape} does not match grid shape '
+                        f'{tuple(grid.shape)}')
+                self._V_static = V
         self._V_static_dev = None if self._V_static is None else self._be.to_device(self._V_static)
         self._mask_dev = None if absorber is None else self._be.to_device(np.asarray(absorber.mask))
         self.update_operators()
@@ -182,13 +189,34 @@ class SplitOperatorSolver(Solver):
 
     @property
     def backend(self) -> str:
+        """backward-compatible backend identity string"""
         return self._be.name
+
+    @property
+    def backend_name(self) -> str:
+        """explicit backend identity for audit and comparison"""
+        return self._be.name
+
+    @property
+    def array_backend(self):
+        """the actual computational backend implementation"""
+        return self._be
+
+    @property
+    def xp(self):
+        """NumPy or CuPy module (convenience accessor)"""
+        return self._xp
 
     def potential_at(self, t: float) -> np.ndarray:
         """V(r, t) as a NumPy array on the host."""
         if self._V_static is not None:
             return self._V_static
-        return np.asarray(self.potential.evaluate_at(self.grid, t), dtype=float)
+        V = np.asarray(self.potential.evaluate_at(self.grid, t), dtype=float)
+        if V.shape != tuple(self.grid.shape):
+            raise ValueError(
+                f'time-dependent potential shape {V.shape} does not match grid '
+                f'shape {tuple(self.grid.shape)}')
+        return V
 
     def _potential_on_device(self, t):
         if self._V_static_dev is not None:
