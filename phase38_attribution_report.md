@@ -76,7 +76,7 @@ Solver Timestep
 | 8 | 8 | 0.400 | ✅ | ✅ | `a1b5babf...` |
 | 9 | 10 | 0.500 | ✅ | ✅ | `27caaa7f...` |
 
-**NPZ:** `evidence/phase38_visualization_attribution/2d/numerical/numerical_2d.npz` (SHA-256: `a66a3dde...`)
+**NPZ:** `https://github.com/Kbro1989/quantum-simulation/blob/remediation/2026-11-20/evidence/phase38_visualization_attribution/2d/numerical/numerical_2d.npz` (SHA-256: `a66a3dde`)
 **GIF:** `evidence/phase38_visualization_attribution/2d/simulation_2d.gif` (SHA-256: `dd381cce...`)
 
 ### 3D (`SplitStep3DSolver`, GaussianBarrier, 32³, dt=0.05, T=0.5)
@@ -94,7 +94,7 @@ Solver Timestep
 | 8 | 8 | 0.400 | ✅ | ✅ | `c07d65de...` |
 | 9 | 10 | 0.500 | ✅ | ✅ | `a0b843ee...` |
 
-**NPZ:** `evidence/phase38_visualization_attribution/3d/numerical/numerical_3d.npz` (SHA-256: `5857d2e6...`)
+**NPZ:** `https://github.com/Kbro1989/quantum-simulation/blob/remediation/2026-11-20/evidence/phase38_visualization_attribution/3d/numerical/numerical_3d.npz` (SHA-256: `5857d2e6`)
 **GIF:** `evidence/phase38_visualization_attribution/3d/simulation_3d.gif` (SHA-256: `15513afa...`)
 
 ---
