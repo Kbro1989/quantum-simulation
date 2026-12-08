@@ -1,0 +1,122 @@
+{
+  "manifest_version": "1.0",
+  "audit_date": "2026-12-08",
+  "description": "CUDA component versions, version-family boundaries, compatibility observations, mixed-version warnings.",
+  "integrity_rules": [
+    "R1: Preserve environment boundaries",
+    "R2: Per-library resolution",
+    "R3: Distinguish version-family boundaries",
+    "R4: Read-only"
+  ],
+  "version_families": {
+    "CUDA_12": {
+      "description": "Python-managed CUDA 12.x (nvidia-* cu12)",
+      "key_version": "12.9.x",
+      "environments": [
+        ".venv_p3_cu12_runtime"
+      ]
+    },
+    "CUDA_13": {
+      "description": "System Toolkit + Python CUDA 13.x (nvidia-* cu13, cuda-toolkit)",
+      "key_version": "13.5.x",
+      "environments": [
+        "system_windowsapps_3.11"
+      ]
+    }
+  },
+  "environment_version_map": {
+    ".venv_p3_cu12_runtime": {
+      "primary_family": "CUDA_12",
+      "version": "12.9.x",
+      "components_present": [
+        "nvidia-cuda-nvrtc-cu12 12.9.86",
+        "nvidia-cuda-runtime-cu12 12.9.79",
+        "nvidia-cufft-cu12 11.4.1.4",
+        "nvidia-nvjitlink-cu12 12.9.86"
+      ],
+      "components_missing": [
+        "nvidia-curand-cu12"
+      ],
+      "version_consistency": "CONSISTENT - all present are CUDA 12.x cu12",
+      "mixed_version_warning": null
+    },
+    ".venv_p3_audit": {
+      "primary_family": "NONE (CPU-only)",
+      "version": "N/A",
+      "components_present": [],
+      "components_missing": [
+        "all nvidia-* cu12 and cu13"
+      ],
+      "version_consistency": "N/A - no CUDA components by design",
+      "mixed_version_warning": null
+    },
+    "system_windowsapps_3.11": {
+      "primary_family": "CUDA_13",
+      "version": "13.5.x",
+      "components_present": [
+        "nvidia-cuda-nvrtc 13.5.37",
+        "nvidia-cuda-runtime 13.5.37",
+        "nvidia-cufft 12.5.0.14",
+        "nvidia-nvjitlink 13.5.37",
+        "cuda-toolkit 13.5.0"
+      ],
+      "components_missing": [
+        "nvidia-curand (cu13)"
+      ],
+      "version_consistency": "CONSISTENT - all present are CUDA 13.x cu13 or cuda-toolkit 13.5.0",
+      "mixed_version_warning": null
+    }
+  },
+  "mixed_version_warnings": [
+    {
+      "id": "MW-001",
+      "type": "cross_environment_version_mismatch",
+      "severity": "informational",
+      "description": ".venv_p3_cu12_runtime uses CUDA 12.9.x while system 3.11 uses CUDA 13.5.x. Different version families - must not be mixed.",
+      "environments": [
+        ".venv_p3_cu12_runtime",
+        "system_windowsapps_3.11"
+      ],
+      "recommendation": "Keep environments separate. Do not mix cu12 and cu13 packages."
+    },
+    {
+      "id": "MW-002",
+      "type": "missing_component",
+      "severity": "informational",
+      "description": "nvidia-curand-cu12 absent from .venv_p3_cu12_runtime. Not required by QuantumLab.",
+      "environments": [
+        ".venv_p3_cu12_runtime"
+      ],
+      "recommendation": "Do not install unless a workload explicitly requires GPU random number generation."
+    },
+    {
+      "id": "MW-003",
+      "type": "cpu_only_environment",
+      "severity": "informational",
+      "description": ".venv_p3_audit has no CUDA components by design. Installing NVIDIA packages would compromise its CPU comparison role.",
+      "environments": [
+        ".venv_p3_audit"
+      ],
+      "recommendation": "Keep CPU-only."
+    }
+  ],
+  "compatibility_observations": {
+    "driver_to_runtime": {
+      "driver": "597.06",
+      "cuda12": "compatible",
+      "cuda13": "compatible",
+      "observation": "Driver supports both CUDA 12.x and 13.x."
+    },
+    "cudart_to_nvrtc": {
+      "cudart_12": "12.9.79",
+      "nvrtc_12": "12.9.86",
+      "compatibility": "COMPATIBLE - same CUDA 12.x family"
+    },
+    "cudart_to_cufft": {
+      "cudart_12": "12.9.79",
+      "cufft_12": "11.4.1.4",
+      "compatibility": "COMPATIBLE - cuFFT 11.x compatible with CUDA 12.x"
+    }
+  },
+  "cuda_pathfinder_caveat": "cuda.pathfinder resolves libraries individually and does NOT guarantee same installation. Observed: all from same site-packages family in each environment."
+}

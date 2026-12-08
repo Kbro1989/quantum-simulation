@@ -1,0 +1,231 @@
+{
+  "manifest_version": "1.0",
+  "object_id": "gpu_execution_001",
+  "object_type": "execution_environment",
+  "description": "Compact object declaration for QuantumLab GPU execution environment. References recursively addressable interfaces and evidence.",
+  "created": "2026-12-08",
+  "scope": "Read-only provenance observation. No source modifications, no package installation, no commits.",
+  "interfaces": [
+    {
+      "id": "cuda_runtime",
+      "type_expected": "cuda_runtime",
+      "type_observed": "unknown",
+      "reader": "cupy.cuda.runtime",
+      "value": null,
+      "status": "not_verified",
+      "evidence_ref": "runtime_001",
+      "description": "CUDA runtime library. Not directly read by quantumlab; used by CuPy interpreter-level."
+    },
+    {
+      "id": "device_selection",
+      "type_expected": "int (>= 0)",
+      "type_observed": "absent (defaults to 0)",
+      "reader": "quantumlab.solvers.backends.from_env",
+      "value": null,
+      "status": "verified_in_from_env",
+      "evidence_ref": "phase2_variable_traces.json#V002",
+      "description": "Device ID from environment. Only read by from_env(). SplitStep3DGPU takes as constructor parameter."
+    },
+    {
+      "id": "backend_selection",
+      "type_expected": "string (numpy/cpu/cupy/auto/cuda-<n>)",
+      "type_observed": "not_observed (no backend variable in env)",
+      "reader": "quantumlab.solvers.backends.get_backend",
+      "value": null,
+      "status": "not_verified",
+      "evidence_ref": null,
+      "description": "Backend selection string. Not an env var - passed as function parameter."
+    },
+    {
+      "id": "toolkit_discovery",
+      "type_expected": "string (path)",
+      "type_observed": "absent (pip packages used)",
+      "reader": "cuda.pathfinder._utils.env_vars.get_cuda_path_or_home",
+      "value": null,
+      "status": "verified_in_cuda_pathfinder",
+      "evidence_ref": "cuda/pathfinder/_utils/env_vars.py:26,57-64",
+      "description": "CUDA toolkit path. Read by cuda.pathfinder. In this venv, headers/libs come from nvidia-* pip packages, not system toolkit."
+    },
+    {
+      "id": "thread_control",
+      "type_expected": "int (>= 1)",
+      "type_observed": "absent",
+      "reader": "quantumlab.solvers.backends.from_env",
+      "value": null,
+      "status": "verified_in_from_env",
+      "evidence_ref": "phase2_variable_traces.json#V012",
+      "description": "OMP_NUM_THREADS read by from_env(), passed as workers to numpy_backend(). MKL/OPENBLAS not read in implementation."
+    },
+    {
+      "id": "qualification_cache",
+      "type_expected": "string (opaque)",
+      "type_observed": "string or empty",
+      "reader": "quantumlab.solvers.environment._cache_key",
+      "value": null,
+      "status": "verified_in_cache_key",
+      "evidence_ref": "phase2_variable_traces.json#V001,V003,V004,V005,V006",
+      "description": "5 variables (CUDA_VISIBLE_DEVICES, CUDA_PATH, CUDA_HOME, CUDA_ROOT, CUPY_CUDA_LIB_PATH) affect only cache key, not qualification result."
+    },
+    {
+      "id": "executable_discovery",
+      "type_expected": "string (path) or None",
+      "type_observed": "absent (nvcc not found)",
+      "reader": "quantumlab.solvers.environment.probe_site_cuda_assets",
+      "value": null,
+      "status": "verified_in_probe",
+      "evidence_ref": "phase2_variable_traces.json#V028",
+      "description": "NVCC executable discovery via shutil.which. Recorded but does not affect qualification."
+    },
+    {
+      "id": "unknown_consumer",
+      "type_expected": null,
+      "type_observed": null,
+      "reader": null,
+      "value": null,
+      "status": "not_verified",
+      "evidence_ref": null,
+      "description": "Placeholder for unknown consumers. Preserves the field for future discovery."
+    }
+  ],
+  "references": [
+    "environment_001",
+    "backend_001",
+    "execution_001",
+    "artifact_001",
+    "artifact_002",
+    "artifact_003",
+    "artifact_004"
+  ],
+  "unknown_fields": [
+    {
+      "field_id": "CUDA_ROOT",
+      "type_expected": null,
+      "type_observed": "string (path or empty)",
+      "value": null,
+      "reader": null,
+      "interpretation": "not read by cuda.pathfinder or quantumlab",
+      "raw_bytes": null,
+      "preservation_status": "preserved",
+      "verification": "unverified"
+    },
+    {
+      "field_id": "CUPY_CUDA_LIB_PATH",
+      "type_expected": null,
+      "type_observed": "string (path or empty)",
+      "value": null,
+      "reader": null,
+      "interpretation": "not read by cuda.pathfinder or quantumlab",
+      "raw_bytes": null,
+      "preservation_status": "preserved",
+      "verification": "unverified"
+    },
+    {
+      "field_id": "CUDA_LAUNCH_BLOCKING",
+      "type_expected": "bool",
+      "type_observed": "string or empty",
+      "value": null,
+      "reader": null,
+      "interpretation": "documented in backends.py docstring but NOT read in implementation. May be read by CUDA runtime at interpreter level.",
+      "raw_bytes": null,
+      "preservation_status": "preserved",
+      "verification": "unverified"
+    }
+  ],
+  "provenance": {
+    "source": "quantumlab",
+    "verification": "partial",
+    "method": "Phase 0 (inventory) + Phase 1 (observation) + Phase 2 (consumer tracing) + Phase 2B (extended discovery)",
+    "phase_0_artifact": "provenance_audit/phase0_inventory.json",
+    "phase_1_artifact": "provenance_audit/phase1_observations.json",
+    "phase_2_artifact": "provenance_audit/phase2_variable_traces.json",
+    "phase_2b_artifact": "provenance_audit/phase2b_extended_consumer_discovery.json",
+    "timestamp": "2026-12-08T08:00:00Z",
+    "hash_algorithm": "SHA-256"
+  },
+  "evidence_index": {
+    "runtime_001": {
+      "description": "CuPy runtime device enumeration",
+      "source": "probe_site_cuda_assets() output",
+      "status": "not_collected",
+      "hash": null
+    },
+    "qualification_001": {
+      "description": "8-stage CUDA qualification result",
+      "source": "qualify_cuda(device_id=0) execution",
+      "result": "qualified=True, all 8 stages passed",
+      "headers_source": "site-packages (nvidia-*)",
+      "libraries_source": "site-packages (nvidia-*)",
+      "status": "executed",
+      "hash": null
+    },
+    "env_001": {
+      "description": "Current process environment snapshot",
+      "source": "os.environ",
+      "key_variables": {
+        "PYTHONPATH": "C:\\Users\\krist\\AppData\\Local\\Temp\\hermes_kernel_d2e6tihm;C:\\Users\\krist\\AppData\\Local\\hermes\\installs\\877b71d02d163277\\environments\\da7fc09cc4e74b6f8cd0330821a85b29\\venv\\Lib\\site-packages;C:\\Users\\krist\\AppData\\Local\\hermes\\hermes-agent",
+        "PYTHONUTF8": "1",
+        "USERPROFILE": "C:\\Users\\krist"
+      },
+      "status": "collected",
+      "hash": null
+    }
+  },
+  "recursive_structure": {
+    "gpu_execution_001": {
+      "environment_001": {
+        "Windows_environment": "USERPROFILE=C:\\Users\\krist, TEMP=C:\\Users\\krist\\AppData\\Local\\Temp",
+        "venv_environment": ".venv_p3_cu12_runtime and .venv_p3_audit",
+        "Python_interpreter": "Python 3.11 (venv) or 3.14 (Hermes)",
+        "CUDA_environment": "No CUDA_PATH/CUDA_HOME set. Uses nvidia-* pip packages.",
+        "key_variables": {
+          "CUDA_VISIBLE_DEVICES": "absent",
+          "DEVICE_ID": "absent",
+          "CUDA_PATH": "absent",
+          "CUDA_HOME": "absent",
+          "CUDA_ROOT": "absent",
+          "CUPY_CUDA_LIB_PATH": "absent",
+          "OMP_NUM_THREADS": "absent",
+          "MKL_NUM_THREADS": "absent",
+          "OPENBLAS_NUM_THREADS": "absent"
+        }
+      },
+      "backend_001": {
+        "requested_backend": "not specified (default numpy or auto)",
+        "selected_backend": "scipy-cpu (CPU fallback)",
+        "device_identity": "N/A (CPU)",
+        "fallback_information": "No CUDA fallback needed - CPU backend is native",
+        "cuda_qualified": true
+      },
+      "execution_001": {
+        "solver_invocation": "SplitStep3DGPU or SplitOperatorSolver with backend='numpy'",
+        "device_execution_record": "N/A (CPU execution)",
+        "synchronization_record": "N/A",
+        "memory_transfer_record": "N/A"
+      },
+      "artifact_001": {
+        "description": "Benchmark JSON",
+        "status": "reference_only"
+      },
+      "artifact_002": {
+        "description": "Benchmark metadata",
+        "status": "reference_only"
+      },
+      "artifact_003": {
+        "description": "PNG visualization",
+        "status": "reference_only"
+      },
+      "artifact_004": {
+        "description": "PLY/OBJ geometry",
+        "status": "reference_only"
+      }
+    }
+  },
+  "manifest_integrity": {
+    "object_id_hash": "7d4b7391a06159be",
+    "interfaces_count": 8,
+    "unknown_fields_count": 3,
+    "references_count": 7,
+    "evidence_count": 3,
+    "integrity_status": "draft - hashes not yet computed"
+  }
+}

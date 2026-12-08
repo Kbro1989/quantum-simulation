@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\B1_tf_profile\benchmark_01_tf_profile.py", line 34, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+RUN_EXIT=1

@@ -3,6 +3,7 @@ import pytest
 import yaml
 from quantumlab.runner import SimulationRunner
 from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D
+from quantumlab.solvers.backends import cupy_available
 
 SIMULATIONS = {
     'sim_1d': {
@@ -52,6 +53,7 @@ def config_path(tmp_path):
 
 
 @pytest.mark.parametrize('sim_name', list(SIMULATIONS))
+@pytest.mark.skipif(not cupy_available(), reason='CuPy with a CUDA device is not available')
 def test_runner_runs_each_dimension(config_path, sim_name):
     results = SimulationRunner(str(config_path)).run(sim_name)
     result = results[sim_name]

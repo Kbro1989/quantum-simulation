@@ -70,14 +70,14 @@ class SplitStep3DSolver(Solver):
     def step(self, wavefunction: WaveFunction3D) -> WaveFunction3D:
         """Advance the wavefunction by one time step using symmetric SSFM."""
         psi = wavefunction.psi.copy()
-        # First half-step: U_V(t)
+        # First half-step: U_V(t + dt/2) — potential evaluated at midpoint
+        self._update_operators(self.t + self.dt / 2.0)
         psi *= self.U_V
         # Full step in momentum space
         psi_k = fftn(psi, workers=self.workers)
         psi_k *= self.U_T
         psi = ifftn(psi_k, workers=self.workers)
-        # Second half-step: U_V(t + dt)
-        self._update_operators(self.t)
+        # Second half-step: potential at t + dt/2
         psi *= self.U_V
         self.t += self.dt
         return WaveFunction3D(self.grid, psi)

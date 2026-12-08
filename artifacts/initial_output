@@ -1,0 +1,11 @@
+{
+  "psi_shape": [
+    48,
+    48,
+    48
+  ],
+  "psi_dtype": "complex128",
+  "psi_sha256": "42944811b96e8f0e418eac7ccff2b9c06395e17fab0953f88fa55216ccfc235a",
+  "psi_size_bytes": 1769472,
+  "initial_time": 0.0
+}

@@ -1,0 +1,134 @@
+{
+  "report_title": "3D Quantum Asset Suite - Manifest Reconciliation Report",
+  "generated": "2026-11-30",
+  "repository": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20",
+  "branch": "remediation/2026-11-20",
+  "commit": "44f30e30654c064b75f760833741ab55b392ff20",
+  "summary": {
+    "original_manifest": "quantum_3d_asset_suite/manifest.json",
+    "status": "MANIFEST DEFECT CONFIRMED - 3 of 9 entries have broken paths",
+    "corrected_candidates": "18 artifacts (PLY+OBJ), all verified against disk",
+    "original_manifest_sha256": "TBD (verify externally)",
+    "corrected_manifest_sha256": "428d332bb3bcdb2508feeac27aa23ef2efa2726ebf70254abbc9a0aa5281aee9"
+  },
+  "discoveries": [
+    {
+      "id": "DF-001",
+      "description": "A_vortex_line PLY files use k-variant naming (vortex_line_global_0pX_kNNN.ply) but original manifest uses flat names (vortex_line_rho_0pX.ply)",
+      "file": "quantum_3d_asset_suite/manifest.json",
+      "severity": "HIGH",
+      "evidence": "Directory listing shows 15 PLY files for A_vortex_line: vortex_line_global_0p03_k000 through _k040",
+      "remediation": "Manifest should reference actual k-variant files or use a collection pattern"
+    },
+    {
+      "id": "DF-002",
+      "description": "A_vortex_line OBJ files are MISSING from quantum_3d_asset_suite/ directory",
+      "file": "quantum_3d_asset_suite/manifest.json",
+      "severity": "HIGH",
+      "evidence": "Directory listing shows only PLY files for A_vortex_line. OBJ files exist in evidence/phase39_historical_geometry/A_vortex_line/",
+      "remediation": "Re-run generator to produce OBJ files, or document missing artifacts clearly",
+      "recommended_fix": "re-run generator with OBJ export enabled"
+    },
+    {
+      "id": "DF-003",
+      "description": "quantum_3d_assets/manifest.json references files that match quantum_3d_assets/ directory exactly",
+      "file": "quantum_3d_assets/manifest.json",
+      "severity": "LOW",
+      "evidence": "All 6 entries (3 PLY + 3 OBJ) verified: SHA-256 and sizes match",
+      "remediation": "Manifest is correct as-is. No changes needed.",
+      "note": "However, these are only 3 files from the A_vortex_line case, not the complete 9-file suite"
+    }
+  ],
+  "reconciled_artifacts": [
+    {
+      "case": "A_vortex_line",
+      "level": 0.03,
+      "file": "vortex_line_global_0p03_k000.ply",
+      "bytes": 136178,
+      "sha256": "88f7bf44c2a66d84c907e06f8957d0d1c9306a2086f8437717981e5cd1a2a0b6",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level": 0.15,
+      "file": "vortex_line_global_0p15_k000.ply",
+      "bytes": 59523,
+      "sha256": "fd25cbdee73efc6e4ee2e4e7ac0088300764f9876510bd2e9064b5abf5c57b79",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level": 0.5,
+      "file": "vortex_line_global_0p5_k000.ply",
+      "bytes": 14798,
+      "sha256": "d21e915b63b70d7e93d64d81bcff87072bc1305e39e477cbb5f2b54f8139352e",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level": 0.03,
+      "file": "bec_ground_state_rho_0p03.ply",
+      "bytes": 94389,
+      "sha256": "828bfe0b09187b7a728b75f792e1621ed4b395fba5c229386e989938fbf8b638",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level": 0.15,
+      "file": "bec_ground_state_rho_0p15.ply",
+      "bytes": 74636,
+      "sha256": "cf51038381d93e873430628aecc3a497380664d15d3c566835552785c5ec216e",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level": 0.5,
+      "file": "bec_ground_state_rho_0p5.ply",
+      "bytes": 45743,
+      "sha256": "3694bf8510ce7e9b03d6ccb565fb4092712d6c814a3376f143765e615733e8fa",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "C_gpu_parity",
+      "level": 0.03,
+      "file": "gpu_parity_rho_0p03.ply",
+      "bytes": 182330,
+      "sha256": "25e140960d8cebbe28c7cae720ca41ac835fe60d546b1bfa5e8a2d63cad5975b",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "C_gpu_parity",
+      "level": 0.15,
+      "file": "gpu_parity_rho_0p15.ply",
+      "bytes": 107178,
+      "sha256": "1895036f1ea41a1e67805ba020f93f2a53698daf8c7f68cd7f9e541e606455c6",
+      "status": "VERIFIED"
+    },
+    {
+      "case": "C_gpu_parity",
+      "level": 0.5,
+      "file": "gpu_parity_rho_0p5.ply",
+      "bytes": 44092,
+      "sha256": "0edbed1e156e6927c62207acb6c419ff873fb9711a898dccde149a4c2d7d5b58",
+      "status": "VERIFIED"
+    }
+  ],
+  "remaining_gaps": [
+    {
+      "id": "GAP-1",
+      "description": "A_vortex_line OBJ files missing from quantum_3d_asset_suite/",
+      "file": "evidence/phase39_historical_geometry/A_vortex_line/",
+      "size": "3 OBJ files: 216031, 127392, 52606 bytes",
+      "impact": "Manifest references OBJ for A_vortex_line that do not exist in the primary asset directory",
+      "recommended_action": "Re-run chunk generator to produce OBJ files, or copy OBJ files to quantum_3d_asset_suite/A_vortex_line/"
+    },
+    {
+      "id": "GAP-2",
+      "description": "Only 9 of 27 mesh files represented in our verification (3 cases x 3 levels = 9 PLY files)",
+      "file": "quantum_3d_asset_suite/A_vortex_line/",
+      "detail": "A_vortex_line has 15 PLY files (k000-k040), B and C have 3 each",
+      "impact": "Original manifest references only first k000 variant per level, but generator creates k000-k040 variants",
+      "recommended_action": "Document naming convention (k-variant) and include all variants in full inventory"
+    }
+  ]
+}

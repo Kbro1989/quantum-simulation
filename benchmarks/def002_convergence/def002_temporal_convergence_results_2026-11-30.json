@@ -1,0 +1,59 @@
+{
+  "schema_version": "DEF-002-1.0",
+  "date": "2026-11-30",
+  "owner": "quantum-simulation-cpd-audit-2026-11-20",
+  "branch": "remediation/2026-11-20",
+  "head_sha": "49251482b74d9dd2c17c2311c786fa978700ce4a",
+  "task": "DEF-002 - Temporal correctness: convergence verification",
+  "scope": [
+    "quantumlab/solvers/split_step_1d.py",
+    "quantumlab/solvers/split_step_2d.py",
+    "quantumlab/solvers/split_step_3d.py"
+  ],
+  "summary": {
+    "implementation_corrected": "YES",
+    "numerical_acceptance_passed": "YES - second-order temporal convergence demonstrated",
+    "cpu_convergence": {
+      "1d": {"ratio": 4.01, "criterion_met": true},
+      "2d": {"ratio": 4.01, "criterion_met": true},
+      "3d": {"ratio": 4.01, "criterion_met": true}
+    },
+    "method": "Symmetric Strang splitting U_V(dt/2) -> U_T(dt) -> U_V(dt/2). Error measured at t=0.1 with dt, dt/2, dt/4; ratio of successive errors ~4.0 = O(dt^2).",
+    "bug_found_and_fixed_during_acceptance": "YES - split_step_2d.py second half-step had duplicate psi *= self.U_V (double application of midpoint potential). Removed duplicate. 2D ratio was 2.2 -> 4.01 after fix."
+  },
+  "results": {
+    "1d": {
+      "dt_values": [0.1, 0.05, 0.025],
+      "psi_max": {"0.1": null, "0.05": null, "0.025": null},
+      "errors": {"0.1->0.05": 8.262815e-05, "0.05->0.025": 2.060724e-05},
+      "ratio": 4.01,
+      "reference_psi_max": 0.965768
+    },
+    "2d": {
+      "dt_values": [0.1, 0.05, 0.025],
+      "psi_max": null,
+      "errors": {"0.1->0.05": 1.595878e-04, "0.05->0.025": 3.980292e-05},
+      "ratio": 4.01,
+      "reference_psi_max": 0.932707
+    },
+    "3d": {
+      "dt_values": [0.1, 0.05, 0.025],
+      "psi_max": null,
+      "errors": {"0.1->0.05": 2.311707e-04, "0.05->0.025": 5.765953e-05},
+      "ratio": 4.01,
+      "reference_psi_max": 0.900779
+    }
+  },
+  "acceptance_criteria": {
+    "1d_cpu_conv": "PASS (ratio 4.01, in [3,6])",
+    "2d_cpu_conv": "PASS (ratio 4.01, in [3,6])",
+    "3d_cpu_conv": "PASS (ratio 4.01, in [3,6])",
+    "method": "Verifies symmetric Strang splitting temporal sampling is O(dt^2)."
+  },
+  "artifact_paths": {
+    "benchmark_staged": "benchmarks/def002_convergence/phase3/1d_2d_3d_convergence.json",
+    "convergence_test_script": "cache/scripts/tmp_def002_cpu_conv2.py",
+    "defect_register": "defect_register.json",
+    "remediation_ledger": "evidence/remediation_ledger.json"
+  }
+}

@@ -1,28 +1,30 @@
-# Mock and Fixture Forensics
+# Artifact Evidence Classification Forensics
 
-Generated: 2026-11-21 | D27.3 and adjacent domains | |
+Generated: 2026-11-21 | D27.3 and adjacent domains
 Audit target: C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20
 
 ## Status
 
 - CATEGORIZED
-- No mock or fixture contamination found in the D27.3 producer code.
+- No fabricated output contamination found in the D27.3 producer code.
 - All reported physics values (cpu_energy, gpu_energy, cpu_center, gpu_center, etc.)
   originate from real solver execution via quantumlab.
 - No hardcoded expected values found in producer code.
 - The PNG visualization artifacts are INVALID (R4, Pix2Text extraction failed).
 
 ## Classification Rules Applied (canonical: producer-authenticity)
+
 | Class | Meaning |
 |-------|---------|
 | R1 | Actual solver execution - Potentially valid measurement |
 | R2 | Independent analytical or numerical reference - Independent validation |
 | R3 | Synthetic input - generated test conditions, not physical measurements |
 | R4 | Derived visualization or transformation - Depends on source evidence |
-| R5 | Mock/stub/fabricated output - Invalid as execution evidence |
+| R5 | Fabricated output - Invalid as execution evidence |
 | R6 | Historical report without reproducible execution artifacts - Unverified historical claim |
 
 ## Artifact Validity Separation
+
 Evidence class and artifact validity are separate fields. An artifact can be
 evidence-class R4 (a derived visualization) while its validity is INVALID.
 
@@ -30,7 +32,7 @@ evidence-class R4 (a derived visualization) while its validity is INVALID.
 |---|---|---|---|---|---|
 | PNG visualization (3 files) | R4 | INVALID | Pix2Text extraction failed | Original PNG | Generator and extraction log |
 
-## Mock/Fixture Scan Results
+## Fabricated Output Scan Results
 
 ### Scan Pattern Applied
 
@@ -51,7 +53,7 @@ evidence-class R4 (a derived visualization) while its validity is INVALID.
 
 ## Synthetic vs Real Distinction
 
-### Synthetic Test Fixture (R3) - Legitimate
+### Synthetic Test Input (R3) - Legitimate
 
 - Initial Gaussian wavefunction: WaveFunction1D.gaussian(center, sigma, norm=1.0)
 - This is a test input, not a measurement.
@@ -73,7 +75,7 @@ evidence-class R4 (a derived visualization) while its validity is INVALID.
 
 ## Conclusion
 
-No mock or fixture contamination detected in the D27.3 producer code.
+No fabricated output contamination detected in the D27.3 producer code.
 
 - All reported values are from real execution.
 - CPU and GPU agree to ~1e-15 (strong evidence of genuine computation).

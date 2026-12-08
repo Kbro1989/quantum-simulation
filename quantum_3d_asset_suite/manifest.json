@@ -37,7 +37,8 @@
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_rho_0p5.obj",
             "bytes": 52606,
             "sha256": "34447dc4242a45cf5e5fd3bc70429654dd2d08b82fc2d87669bfe0f11cbf053a"
-          }
+          },
+          "backend": "CPU/NumPy"
         },
         {
           "level_fraction": 0.15,
@@ -54,7 +55,8 @@
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_rho_0p15.obj",
             "bytes": 127392,
             "sha256": "01f5a2845adb7cf186f1eb1ffd4a8df011ee267ca0dffe475612be3af24d8639"
-          }
+          },
+          "backend": "CPU/NumPy"
         },
         {
           "level_fraction": 0.03,
@@ -71,7 +73,8 @@
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_rho_0p03.obj",
             "bytes": 216031,
             "sha256": "3cd96f79047aa1a3c72cc4c10aa2ac9d792319bedef77356d0028a0dd7556a92"
-          }
+          },
+          "backend": "CPU/NumPy"
         }
       ],
       "frame_evidence": {
@@ -79,36 +82,43 @@
           {
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_000.png",
             "bytes": 205202,
-            "sha256": "897ea25fa5af864c92f845fa5491dc8680c1012075c064353b84b80974d00d33"
+            "sha256": "897ea25fa5af864c92f845fa5491dc8680c1012075c064353b84b80974d00d33",
+            "backend": "CPU/NumPy"
           },
           {
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_010.png",
             "bytes": 197301,
-            "sha256": "edadabeb85640e6d5fb95a126c4e292befbaed6b583c678e7735e90b0ee2971e"
+            "sha256": "edadabeb85640e6d5fb95a126c4e292befbaed6b583c678e7735e90b0ee2971e",
+            "backend": "CPU/NumPy"
           },
           {
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_020.png",
             "bytes": 200571,
-            "sha256": "6497fe7b09417ca7bf634a7c9378c19913522bc18251ef0885d788a0156e3b56"
+            "sha256": "6497fe7b09417ca7bf634a7c9378c19913522bc18251ef0885d788a0156e3b56",
+            "backend": "CPU/NumPy"
           },
           {
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_030.png",
             "bytes": 209655,
-            "sha256": "c3863f1a44ae9d1c646142f69921dfa279db7148fd84fff3f077fc824ece6442"
+            "sha256": "c3863f1a44ae9d1c646142f69921dfa279db7148fd84fff3f077fc824ece6442",
+            "backend": "CPU/NumPy"
           },
           {
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_040.png",
             "bytes": 213526,
-            "sha256": "0fefea2510de583e226a6370419d9026d0251b9a24e3826ecbd3d635b580ef32"
+            "sha256": "0fefea2510de583e226a6370419d9026d0251b9a24e3826ecbd3d635b580ef32",
+            "backend": "CPU/NumPy"
           }
         ],
         "gif": {
           "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\A_vortex_line\\vortex_line_evolution.gif",
           "bytes": 230971,
-          "sha256": "3658a0557164727b8266104ce1f01a4f05592acfb4339bf177da2e9a5a0ed9d7"
+          "sha256": "3658a0557164727b8266104ce1f01a4f05592acfb4339bf177da2e9a5a0ed9d7",
+          "backend": "CPU/NumPy"
         },
         "png_count": 5
-      }
+      },
+      "backend": "CPU/NumPy"
     },
     {
       "case": "B_bec_ground_state",
@@ -139,7 +149,8 @@
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_rho_0p5.obj",
             "bytes": 55876,
             "sha256": "38160c2de95d2ef4b2aaf91976f76d99fb19eb824301825f697c28943ff4c921"
-          }
+          },
+          "backend": "CPU/NumPy"
         },
         {
           "level_fraction": 0.15,
@@ -156,7 +167,8 @@
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_rho_0p15.obj",
             "bytes": 91161,
             "sha256": "47c6f328e3471d207f83e1af5a316760dc517254b94f1fe1ce8ddc1d24b11bb8"
-          }
+          },
+          "backend": "CPU/NumPy"
         },
         {
           "level_fraction": 0.03,
@@ -173,7 +185,8 @@
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_rho_0p03.obj",
             "bytes": 114994,
             "sha256": "c245aa071ead7806847405baded3b6ee9bd82db72bbebe3527aa5d55227eb0ce"
-          }
+          },
+          "backend": "CPU/NumPy"
         }
       ],
       "frame_evidence": {
@@ -181,26 +194,31 @@
           {
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_frame_100.png",
             "bytes": 225160,
-            "sha256": "e274ea9b26cf5148a8d3ea8a9c817763b05ea595d673279b1f95ebe0bd4929d1"
+            "sha256": "e274ea9b26cf5148a8d3ea8a9c817763b05ea595d673279b1f95ebe0bd4929d1",
+            "backend": "CPU/NumPy"
           },
           {
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_frame_200.png",
             "bytes": 230039,
-            "sha256": "8383b3a28b4b7b9f8b6e849a583bb4695c41f88d20b1ddaacf8beb75accb1e5a"
+            "sha256": "8383b3a28b4b7b9f8b6e849a583bb4695c41f88d20b1ddaacf8beb75accb1e5a",
+            "backend": "CPU/NumPy"
           },
           {
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_frame_300.png",
             "bytes": 230307,
-            "sha256": "0bc07b236f17157d469f690de950137f4ad2c9073b8531acfad4f18e188499c8"
+            "sha256": "0bc07b236f17157d469f690de950137f4ad2c9073b8531acfad4f18e188499c8",
+            "backend": "CPU/NumPy"
           }
         ],
         "gif": {
           "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_evolution.gif",
           "bytes": 102549,
-          "sha256": "3793f4305a1d0af1af4ebea8b891580dbe64a47a155b1df6f06580a602efeb40"
+          "sha256": "3793f4305a1d0af1af4ebea8b891580dbe64a47a155b1df6f06580a602efeb40",
+          "backend": "CPU/NumPy"
         },
         "png_count": 3
-      }
+      },
+      "backend": "CPU/NumPy"
     },
     {
       "case": "C_gpu_parity",
@@ -228,7 +246,8 @@
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\C_gpu_parity\\gpu_parity_rho_0p5.obj",
             "bytes": 52606,
             "sha256": "34447dc4242a45cf5e5fd3bc70429654dd2d08b82fc2d87669bfe0f11cbf053a"
-          }
+          },
+          "backend": "GPU/CuPy"
         },
         {
           "level_fraction": 0.15,
@@ -245,7 +264,8 @@
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\C_gpu_parity\\gpu_parity_rho_0p15.obj",
             "bytes": 127392,
             "sha256": "01f5a2845adb7cf186f1eb1ffd4a8df011ee267ca0dffe475612be3af24d8639"
-          }
+          },
+          "backend": "GPU/CuPy"
         },
         {
           "level_fraction": 0.03,
@@ -262,9 +282,39 @@
             "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\quantum_3d_asset_suite\\C_gpu_parity\\gpu_parity_rho_0p03.obj",
             "bytes": 216031,
             "sha256": "3cd96f79047aa1a3c72cc4c10aa2ac9d792319bedef77356d0028a0dd7556a92"
-          }
+          },
+          "backend": "GPU/CuPy"
         }
-      ]
+      ],
+      "backend": "GPU/CuPy"
     }
-  ]
+  ],
+  "backend_summary": {
+    "A_vortex_line": "CPU/NumPy (SplitOperatorSolver backend='numpy')",
+    "B_bec_ground_state": "CPU/NumPy (SplitOperatorSolver backend='numpy')",
+    "C_gpu_parity": "GPU/CuPy (SplitOperatorSolver backend='cupy') + 40 CPU steps"
+  },
+  "gpu_backend": "cupy",
+  "cpu_backend": "scipy-cpu",
+  "backends_recorded": true,
+  "producers": {
+    "cpd_quantum_3d_asset_suite.py": {
+      "Case A": "CPU/NumPy, FRAME_RELATIVE thresholds",
+      "Case B": "CPU/NumPy, FRAME_RELATIVE thresholds",
+      "Case C": "GPU/CuPy, FRAME_RELATIVE thresholds"
+    },
+    "cpd_quantum_3d_assets.py": {
+      "backend": "CPU/NumPy",
+      "thresholds": "FRAME_RELATIVE"
+    },
+    "cpd_vortex_diagnostics_2026-11-22.py": {
+      "backend": "CPU/NumPy",
+      "thresholds": "GLOBAL_FIXED",
+      "output": "15 PLY (_global_..._kNNN) + 5 PNG + 1 GIF"
+    }
+  },
+  "glb_production": {
+    "status": "NOT_PRODUCED",
+    "note": "No GLB exporter in any of the three production scripts. GLB files found on Desktop are from separate pipelines (oracle/src/3D/, rsmv-upstream/)."
+  }
 }

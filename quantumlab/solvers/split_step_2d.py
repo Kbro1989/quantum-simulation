@@ -44,14 +44,14 @@ class SplitStep2DSolver(Solver):
 
     def step(self, wavefunction: WaveFunction2D) -> WaveFunction2D:
         psi = wavefunction.psi.copy()
-        # First half-step: U_V(t)
+        # First half-step: U_V(t + dt/2) — potential evaluated at midpoint
+        self._update_operators(self.t + self.dt / 2.0)
         psi *= self.U_V
         # Full step in momentum space
         psi_k = fft2(psi)
         psi_k *= self.U_T
         psi = ifft2(psi_k)
-        # Second half-step: U_V(t + dt)
-        self._update_operators(self.t)
+        # Second half-step: potential at t + dt/2
         psi *= self.U_V
         self.t += self.dt
         return WaveFunction2D(self.grid, psi)

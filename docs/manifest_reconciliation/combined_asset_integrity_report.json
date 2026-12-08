@@ -1,0 +1,118 @@
+{
+  "report_title": "3D Quantum Asset Suite - Asset Integrity Audit Report",
+  "generated": "2026-11-30",
+  "repository": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20",
+  "branch": "remediation/2026-11-20",
+  "commit": "44f30e30654c064b75f760833741ab55b392ff20",
+  "mode": "READ-ONLY - no modifications performed",
+  "phases_completed": [
+    "Phase 1: Manifest Reconciliation (18/18 artifacts verified)",
+    "Phase 2: Mesh Topology Validation (19/21 valid, 2 with component issues)"
+  ],
+  "manifest_discoveries": [
+    {
+      "id": "DF-001",
+      "description": "A_vortex_line PLY files use k-variant naming (vortex_line_global_0pX_kNNN.ply) but original manifest uses flat names (vortex_line_rho_0pX.ply)",
+      "file": "quantum_3d_asset_suite/manifest.json",
+      "severity": "HIGH",
+      "evidence": "Directory listing shows 15 PLY files for A_vortex_line: vortex_line_global_0p03_k000 through _k040",
+      "remediation": "Manifest should reference actual k-variant files or use a collection pattern"
+    },
+    {
+      "id": "DF-002",
+      "description": "A_vortex_line OBJ files are MISSING from quantum_3d_asset_suite/ directory",
+      "file": "quantum_3d_asset_suite/manifest.json",
+      "severity": "HIGH",
+      "evidence": "Directory listing shows only PLY files for A_vortex_line. OBJ files exist in evidence/phase39_historical_geometry/A_vortex_line/",
+      "remediation": "Re-run generator to produce OBJ files, or document missing artifacts clearly",
+      "recommended_fix": "re-run generator with OBJ export enabled"
+    },
+    {
+      "id": "DF-003",
+      "description": "quantum_3d_assets/manifest.json references files that match quantum_3d_assets/ directory exactly",
+      "file": "quantum_3d_assets/manifest.json",
+      "severity": "LOW",
+      "evidence": "All 6 entries (3 PLY + 3 OBJ) verified: SHA-256 and sizes match",
+      "remediation": "Manifest is correct as-is. No changes needed.",
+      "note": "However, these are only 3 files from the A_vortex_line case, not the complete 9-file suite"
+    }
+  ],
+  "manifest_summary": {
+    "original_manifest": "quantum_3d_asset_suite/manifest.json",
+    "status": "MANIFEST DEFECT CONFIRMED - 3 of 9 entries have broken paths",
+    "corrected_candidates": "18 artifacts (PLY+OBJ), all verified against disk",
+    "original_manifest_sha256": "TBD (verify externally)",
+    "corrected_manifest_sha256": "428d332bb3bcdb2508feeac27aa23ef2efa2726ebf70254abbc9a0aa5281aee9"
+  },
+  "topology_summary": {
+    "total_files": 21,
+    "valid": 19,
+    "invalid": 2,
+    "invalid_files": [
+      "quantum_3d_asset_suite/A_vortex_line/vortex_line_global_0p15_k040.ply",
+      "quantum_3d_asset_suite/A_vortex_line/vortex_line_global_0p5_k010.ply"
+    ],
+    "issues": {
+      "quantum_3d_asset_suite/A_vortex_line/vortex_line_global_0p15_k040.ply": {
+        "n_connected_components": 4,
+        "description": "Mesh has 4 disconnected pieces - likely missing geometry at this threshold or split mesh"
+      },
+      "quantum_3d_asset_suite/A_vortex_line/vortex_line_global_0p5_k010.ply": {
+        "n_connected_components": 2,
+        "description": "Mesh has 2 disconnected pieces - likely missing geometry at this threshold or split mesh"
+      }
+    }
+  },
+  "combined_findings": [
+    {
+      "id": "CF-001",
+      "category": "manifest reconciliation",
+      "title": "A_vortex_line OBJ files missing from primary directory",
+      "severity": "HIGH",
+      "evidence": "quantum_3d_asset_suite/A_vortex_line/ contains 15 PLY files (k000-k040) but no OBJ files. OBJ files exist in evidence/phase39_historical_geometry/A_vortex_line/",
+      "verification": "Confirmed by directory listing"
+    },
+    {
+      "id": "CF-002",
+      "category": "manifest path defects",
+      "title": "Original manifest references wrong file naming convention",
+      "severity": "MEDIUM",
+      "evidence": "Original manifest uses flat names (vortex_line_rho_0pX.ply) but actual files use k-variant naming (vortex_line_global_0pX_kNNN.ply)",
+      "verification": "Directory listing + original manifest analysis"
+    },
+    {
+      "id": "CF-003",
+      "category": "mesh topology",
+      "title": "2 meshes have disconnected components",
+      "severity": "MEDIUM",
+      "evidence": "vortex_line_global_0p15_k040.ply (4 components), vortex_line_global_0p5_k010.ply (2 components)",
+      "verification": "Connectivity analysis"
+    },
+    {
+      "id": "CF-004",
+      "category": "mesh topology",
+      "title": "Other 19 meshes pass all basic topology checks",
+      "severity": "PASS",
+      "evidence": "No degenerate faces, no duplicate vertices, all face indices valid, all triangles",
+      "verification": "PLY header parsing + topology validation"
+    },
+    {
+      "id": "CF-005",
+      "category": "missing validation",
+      "title": "Non-manifold edge detection not implemented",
+      "severity": "LOW",
+      "evidence": "Pipeline only checks connected components, not non-manifold edges",
+      "verification": "Gap identified in validation methodology"
+    }
+  ],
+  "recommended_next_steps": [
+    "1. Re-run mesh generator to produce OBJ files for A_vortex_line",
+    "2. Investigate why 2 meshes have disconnected components at specific thresholds",
+    "3. Add non-manifold edge detection to validation pipeline",
+    "4. Verify OBJ color-to-phase mapping against known phase fields",
+    "5. Run numerical convergence tests (dt, dt/2, dt/4)"
+  ],
+  "audit_date": "2026-11-30",
+  "evidence_directory": "docs/manifest_reconciliation/manifest_reconciliation_report.json",
+  "topology_directory": "docs/topology_validation/mesh_topology_validation_report.json"
+}

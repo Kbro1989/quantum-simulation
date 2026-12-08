@@ -1,0 +1,131 @@
+{
+  "manifest_version": "1.0",
+  "audit_date": "2026-12-08",
+  "description": "Registry of CUDA components with version, source, and availability per environment",
+  "components": {
+    "nvidia_driver": {
+      "name": "NVIDIA Driver",
+      "purpose": "Hardware communication",
+      "version": "597.06",
+      "source": "System (not pip-managed)",
+      "available_in": [
+        "all"
+      ]
+    },
+    "cuda_runtime_cudart": {
+      "name": "CUDA Runtime (cudart)",
+      "purpose": "Runtime API and device management",
+      "versions": {
+        "cu12": "12.9.79 (nvidia-cuda-runtime-cu12)",
+        "cu13": "13.5.37 (nvidia-cuda-runtime)"
+      },
+      "source": "Python wheels / system",
+      "available_in": [
+        ".venv_p3_cu12_runtime",
+        "system_windowsapps_3.11"
+      ]
+    },
+    "cudart_headers": {
+      "name": "CUDA Runtime Headers",
+      "purpose": "Compilation and JIT interface declarations",
+      "source": "Python wheels (nvidia-cuda-runtime) or system toolkit",
+      "available_in": [
+        ".venv_p3_cu12_runtime",
+        "system_windowsapps_3.11"
+      ]
+    },
+    "nvrtc": {
+      "name": "NVRTC",
+      "purpose": "Runtime CUDA kernel compilation",
+      "versions": {
+        "cu12": "12.9.86 (nvidia-cuda-nvrtc-cu12)",
+        "cu13": "13.5.37 (nvidia-cuda-nvrtc)"
+      },
+      "source": "Python wheels / system",
+      "available_in": [
+        ".venv_p3_cu12_runtime",
+        "system_windowsapps_3.11"
+      ]
+    },
+    "cufft": {
+      "name": "cuFFT",
+      "purpose": "GPU FFT operations",
+      "versions": {
+        "cu12": "11.4.1.4 (nvidia-cufft-cu12)",
+        "cu13": "12.5.0.14 (nvidia-cufft)"
+      },
+      "source": "Python wheels / system",
+      "available_in": [
+        ".venv_p3_cu12_runtime",
+        "system_windowsapps_3.11"
+      ]
+    },
+    "curand": {
+      "name": "cuRAND",
+      "purpose": "GPU random-number generation",
+      "versions": {
+        "cu12": "MISSING in .venv_p3_cu12_runtime",
+        "cu13": "Not explicitly installed in system 3.11"
+      },
+      "source": "Python wheels",
+      "available_in": []
+    },
+    "nvcc": {
+      "name": "NVCC",
+      "purpose": "CUDA C/C++ compiler (development requirement)",
+      "version": "13.5 (system toolkit)",
+      "source": "System toolkit only",
+      "available_in": [
+        "system_toolkit"
+      ],
+      "on_path": false,
+      "note": "NOT on PATH. Only available via system toolkit path. Compilation requirement only."
+    },
+    "nvjitlink": {
+      "name": "nvJitLink",
+      "purpose": "Runtime linking of CUDA device code",
+      "versions": {
+        "cu12": "12.9.86 (nvidia-nvjitlink-cu12)",
+        "cu13": "13.5.37 (nvidia-nvjitlink)"
+      },
+      "source": "Python wheels / system",
+      "available_in": [
+        ".venv_p3_cu12_runtime",
+        "system_windowsapps_3.11"
+      ]
+    },
+    "cuda_pathfinder": {
+      "name": "cuda.pathfinder",
+      "purpose": "Header and library discovery",
+      "version": "1.9.1",
+      "source": "pip (all environments)",
+      "available_in": [
+        ".venv_p3_cu12_runtime",
+        ".venv_p3_audit",
+        "system_windowsapps_3.11"
+      ]
+    },
+    "cupy": {
+      "name": "CuPy",
+      "purpose": "NumPy-compatible GPU array library",
+      "versions": {
+        "cu12": "14.2.0 (cupy-cuda12x)",
+        "cu13": "14.2.0 (cupy-cuda13x)"
+      },
+      "source": "pip",
+      "available_in": [
+        ".venv_p3_cu12_runtime",
+        ".venv_p3_audit",
+        "system_windowsapps_3.11"
+      ]
+    }
+  },
+  "missing_components": [
+    {
+      "component": "nvidia-curand-cu12",
+      "needed_for": "cuRAND (GPU random number generation)",
+      "found_in": [],
+      "impact": "QuantumLab qualification does not require cuRAND. Only needed if random number generation on GPU is required."
+    }
+  ]
+}

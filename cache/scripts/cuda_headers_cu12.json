@@ -1,0 +1,19 @@
+{
+  "nvidia-cuda-runtime-cu12": {
+    "version": "12.9.79",
+    "location": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages"
+  },
+  "nvidia-cuda-nvrtc-cu12": {
+    "version": "12.9.86",
+    "location": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages"
+  },
+  "nvidia-cufft-cu12": {
+    "version": "11.4.1.4",
+    "location": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages"
+  },
+  "nvidia-nvjitlink-cu12": {
+    "version": "12.9.86",
+    "location": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Lib\\site-packages"
+  },
+  "cuda_toolkit_found": null
+}

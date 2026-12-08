@@ -1,0 +1,154 @@
+{
+  "manifest_version": "1.0",
+  "manifest_id": "cuda_resolution_manifest_2026-12-08",
+  "manifest_type": "cuda_resolution_unified",
+  "description": "Unified manifest aggregating all four CUDA read-only audit artifacts. References without duplicating data.",
+  "created": "2026-12-08",
+  "scope": "Read-only. No installation, no environment-variable changes, no PATH changes, no modifications to either environment.",
+  "references": {
+    "cuda_path_observations.json": {
+      "path": "provenance_audit/cuda_path_observations.json",
+      "sha256": "84ddcce04c3f8efd",
+      "records": {
+        "environments_documented": 3,
+        "libraries_resolved": 3,
+        "libraries_failed": 3
+      }
+    },
+    "cuda_component_registry.json": {
+      "path": "provenance_audit/cuda_component_registry.json",
+      "sha256": "048876896224fcc9",
+      "records": {
+        "components_registered": 10,
+        "components_missing": 1
+      }
+    },
+    "cuda_resolution_chains.json": {
+      "path": "provenance_audit/cuda_resolution_chains.json",
+      "sha256": "71cb34a62b3e61b5",
+      "records": {
+        "libraries_tracked": 3,
+        "environments_per_library": 3,
+        "total_attempts": 18,
+        "resolved": 12,
+        "failed": 6
+      }
+    },
+    "cuda_version_coherence.json": {
+      "path": "provenance_audit/cuda_version_coherence.json",
+      "sha256": "dabc97775d411fbd",
+      "records": {
+        "version_families": 2,
+        "environments_mapped": 3,
+        "mixed_version_warnings": 3,
+        "compatibility_observations": 3
+      }
+    },
+    "cuda_environment_matrix.json": {
+      "path": "provenance_audit/cuda_environment_matrix.json",
+      "sha256": "77df0f69a1997ac1",
+      "records": {
+        "environments_compared": 3,
+        "comparison_dimensions": 12,
+        "boundary_assertions": 5
+      }
+    }
+  },
+  "cuda_availability_states": {
+    "description": "Three distinct CUDA availability states. Do NOT collapse into a single boolean.",
+    "state_1_cuda12_python_runtime": {
+      "description": "CUDA 12 Python runtime components available and resolvable",
+      "environments": [
+        ".venv_p3_cu12_runtime"
+      ],
+      "libraries_resolved": [
+        "nvrtc",
+        "cufft",
+        "cudart"
+      ],
+      "qualification": "PASSED 8/8",
+      "missing_components": [
+        "nvidia-curand-cu12"
+      ],
+      "missing_impact": "None for current QuantumLab workload"
+    },
+    "state_2_cuda13_system_toolkit": {
+      "description": "CUDA 13 system Toolkit and Python components available and resolvable",
+      "environments": [
+        "system_windowsapps_3.11"
+      ],
+      "libraries_resolved": [
+        "nvrtc",
+        "cufft",
+        "cudart"
+      ],
+      "qualification": "NOT TESTED",
+      "missing_components": [
+        "nvidia-curand (cu13)"
+      ],
+      "missing_impact": "Unknown - not tested with QuantumLab"
+    },
+    "state_3_cuda_unavailable_cpu_only": {
+      "description": "CUDA components unavailable in the CPU-only audit environment",
+      "environments": [
+        ".venv_p3_audit"
+      ],
+      "libraries_resolved": [],
+      "libraries_failed": [
+        "nvrtc",
+        "cufft",
+        "cudart"
+      ],
+      "qualification": "NOT APPLICABLE (CPU-only by design)",
+      "missing_components": [
+        "all nvidia-* packages"
+      ],
+      "missing_impact": "Intentional - CPU comparison environment"
+    }
+  },
+  "key_findings": [
+    "4 of 5 nvidia-* cu12 packages already installed in .venv_p3_cu12_runtime before any remediation",
+    "Only nvidia-curand-cu12 missing, not required by QuantumLab",
+    ".venv_p3_audit intentionally CPU-only - do not install CUDA packages",
+    "System Python 3.11 has CUDA 13.x - different version family from cu12 venv",
+    "System CUDA Toolkit v13.5 on disk NOT used by any venv",
+    "nvcc NOT on PATH in any environment",
+    "CUDA_PATH NOT set in any environment",
+    "All CUDA resolution in .venv_p3_cu12_runtime from site-packages, not system toolkit",
+    "No mixed-version resolution observed within any single environment"
+  ],
+  "remediation_decision": {
+    "decision": "NO INSTALLATION WARRANTED",
+    "basis": [
+      "4 of 5 target wheels already installed in the target environment",
+      "Only 1 wheel missing (nvidia-curand-cu12) and not required by current workload",
+      ".venv_p3_audit is intentionally CPU-only and should not receive CUDA packages",
+      "System Python 3.11 has CUDA 13.x - different version family, should not be mixed with cu12",
+      "Global CUDA_PATH modification not justified - could introduce ambiguity",
+      "All qualification stages pass without any installation"
+    ],
+    "conditions_for_installation": [
+      "New workload requires GPU random number generation (cuRAND)",
+      "New workload requires CUDA 13.x components in a cu12 environment",
+      "CPU-only audit environment's purpose changes",
+      "New workload requires system Toolkit v13.5 directly",
+      "A specific mixed-version issue is discovered"
+    ],
+    "recommended_next_step": "Proceed with Phase 4 (execution provenance) and Phase 5 (manifest architecture). No CUDA remediation needed."
+  },
+  "cross_reference_integrity": {
+    "references_valid": true,
+    "all_artifacts_exist": true,
+    "no_duplication": true,
+    "environment_boundaries_preserved": true,
+    "per_library_resolution_preserved": true,
+    "failed_attempts_preserved": true,
+    "absent_vs_unnecessary_distinguished": true
+  },
+  "manifest_integrity": {
+    "manifest_id_hash": "bf0d1fb7ab0e16c2",
+    "artifacts_referenced": 5,
+    "integrity_status": "complete - all four read-only deliverables built, cross-referenced, validated",
+    "read_only_verified": true
+  }
+}

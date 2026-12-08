@@ -1,0 +1,341 @@
+{
+  "manifest_version": "1.0",
+  "object_id": "npc_32237_bee_marley",
+  "object_type": "npc_record",
+  "description": "Compact declaration of NPC 32237 (Bee Marley) from RuneScape cache. Demonstrates compact object with resolved references, structured unknowns, and preserved ordered arrays.",
+  "source": "RuneScape cache - NPC major",
+  "created": "2026-12-08",
+  "fields": [
+    {
+      "field_id": "name",
+      "type_expected": "string",
+      "type_observed": "string",
+      "value_observed": "Bee Marley",
+      "reader": "NPC renderer / UI",
+      "consumer": "Display layer",
+      "resolution": "direct",
+      "classification": "observed",
+      "evidence": "name field",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "animation_group",
+      "type_expected": "string (animation group ID)",
+      "type_observed": "string",
+      "value_observed": "bas_4822",
+      "reader": "Animation system (unknown - not in this source scope)",
+      "consumer": "Animation engine \u2192 model rendering",
+      "resolution": "resolved_reference \u2192 BUMBLEBEE_PET",
+      "classification": "resolved_reference",
+      "evidence": "Cross-reference to animation definitions",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "models",
+      "type_expected": "list of model IDs",
+      "type_observed": "list (1 entry)",
+      "value_observed": [
+        "model_137067 (INSECT_FLYING_BUMBLEBEE)"
+      ],
+      "reader": "3D model renderer (unknown)",
+      "consumer": "3D rendering pipeline",
+      "resolution": "resolved_reference \u2192 INSECT_FLYING_BUMBLEBEE",
+      "classification": "resolved_reference",
+      "evidence": "Cross-reference to model table",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "headModels",
+      "type_expected": "list of model IDs",
+      "type_observed": "list (1 entry)",
+      "value_observed": [
+        "model_137068 (INSECT_FLYING_BUMBLEBEE_CHAT)"
+      ],
+      "reader": "3D model renderer / chat rendering",
+      "consumer": "3D rendering / chat bubble",
+      "resolution": "resolved_reference \u2192 INSECT_FLYING_BUMBLEBEE_CHAT",
+      "classification": "resolved_reference",
+      "evidence": "Cross-reference to model table",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "action_cursors_0",
+      "type_expected": "list of cursor IDs",
+      "type_observed": "list (1 entry)",
+      "value_observed": [
+        "cursor_44 (CURSOR_TALKTO)"
+      ],
+      "reader": "UI action cursor system",
+      "consumer": "UI interaction layer",
+      "resolution": "resolved_reference \u2192 CURSOR_TALKTO",
+      "classification": "resolved_reference",
+      "evidence": "Cross-reference to cursor table",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "ambient_sound",
+      "type_expected": "object with 4 sound slots + optional unk45",
+      "type_observed": "object with unk1-unk4 (all same) + unk45=7",
+      "value_observed": {
+        "unk1": "sound_57940 (EASTER25_BEEKEEPING_WASP_WINGS_01)",
+        "unk2": "sound_57940 (EASTER25_BEEKEEPING_WASP_WINGS_01)",
+        "unk3": "sound_57940 (EASTER25_BEEKEEPING_WASP_WINGS_01)",
+        "unk4": "sound_57940 (EASTER25_BEEKEEPING_WASP_WINGS_01)",
+        "unk45": 7
+      },
+      "reader": "Audio system (unknown)",
+      "consumer": "Audio playback / positional audio",
+      "resolution": "resolved_reference \u2192 sound_57940 (all 4 slots). Preserved as 4-slot structure.",
+      "classification": "resolved_reference",
+      "evidence": "4-slot ambient_sound object",
+      "preservation_status": "preserved",
+      "note": "4 slots all same sound. May represent different playback channels. Hypothesis, not established."
+    },
+    {
+      "field_id": "actions_0",
+      "type_expected": "string (action name)",
+      "type_observed": "string",
+      "value_observed": "Talk to",
+      "reader": "Interaction / UI system",
+      "consumer": "Player interaction layer",
+      "resolution": "direct",
+      "classification": "observed",
+      "evidence": "actions_0 field",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "combat",
+      "type_expected": "int (combat flags)",
+      "type_observed": "int (0)",
+      "value_observed": 0,
+      "reader": "Combat system",
+      "consumer": "Combat / NPC behavior",
+      "resolution": "direct",
+      "classification": "observed",
+      "evidence": "combat field",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "movementCapabilities",
+      "type_expected": "int (movement flags)",
+      "type_observed": "int (3)",
+      "value_observed": 3,
+      "reader": "Movement / navigation system",
+      "consumer": "NPC movement logic",
+      "resolution": "direct",
+      "classification": "observed",
+      "evidence": "movementCapabilities field",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "scaleXZ",
+      "type_expected": "int (scale)",
+      "type_observed": "int (200)",
+      "value_observed": 200,
+      "reader": "3D model scaling",
+      "consumer": "Model rendering",
+      "resolution": "direct",
+      "classification": "observed",
+      "evidence": "scaleXZ field",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "scaleY",
+      "type_expected": "int (scale)",
+      "type_observed": "int (200)",
+      "value_observed": 200,
+      "reader": "3D model scaling",
+      "consumer": "Model rendering",
+      "resolution": "direct",
+      "classification": "observed",
+      "evidence": "scaleY field",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "unknown_1A",
+      "type_expected": null,
+      "type_observed": "int (5)",
+      "value_observed": 5,
+      "reader": null,
+      "consumer": null,
+      "resolution": "unresolved_semantics",
+      "classification": "unresolved_semantics",
+      "evidence": "unknown_1A field",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "unknown_8C",
+      "type_expected": null,
+      "type_observed": "int (30)",
+      "value_observed": 30,
+      "reader": null,
+      "consumer": null,
+      "resolution": "unresolved_semantics",
+      "classification": "unresolved_semantics",
+      "evidence": "unknown_8C field",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "unknown_B3",
+      "type_expected": null,
+      "type_observed": "list[int] (6 elements)",
+      "value_observed": [
+        16234,
+        15334,
+        16234,
+        -16234,
+        15634,
+        -16234
+      ],
+      "reader": null,
+      "consumer": null,
+      "resolution": "unresolved_semantics - ordered 6-element structure",
+      "classification": "unresolved_semantics",
+      "evidence": "unknown_B3 field (6 values in order)",
+      "preservation_status": "preserved",
+      "note": "Do NOT normalize to set. Do NOT assume coordinates. Order preserved."
+    },
+    {
+      "field_id": "unknown_A4",
+      "type_expected": null,
+      "type_observed": "list[int] (2 elements)",
+      "value_observed": [
+        265,
+        285
+      ],
+      "reader": null,
+      "consumer": null,
+      "resolution": "unresolved_semantics - ordered 2-element structure",
+      "classification": "unresolved_semantics",
+      "evidence": "unknown_A4 field (2 values in order)",
+      "preservation_status": "preserved"
+    },
+    {
+      "field_id": "unk45",
+      "type_expected": null,
+      "type_observed": "int (7)",
+      "value_observed": 7,
+      "reader": null,
+      "consumer": null,
+      "resolution": "unresolved_semantics",
+      "classification": "unresolved_semantics",
+      "evidence": "unk45 field (appears in both top-level and ambient_sound)",
+      "preservation_status": "preserved",
+      "note": "Appears twice. May be related but not necessarily."
+    }
+  ],
+  "resource_references": {
+    "animation_group": {
+      "field": "animation_group",
+      "raw_value": "bas_4822",
+      "resolved_value": "BUMBLEBEE_PET",
+      "target_type": "animation_group",
+      "resolution_status": "resolved"
+    },
+    "models": {
+      "field": "models",
+      "raw_value": "model_137067",
+      "resolved_value": "INSECT_FLYING_BUMBLEBEE",
+      "target_type": "model",
+      "resolution_status": "resolved"
+    },
+    "headModels": {
+      "field": "headModels",
+      "raw_value": "model_137068",
+      "resolved_value": "INSECT_FLYING_BUMBLEBEE_CHAT",
+      "target_type": "model",
+      "resolution_status": "resolved"
+    },
+    "action_cursors_0": {
+      "field": "action_cursors_0",
+      "raw_value": "cursor_44",
+      "resolved_value": "CURSOR_TALKTO",
+      "target_type": "cursor",
+      "resolution_status": "resolved"
+    },
+    "ambient_sound": {
+      "field": "ambient_sound.unk1-unk4",
+      "raw_value": "sound_57940",
+      "resolved_value": "EASTER25_BEEKEEPING_WASP_WINGS_01",
+      "target_type": "sound",
+      "resolution_status": "resolved",
+      "slot_count": 4
+    }
+  },
+  "unknown_fields": [
+    {
+      "field_id": "unknown_1A",
+      "type_expected": null,
+      "type_observed": "int",
+      "value_observed": 5,
+      "reader": null,
+      "consumer": null,
+      "interpretation": "unknown - value known, meaning not established",
+      "preservation_status": "preserved",
+      "verification": "unverified"
+    },
+    {
+      "field_id": "unknown_8C",
+      "type_expected": null,
+      "type_observed": "int",
+      "value_observed": 30,
+      "reader": null,
+      "consumer": null,
+      "interpretation": "unknown - value known, meaning not established",
+      "preservation_status": "preserved",
+      "verification": "unverified"
+    },
+    {
+      "field_id": "unknown_B3",
+      "type_expected": null,
+      "type_observed": "list[int]",
+      "value_observed": [
+        16234,
+        15334,
+        16234,
+        -16234,
+        15634,
+        -16234
+      ],
+      "reader": null,
+      "consumer": null,
+      "interpretation": "unknown - ordered 6-element structure preserved",
+      "preservation_status": "preserved",
+      "verification": "unverified"
+    },
+    {
+      "field_id": "unknown_A4",
+      "type_expected": null,
+      "type_observed": "list[int]",
+      "value_observed": [
+        265,
+        285
+      ],
+      "reader": null,
+      "consumer": null,
+      "interpretation": "unknown - ordered 2-element structure preserved",
+      "preservation_status": "preserved",
+      "verification": "unverified"
+    },
+    {
+      "field_id": "unk45",
+      "type_expected": null,
+      "type_observed": "int",
+      "value_observed": 7,
+      "reader": null,
+      "consumer": null,
+      "interpretation": "unknown - appears in both top-level and ambient_sound",
+      "preservation_status": "preserved",
+      "verification": "unverified"
+    }
+  ],
+  "classification_summary": {
+    "total_fields": 18,
+    "observed": 8,
+    "resolved_reference": 5,
+    "unresolved_semantics": 5,
+    "no_consumer_found_in_scope": 0,
+    "note": "This NPC record is a compact declaration in a larger runtime system. Fields connect to animation, model, cursor, audio, combat, movement, and scaling systems."
+  },
+  "key_insight": "The four ambient_sound slots all reference the same sound (sound_57940). They are preserved as 4 distinct slots - not normalized to 1. This mirrors the variable audit: multiple consumers of the same value are preserved, not collapsed. Similarly, unknown_B3 is an ordered 6-element array, not a set. Order and multiplicity carry meaning."
+}

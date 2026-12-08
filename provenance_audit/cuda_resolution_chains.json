@@ -1,0 +1,201 @@
+{
+  "manifest_version": "1.0",
+  "audit_date": "2026-12-08",
+  "description": "Per-library CUDA resolution chains. Search order, resolved path, source, environment, failure state. Preserves failed attempts and per-library independence.",
+  "integrity_rules": [
+    "R1: Preserve environment boundaries",
+    "R2: Preserve per-library resolution",
+    "R3: Preserve failed resolution attempts with actual errors",
+    "R4: Distinguish absent from unnecessary",
+    "R5: Read-only - no installation or environment modification"
+  ],
+  "libraries": {
+    "nvrtc": {
+      "header_search_order": [
+        "NVIDIA Python wheels/site-packages",
+        "Conda env",
+        "Product-specific env vars",
+        "CUDA_PATH/CUDA_HOME",
+        "Toolkit root/system paths"
+      ],
+      "library_search_order": [
+        "Already-loaded",
+        "NVIDIA Python wheels",
+        "Conda env",
+        "OS loader",
+        "Library-specific roots + CUDA_PATH/CUDA_HOME",
+        "Configured Windows dirs"
+      ],
+      "environments": {
+        ".venv_p3_cu12_runtime": {
+          "header": {
+            "resolved": true,
+            "path": ".venv_p3_cu12_runtime\\Lib\\site-packages\\nvidia\\cuda_nvrtc\\include",
+            "via": "site-packages (nvidia-cuda-nvrtc-cu12 12.9.86)",
+            "failure": null
+          },
+          "library": {
+            "resolved": true,
+            "path": ".venv_p3_cu12_runtime\\Lib\\site-packages\\nvidia\\cuda_nvrtc\\bin\\nvrtc64_120_0.dll",
+            "via": "site-packages (nvidia-cuda-nvrtc-cu12 12.9.86)",
+            "failure": null
+          }
+        },
+        ".venv_p3_audit": {
+          "header": {
+            "resolved": false,
+            "path": null,
+            "via": null,
+            "failure": "No nvidia-cuda-nvrtc package. CPU-only by design."
+          },
+          "library": {
+            "resolved": false,
+            "path": null,
+            "via": null,
+            "failure": "Failure finding 'known nvrtc DLL': No such file."
+          }
+        },
+        "system_windowsapps_3.11": {
+          "header": {
+            "resolved": true,
+            "path": "...\\site-packages\\nvidia\\cu13\\include",
+            "via": "site-packages (nvidia-cuda-nvrtc 13.5.37)",
+            "failure": null
+          },
+          "library": {
+            "resolved": true,
+            "path": "...\\site-packages\\nvidia\\cu13\\bin\\x86_64\\nvrtc64_130_0.dll",
+            "via": "site-packages (nvidia-cuda-nvrtc 13.5.37)",
+            "failure": null
+          }
+        }
+      }
+    },
+    "cufft": {
+      "header_search_order": [
+        "NVIDIA Python wheels/site-packages",
+        "Conda env",
+        "Product-specific env vars",
+        "CUDA_PATH/CUDA_HOME",
+        "Toolkit root/system paths"
+      ],
+      "library_search_order": [
+        "Already-loaded",
+        "NVIDIA Python wheels",
+        "Conda env",
+        "OS loader",
+        "Library-specific roots + CUDA_PATH/CUDA_HOME",
+        "Configured Windows dirs"
+      ],
+      "environments": {
+        ".venv_p3_cu12_runtime": {
+          "header": {
+            "resolved": true,
+            "path": ".venv_p3_cu12_runtime\\Lib\\site-packages\\nvidia\\cufft\\include",
+            "via": "site-packages (nvidia-cufft-cu12 11.4.1.4)",
+            "failure": null
+          },
+          "library": {
+            "resolved": true,
+            "path": ".venv_p3_cu12_runtime\\Lib\\site-packages\\nvidia\\cufft\\bin\\cufft64_11.dll",
+            "via": "site-packages (nvidia-cufft-cu12 11.4.1.4)",
+            "failure": null
+          }
+        },
+        ".venv_p3_audit": {
+          "header": {
+            "resolved": false,
+            "path": null,
+            "via": null,
+            "failure": "No nvidia-cufft package. CPU-only by design."
+          },
+          "library": {
+            "resolved": false,
+            "path": null,
+            "via": null,
+            "failure": "Failure finding 'known cufft DLL': No such file."
+          }
+        },
+        "system_windowsapps_3.11": {
+          "header": {
+            "resolved": true,
+            "path": "...\\site-packages\\nvidia\\cu13\\include",
+            "via": "site-packages (nvidia-cufft 12.5.0.14)",
+            "failure": null
+          },
+          "library": {
+            "resolved": true,
+            "path": "...\\site-packages\\nvidia\\cu13\\bin\\x86_64\\cufft64_12.dll",
+            "via": "site-packages (nvidia-cufft 12.5.0.14)",
+            "failure": null
+          }
+        }
+      }
+    },
+    "cudart": {
+      "header_search_order": [
+        "NVIDIA Python wheels/site-packages",
+        "Conda env",
+        "Product-specific env vars",
+        "CUDA_PATH/CUDA_HOME",
+        "Toolkit root/system paths"
+      ],
+      "library_search_order": [
+        "Already-loaded",
+        "NVIDIA Python wheels",
+        "Conda env",
+        "OS loader",
+        "Library-specific roots + CUDA_PATH/CUDA_HOME",
+        "Configured Windows dirs"
+      ],
+      "environments": {
+        ".venv_p3_cu12_runtime": {
+          "header": {
+            "resolved": true,
+            "path": ".venv_p3_cu12_runtime\\Lib\\site-packages\\nvidia\\cuda_runtime\\include",
+            "via": "site-packages (nvidia-cuda-runtime-cu12 12.9.79)",
+            "failure": null
+          },
+          "library": {
+            "resolved": true,
+            "path": ".venv_p3_cu12_runtime\\Lib\\site-packages\\nvidia\\cuda_runtime\\bin\\cudart64_12.dll",
+            "via": "site-packages (nvidia-cuda-runtime-cu12 12.9.79)",
+            "failure": null
+          }
+        },
+        ".venv_p3_audit": {
+          "header": {
+            "resolved": false,
+            "path": null,
+            "via": null,
+            "failure": "No nvidia-cuda-runtime package. CPU-only by design."
+          },
+          "library": {
+            "resolved": false,
+            "path": null,
+            "via": null,
+            "failure": "Failure finding 'known cudart DLL': No such file."
+          }
+        },
+        "system_windowsapps_3.11": {
+          "header": {
+            "resolved": true,
+            "path": "...\\site-packages\\nvidia\\cu13\\include",
+            "via": "site-packages (nvidia-cuda-runtime 13.5.37)",
+            "failure": null
+          },
+          "library": {
+            "resolved": true,
+            "path": "...\\site-packages\\nvidia\\cu13\\bin\\x86_64\\cudart64_13.dll",
+            "via": "site-packages (nvidia-cuda-runtime 13.5.37)",
+            "failure": null
+          }
+        }
+      }
+    }
+  },
+  "per_library_independence": {
+    "finding": "All libraries in .venv_p3_cu12_runtime resolve from site-packages (nvidia-* cu12 packages). All in system 3.11 resolve from site-packages (nvidia-* cu13 packages). Audit environment has none.",
+    "cuda_pathfinder_caveat": "Per NVIDIA docs, cuda.pathfinder resolves libraries individually and does NOT guarantee same installation. This environment happens to be consistent, but the API does not guarantee it."
+  }
+}

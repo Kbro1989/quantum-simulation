@@ -1,0 +1,52 @@
+{
+  "schema_version": "DEF-002-0.1",
+  "phase": "3_converged",
+  "date": "2026-11-30T05:54:00Z",
+  "note": null,
+  "solvers": {
+    "1d": {
+      "final_time_autonomous": 0.1,
+      "timesteps": [
+        0.1,
+        0.05,
+        0.025
+      ],
+      "psi_norm": 0.9413962637767148,
+      "grid": {
+        "N": 128,
+        "L": 10.0
+      }
+    },
+    "2d": {
+      "final_time_autonomous": 0.1,
+      "timesteps": [
+        0.1,
+        0.05,
+        0.025
+      ],
+      "psi_norm": 10.0,
+      "grid": {
+        "N_x": 64,
+        "N_y": 64,
+        "L": 10.0
+      }
+    },
+    "3d": {
+      "final_time_autonomous": 0.1,
+      "timesteps": [
+        0.1,
+        0.05,
+        0.025
+      ],
+      "psi_norm": 9.413962637867334,
+      "grid": {
+        "N_x": 32,
+        "N_y": 32,
+        "N_z": 32,
+        "L": 10.0
+      }
+    }
+  },
+  "status": "P3_executed",
+  "observer": "P3_executed"
+}

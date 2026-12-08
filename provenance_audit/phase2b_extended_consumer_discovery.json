@@ -1,0 +1,288 @@
+{
+  "phase": "2B",
+  "description": "Extended Consumer Discovery - Definitive evidence across 8 domains",
+  "date": "2026-12-08",
+  "method": "Source-level analysis, actual process environment inspection, and runtime verification of consumer chains",
+  "critical_environment_finding": {
+    "finding": "The .venv_p3_cu12_runtime has nvidia-* pip packages providing CUDA headers and libraries directly from site-packages, NOT from the system CUDA Toolkit.",
+    "evidence": {
+      "nvidia_packages": [
+        "nvidia-cuda-nvrtc-cu12",
+        "nvidia-cuda-runtime-cu12",
+        "nvidia-cufft-cu12",
+        "nvidia-curand-cu12",
+        "nvidia-nvjitlink-cu12"
+      ],
+      "headers_found_via": "site-packages",
+      "libraries_found_via": "site-packages",
+      "system_cuda": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5 (nvcc.exe, include/ present but NOT used by qualification)",
+      "nvcc_on_path": false,
+      "nvidia_smi_on_path": true,
+      "warning": "CuPy emits 'CUDA path could not be detected' warning because no CUDA_PATH is set, but qualification passes because all needed headers/libs are in site-packages"
+    },
+    "implication": "CUDA_PATH and CUDA_HOME are NOT required for qualification in this environment. The nvidia-* pip packages are the actual source of CUDA components. Setting CUDA_PATH would point to the system toolkit which has different version (13.5) than the pip packages (likely CUDA 12.x).",
+    "risk": "If CUDA_PATH is set to the system v13.5 toolkit while the pip packages are CUDA 12.x, there could be version mismatch. The current setup (CUDA_PATH unset) uses the pip packages consistently."
+  },
+  "domains": {
+    "python_runtime": {
+      "description": "Python interpreter and standard library",
+      "variables_consumed": {
+        "PYTHONNOUSERSITE": "Read by site module at interpreter startup. Controls user site-packages inclusion.",
+        "PYTHONPATH": "Read by interpreter at startup. Prepends to sys.path for imports.",
+        "PYTHONUTF8": "Read by interpreter at startup. Enables UTF-8 mode."
+      },
+      "current_observation": {
+        "PYTHONPATH": "SET - C:\\Users\\krist\\AppData\\Local\\Temp\\hermes_kernel_d2e6tihm;C:\\Users\\krist\\AppData\\Local\\hermes\\install",
+        "PYTHONUTF8": "1",
+        "PYTHONNOUSERSITE": "NOT SET"
+      },
+      "quantumlab_consumer": "none (interpreter-level only)"
+    },
+    "cpu_numerical_stack": {
+      "description": "NumPy, SciPy, MKL, OpenBLAS, OpenMP",
+      "variables_consumed": {
+        "OMP_NUM_THREADS": "Read by OpenMP runtime. Controls thread count for parallel regions.",
+        "MKL_NUM_THREADS": "Read by Intel MKL. Independent thread control.",
+        "OPENBLAS_NUM_THREADS": "Read by OpenBLAS. Independent thread control."
+      },
+      "quantumlab_consumer": {
+        "OMP_NUM_THREADS": "verified - from_env() line 322-324 reads it, passes as workers to scipy.fft",
+        "MKL_NUM_THREADS": "not_found_in_scope - documented in backends.py docstring but NOT read",
+        "OPENBLAS_NUM_THREADS": "not_found_in_scope - documented in backends.py docstring but NOT read"
+      },
+      "current_observation": {
+        "OMP_NUM_THREADS": "NOT SET",
+        "MKL_NUM_THREADS": "NOT SET",
+        "OPENBLAS_NUM_THREADS": "NOT SET"
+      },
+      "note": "The venv has numpy/scipy (CPU-only) and cupy (GPU). The thread variables control the underlying libraries even if quantumlab doesn't read them directly."
+    },
+    "gpu_stack": {
+      "description": "CuPy, CUDA runtime, NVRTC, cuFFT, device selection",
+      "variables_consumed": {
+        "CUDA_VISIBLE_DEVICES": "Read by CUDA driver and CuPy. Restricts visible devices.",
+        "CUDA_PATH": "Read by cuda.pathfinder (via get_cuda_path_or_home). Toolkit root for headers/libs.",
+        "CUDA_HOME": "Read by cuda.pathfinder (fallback when CUDA_PATH not set).",
+        "CUDA_ROOT": "NOT read by cuda.pathfinder. Not in _CUDA_PATH_ENV_VARS_ORDERED.",
+        "CUPY_CUDA_LIB_PATH": "NOT read by cuda.pathfinder.",
+        "CUDA_LAUNCH_BLOCKING": "Read by CUDA runtime at library level. Synchronizes kernel launches.",
+        "CUPY_DEBUG_LIBRARY_LOAD": "Read by CuPy at import. Verbose library loading.",
+        "CUPY_COMPILE_WITH_PTX": "Read by CuPy compiler. Forces PTX output.",
+        "CUPY_NVRTC_USE_PCH": "Read by CuPy NVRTC. Precompiled headers.",
+        "CUPY_CACHE_DIR": "Read by CuPy. Kernel compilation cache directory.",
+        "NVCC": "Not an env var. Executable found via shutil.which."
+      },
+      "quantumlab_consumer": {
+        "CUDA_VISIBLE_DEVICES": "partial - only in _cache_key (line 451). Device visibility via CuPy interpreter.",
+        "CUDA_PATH": "verified - _cache_key (line 452) + cuda.pathfinder (via probe_site_cuda_assets)",
+        "CUDA_HOME": "verified - _cache_key (line 453) + cuda.pathfinder (via probe_site_cuda_assets)",
+        "CUDA_ROOT": "not_found_in_scope - only in _cache_key (line 454)",
+        "CUPY_CUDA_LIB_PATH": "not_found_in_scope - only in _cache_key (line 455)",
+        "CUDA_LAUNCH_BLOCKING": "not_found_in_scope - documented in backends.py but NOT read",
+        "CUPY_DEBUG_LIBRARY_LOAD": "not_found_in_scope - only in ENVIRONMENT_VAR_SPECS",
+        "CUPY_COMPILE_WITH_PTX": "not_found_in_scope - only in ENVIRONMENT_VAR_SPECS",
+        "CUPY_NVRTC_USE_PCH": "not_found_in_scope - only in ENVIRONMENT_VAR_SPECS",
+        "CUPY_CACHE_DIR": "not_found_in_scope - only in ENVIRONMENT_VAR_SPECS",
+        "NVCC": "verified - probe_site_cuda_assets line 417-419 (shutil.which)"
+      },
+      "current_observation": {
+        "CUDA_VISIBLE_DEVICES": "NOT SET",
+        "CUDA_PATH": "NOT SET",
+        "CUDA_HOME": "NOT SET",
+        "CUDA_ROOT": "NOT SET",
+        "CUPY_CUDA_LIB_PATH": "NOT SET"
+      },
+      "actual_qualification_result": {
+        "qualified": true,
+        "stages": "all 8 passed",
+        "headers_source": "site-packages (nvidia-*)",
+        "libraries_source": "site-packages (nvidia-*)",
+        "system_cuda_used": false,
+        "nvcc_found": false,
+        "cupy_warning": "CUDA path could not be detected (no CUDA_PATH set) - but qualification passes"
+      }
+    },
+    "compiler_toolchain": {
+      "description": "MSVC, MinGW, NVCC, linker, build tools",
+      "variables_consumed": {
+        "INCLUDE": "Read by MSVC/MinGW compilers. Header search paths.",
+        "LIB": "Read by MSVC linker. Library search paths.",
+        "VS140COMNTOOLS": "Read by MSBuild/VS tooling. VS2015 tools path.",
+        "NVCC": "Executable, found via PATH/shutil.which. CUDA compilation."
+      },
+      "quantumlab_consumer": "none (no compilation at runtime)",
+      "current_observation": {
+        "INCLUDE": "NOT SET",
+        "LIB": "NOT SET",
+        "VS140COMNTOOLS": "NOT SET"
+      },
+      "note": "These are build-time variables. They affect any C/C++ compilation but quantumlab runs pure Python."
+    },
+    "operating_systems": {
+      "description": "Windows, Linux, WSL2, environment differences",
+      "variables_consumed": {
+        "USERPROFILE": "Windows OS. User home directory.",
+        "HOME": "Unix OS. User home directory.",
+        "TEMP": "Windows OS. Temp directory.",
+        "TMPDIR": "Unix OS. Temp directory.",
+        "CONDA_PREFIX": "Conda. Active environment prefix.",
+        "WSLENV": "WSL/Windows. Variable forwarding."
+      },
+      "quantumlab_consumer": "none",
+      "current_observation": {
+        "USERPROFILE": "C:\\Users\\krist",
+        "HOME": "C:\\Users\\krist",
+        "TEMP": "C:\\Users\\krist\\AppData\\Local\\Temp",
+        "TMPDIR": "NOT SET",
+        "CONDA_PREFIX": "NOT SET",
+        "WSLENV": "NOT SET"
+      },
+      "note": "Platform-level variables. Windows has USERPROFILE/TEMP; Unix has HOME/TMPDIR. On Windows, HOME may not be set by default."
+    },
+    "shell_tooling": {
+      "description": "PowerShell, CMD, Git Bash, Bash, executable resolution",
+      "variables_consumed": {
+        "PYTHONPATH": "May be set/modified by shell launchers",
+        "CUDA_LAUNCH_BLOCKING": "May be set by shell wrappers for debugging"
+      },
+      "quantumlab_consumer": "none (shell-level only)",
+      "current_observation": "Not set in either venv (inherited from Hermes environment)",
+      "note": "Shell wrappers may set these. The current environment uses Git Bash (per Hermes shell configuration)."
+    },
+    "experiment_infrastructure": {
+      "description": "Benchmarks, independent recomputation, profiling, CI",
+      "variables_consumed": {
+        "OMP_NUM_THREADS": "May be set by experiment runners for controlled parallelism",
+        "MKL_NUM_THREADS": "May be set by experiment runners",
+        "OPENBLAS_NUM_THREADS": "May be set by experiment runners",
+        "CUDA_VISIBLE_DEVICES": "May be set by experiment runners for device selection",
+        "DEVICE_ID": "May be passed to experiment scripts"
+      },
+      "quantumlab_consumer": {
+        "OMP_NUM_THREADS": "verified - from_env() reads it (line 322)",
+        "CUDA_VISIBLE_DEVICES": "partial - only in _cache_key",
+        "DEVICE_ID": "verified - from_env() reads it (line 317)"
+      },
+      "current_observation": "Not set in either venv. Defaults used.",
+      "note": "Experiment runners may set these as configuration. In the current benchmark code, device_id is passed explicitly, not from env."
+    },
+    "visualization_pipeline": {
+      "description": "PNG, GIF, PLY, OBJ, GLB producers, loaders, exporters",
+      "variables_consumed": {
+        "MPLBACKEND": "Read by matplotlib. Backend selection.",
+        "OMP_NUM_THREADS": "May be set by visualization scripts",
+        "OPENBLAS_NUM_THREADS": "May be set by visualization scripts"
+      },
+      "quantumlab_consumer": "none",
+      "current_observation": {
+        "MPLBACKEND": "NOT SET"
+      },
+      "note": "The project has PNG/PLY/OBJ generation code. MPLBACKEND controls matplotlib rendering. Not currently set, so matplotlib uses default backend."
+    }
+  },
+  "cross_domain_synthesis": {
+    "gpu_toolkit_resolution": {
+      "summary": "The qualification works WITHOUT CUDA_PATH/CUDA_HOME by using nvidia-* pip packages from site-packages. The system CUDA Toolkit (v13.5) is present but NOT used.",
+      "evidence": [
+        "cuda.pathfinder locates headers in nvidia/cuda_nvrtc/include, nvidia/cuda_runtime/include, nvidia/cufft/include",
+        "cuda.pathfinder loads libraries from nvidia/cuda_nvrtc/bin, nvidia/cufft/bin, nvidia/cuda_runtime/bin",
+        "All found via 'site-packages' not system paths",
+        "System nvcc is NOT on PATH (which nvcc returns None)",
+        "Qualification passes all 8 stages without CUDA_PATH",
+        "Setting CUDA_PATH to system v13.5 does NOT change qualification result (still passes, but may use different toolkit version)"
+      ],
+      "risk": "The system CUDA Toolkit is v13.5 while the pip packages are likely CUDA 12.x. If CUDA_PATH were set to the system toolkit, there could be a version mismatch between headers/libraries. The current setup (unset CUDA_PATH) uses consistent pip package versions.",
+      "recommendation": "Do NOT set CUDA_PATH to the system toolkit unless needed. The pip packages provide a consistent CUDA 12.x stack for the qualification."
+    },
+    "threading_variable_gap": {
+      "summary": "Three thread-control variables exist for OpenMP, MKL, and OpenBLAS. Only OMP_NUM_THREADS is read by quantumlab. MKL and OpenBLAS are documented but not implemented.",
+      "evidence": "backends.py:322-324 reads only OMP_NUM_THREADS. Docstring claims all three but implementation skips MKL/OPENBLAS.",
+      "implication": "If MKL or OpenBLAS threading needs control, it would require additional code. The current workers parameter from OMP_NUM_THREADS controls SciPy FFT workers.",
+      "recommendation": "Add MKL_NUM_THREADS and OPENBLAS_NUM_THREADS reading to from_env() if cross-library thread control is needed, or remove from docstring."
+    },
+    "documentation_implementation_gap": {
+      "summary": "backends.py docstring (lines 183-185, 308-309) lists 7 variables as read: CUDA_VISIBLE_DEVICES, DEVICE_ID, NSIGHT_SYSTEMS_PERF_TOOL_DISABLE, OMP_NUM_THREADS, MKL_NUM_THREADS, OPENBLAS_NUM_THREADS, CUDA_LAUNCH_BLOCKING. Only DEVICE_ID and OMP_NUM_THREADS are actually read in from_env().",
+      "evidence": "from_env() implementation reads only DEVICE_ID and OMP_NUM_THREADS. The other 5 are documented but not accessed.",
+      "implication": "The docstring overstates the implementation. Either add the missing reads or fix the docstring.",
+      "recommendation": "Update the docstring to accurately reflect implementation, OR add the missing variable reads for consistency with documentation."
+    },
+    "cache_key_variables": {
+      "summary": "5 variables affect only the qualification cache key (not the qualification result): CUDA_VISIBLE_DEVICES, CUDA_PATH, CUDA_HOME, CUDA_ROOT, CUPY_CUDA_LIB_PATH",
+      "evidence": "environment.py:_cache_key() (lines 441-459) includes these in the SHA-256 key",
+      "implication": "Changing these variables invalidates the cache but does not change whether qualification passes/fails. They only affect cache partitioning.",
+      "recommendation": "This is intentional - different environment configurations should have separate cache entries. But the behavioral effect is cache-level only."
+    }
+  },
+  "unknown_interfaces": [
+    {
+      "field": "CUDA_ROOT",
+      "type_expected": null,
+      "type_observed": "string",
+      "value": null,
+      "reader": null,
+      "interpretation": "not read by cuda.pathfinder or quantumlab. Potential external consumer unknown.",
+      "preservation_status": "preserved",
+      "verification": "unverified"
+    },
+    {
+      "field": "CUPY_CUDA_LIB_PATH",
+      "type_expected": null,
+      "type_observed": "string",
+      "value": null,
+      "reader": null,
+      "interpretation": "not read by cuda.pathfinder or quantumlab. Potential CuPy internal use unknown.",
+      "preservation_status": "preserved",
+      "verification": "unverified"
+    }
+  ],
+  "manifest_architecture": {
+    "description": "This phase feeds the manifest architecture: each variable becomes a compact object with interface declarations, evidence references, and preservation status for unknowns.",
+    "object_example": {
+      "object_id": "env_var_CUDA_PATH",
+      "object_type": "environment_variable",
+      "interfaces": [
+        {
+          "id": "cache_key_inclusion",
+          "type_expected": "string",
+          "type_observed": "string or empty",
+          "reader": "quantumlab.solvers.environment._cache_key",
+          "value": null,
+          "status": "verified_in_cache_key_only",
+          "evidence_ref": "phase2_variable_traces.json#V003"
+        },
+        {
+          "id": "toolkit_discovery",
+          "type_expected": "string",
+          "type_observed": "string or empty",
+          "reader": "cuda.pathfinder._utils.env_vars.get_cuda_path_or_home",
+          "value": null,
+          "status": "verified_via_cuda_pathfinder",
+          "evidence_ref": "cuda/pathfinder/_utils/env_vars.py:26,57-64"
+        },
+        {
+          "id": "unknown_consumer",
+          "type_expected": null,
+          "type_observed": null,
+          "reader": null,
+          "value": null,
+          "status": "not_verified",
+          "evidence_ref": null
+        }
+      ],
+      "provenance": {
+        "source": "environment",
+        "observation": "absent in both venv",
+        "verified_by": "Phase 1 observation + Phase 2 source tracing",
+        "timestamp": "2026-12-08"
+      }
+    },
+    "recursive_references": [
+      "environment_001 (this manifest)",
+      "backend_001 (ArrayBackend with cuda_qualified flag)",
+      "execution_001 (qualification result with 8 stages)",
+      "artifact_001 (benchmark JSON/metadata)",
+      "artifact_002 (PNG visualization)",
+      "artifact_003 (PLY geometry)"
+    ]
+  }
+}

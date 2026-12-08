@@ -1,0 +1,1337 @@
+{
+  "phase": 2,
+  "description": "Variable-to-consumer tracing - read-only source-level evidence",
+  "scope": "28 unique variables from Phase 1 canonical registry",
+  "trace_date": "2026-12-08",
+  "method": "Source-level grep of all .py files excluding venvs/caches. Verified actual source reads, not just registry claims.",
+  "summary": {
+    "total_variables": 28,
+    "verified_with_consumer": 5,
+    "verified_dead": 22,
+    "partial": 1,
+    "registry_claims_unverified": 22,
+    "quantumlab_consumer_verified": 5,
+    "quantumlab_consumer_partial": 1,
+    "quantumlab_consumer_not_found_in_scope": 22,
+    "wider_ecosystem_verified_consumer": 5,
+    "wider_ecosystem_unverified": 23,
+    "method_note": "Scope-aware classification: separates quantumlab consumer status from wider ecosystem status. 'not_found_in_scope' means no consumer found in the inspected quantumlab source, not that the variable is obsolete.",
+    "taxonomy": "NPC-record model classification (user-proposed)",
+    "classification_counts": {
+      "indirect_consumer": 1,
+      "direct_consumer": 5,
+      "no_consumer_found_in_scope": 11,
+      "unverified_consumer": 8,
+      "external_consumer": 3
+    },
+    "key_principle": "'no_consumer_found_in_scope' is NOT 'dead'. It means a bounded search found no consumer within the inspected QuantumLab source scope. The variable may be consumed by the Python interpreter, third-party libraries, OS, shell, subprocesses, or external tooling outside the inspected scope."
+  },
+  "key_findings": [
+    "22 of 28 variables are 'dead' in the codebase - registered in ENVIRONMENT_VAR_SPECS and parsed, but NOT read by any quantumlab function",
+    "MKL_NUM_THREADS and OPENBLAS_NUM_THREADS are documented in backends.py docstrings as read variables but NOT actually read in from_env()",
+    "CUDA_LAUNCH_BLOCKING is documented as a variable override but not implemented",
+    "CUDA_VISIBLE_DEVICES is read only in _cache_key (cache invalidation) and by CuPy at interpreter level - not in qualification logic",
+    "DEVICE_ID is read only by from_env() - SplitStep3DGPU takes it as constructor parameter with default 0, not from env",
+    "OMP_NUM_THREADS is read only by from_env() - passed as workers to numpy_backend()",
+    "NVCC is checked via shutil.which in probe_site_cuda_assets() but the result does not affect qualification",
+    "CUDA_PATH and CUDA_HOME are read by cuda.pathfinder (via probe_site_cuda_assets) for toolkit discovery - this is the only non-quantumlab consumer",
+    "CUDA_ROOT and CUPY_CUDA_LIB_PATH are ONLY read in _cache_key - no behavioral effect"
+  ],
+  "variables": {
+    "CUDA_VISIBLE_DEVICES": {
+      "id": "V001",
+      "category": "gpu_visibility",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/parent_process",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string. Stored as-is. Used by CuPy at interpreter level for device visibility.",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "_cache_key()",
+          "line": 451,
+          "evidence": "str(env.get('CUDA_VISIBLE_DEVICES', '')) - cache key component only, not behavioral"
+        },
+        {
+          "file": "quantumlab/solvers/backends.py",
+          "symbol": "get_backend() docstring",
+          "line": 183,
+          "evidence": "Documented as 'Variables (environment override)' but NOT actually read in implementation"
+        },
+        {
+          "file": "scripts/run_lineage_instrumentation.py",
+          "symbol": "module level",
+          "line": 63,
+          "evidence": "os.environ['CUDA_VISIBLE_DEVICES'] = os.environ.get('CUDA_VISIBLE_DEVICES', 'not set') - records for lineage output"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Inherited by subprocesses via os.environ.",
+      "downstream_effect": "Controls CUDA device visibility at interpreter level (CuPy reads it natively). In quantumlab: only affects _cache_key which controls qualification cache invalidation.",
+      "evidence_status": "partial",
+      "evidence_detail": "Confirmed in _cache_key (line 451) and scripts/run_lineage_instrumentation.py:63. Docstring claims in backends.py:183 but NOT implemented. Actual device visibility effect is via CuPy interpreter-level, not quantumlab code.",
+      "registry_claim_verified": true,
+      "registry_claim_correct": true,
+      "note": "Read in _cache_key for cache invalidation. Actual device visibility via CuPy interpreter. Not a dead variable.",
+      "quantumlab_consumer": "partial",
+      "wider_ecosystem_status": "verified_consumer",
+      "ecosystem_consumers": [
+        "cupy.cuda.runtime.getDeviceCount() - interpreter-level",
+        "cuFFT/cuBLAS/cuRAND runtime - interpreter-level",
+        "subprocesses inheriting os.environ",
+        "CUDA driver - device enumeration"
+      ],
+      "raw_value": null,
+      "scope_aware": true,
+      "classification": "indirect_consumer",
+      "direct_reader": "quantumlab.solvers.environment._cache_key (line 451)",
+      "indirect_consumer": "CuPy/CUDA runtime (interpreter-level device visibility)",
+      "external_consumer": "Potential subprocess consumers via os.environ inheritance",
+      "unverified_consumer": "Any tool that reads CUDA_VISIBLE_DEVICES at process start",
+      "value_observed": null,
+      "type_expected": "string (comma-separated device ordinals/UUIDs)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "DEVICE_ID": {
+      "id": "V002",
+      "category": "gpu_visibility",
+      "producer_type": "config_input",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "config_input / constructor_argument / env_var",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Integer via _parse_int (>= 0). Default 0.",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/backends.py",
+          "symbol": "from_env()",
+          "line": 317,
+          "evidence": "if env_obs['DEVICE_ID'].state == 'valid': device_id = int(env_obs['DEVICE_ID'].parsed_value)"
+        },
+        {
+          "file": "quantumlab/solvers/split_step_3d_gpu.py",
+          "symbol": "__init__",
+          "line": 38,
+          "evidence": "def __init__(self, grid, potential, dt, hbar=1.0, m=1.0, device_id: int = 0, ...) - self.device_id = device_id, then validates at line 51-55"
+        },
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "qualify_cuda()",
+          "line": 467,
+          "evidence": "def qualify_cuda(device_id: int = 0, ...) - uses parameter directly, does NOT read from environment"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Must be passed explicitly to SplitStep3DGPU constructor or read via from_env().",
+      "downstream_effect": "Selects CUDA device ordinal. Affects all GPU operations when set. When not set, defaults to 0 in SplitStep3DGPU and from_env().",
+      "evidence_status": "verified",
+      "evidence_detail": "Confirmed in backends.py:317-320 (from_env reads it), split_step_3d_gpu.py:38,43,51-55 (constructor takes and uses it), environment.py:467 (qualify_cuda takes it as parameter). The variable is NOT set in either venv, so it defaults to 0.",
+      "registry_claim_verified": true,
+      "registry_claim_correct": true,
+      "note": "Only consumed via from_env(). SplitStep3DGPU takes it as constructor parameter, not from env.",
+      "quantumlab_consumer": "verified",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "quantumlab.solvers.backends.from_env() - line 317-320"
+      ],
+      "raw_value": null,
+      "scope_aware": true,
+      "classification": "direct_consumer",
+      "direct_reader": "quantumlab.solvers.backends.from_env (lines 317-320)",
+      "indirect_consumer": "numpy_backend(workers) via workers parameter",
+      "external_consumer": "SplitStep3DGPU constructor (device_id parameter)",
+      "unverified_consumer": "Any code calling from_env()",
+      "value_observed": null,
+      "type_expected": "int (>= 0)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "CUDA_PATH": {
+      "id": "V003",
+      "category": "cuda_toolkit",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string, used only in _cache_key() for cache invalidation.",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "_cache_key()",
+          "line": 452,
+          "evidence": "str(env.get('CUDA_PATH', '')) - cache key only"
+        },
+        {
+          "file": "cuda/pathfinder/_utils/env_vars.py",
+          "symbol": "get_cuda_path_or_home()",
+          "line": 26,
+          "evidence": "read via os.environ.get(var) in the loop. Highest priority. Cached per-process."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Inherited by subprocesses via os.environ.",
+      "downstream_effect": "In quantumlab: affects _cache_key (qualification cache invalidation). In cuda.pathfinder: enables toolkit discovery for headers/libraries (Stage 4/5).",
+      "evidence_status": "verified",
+      "evidence_detail": "Confirmed in environment.py:_cache_key (line 452) and cuda/pathfinder/_utils/env_vars.py:26,57-64. Actual behavioral effect through cuda.pathfinder for header/library discovery.",
+      "registry_claim_verified": true,
+      "registry_claim_correct": true,
+      "quantumlab_consumer": "verified",
+      "wider_ecosystem_status": "verified_consumer",
+      "ecosystem_consumers": [
+        "quantumlab.solvers.environment._cache_key() - line 452 (cache key only)",
+        "cuda.pathfinder._utils.env_vars.get_cuda_path_or_home() - toolkit discovery",
+        "cubert/runtime - may use for library paths"
+      ],
+      "raw_value": null,
+      "note": "Read by cuda.pathfinder. In this venv, headers/libs come from nvidia-* pip packages, not system toolkit. Not a dead variable.",
+      "scope_aware": true,
+      "classification": "direct_consumer",
+      "direct_reader": "cuda.pathfinder._utils.env_vars.get_cuda_path_or_home (via probe_site_cuda_assets)",
+      "indirect_consumer": "cuda.pathfinder.locate_nvidia_header_directory / load_nvidia_dynamic_lib",
+      "external_consumer": "CUDA toolkit tools, nvcc, other CUDA-aware applications",
+      "unverified_consumer": "Any tool using cuda.pathfinder",
+      "value_observed": null,
+      "type_expected": "string (absolute path)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "CUDA_HOME": {
+      "id": "V004",
+      "category": "cuda_toolkit",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string, used only in _cache_key() for cache invalidation.",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "_cache_key()",
+          "line": 453,
+          "evidence": "str(env.get('CUDA_HOME', '')) - cache key only"
+        },
+        {
+          "file": "cuda/pathfinder/_utils/env_vars.py",
+          "symbol": "get_cuda_path_or_home()",
+          "line": 26,
+          "evidence": "Lower priority than CUDA_PATH. Used when CUDA_PATH is not set. Cached per-process."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Inherited by subprocesses via os.environ.",
+      "downstream_effect": "In quantumlab: affects _cache_key. In cuda.pathfinder: fallback for toolkit discovery when CUDA_PATH not set.",
+      "evidence_status": "verified",
+      "evidence_detail": "Confirmed in environment.py:_cache_key (line 453) and cuda/pathfinder/_utils/env_vars.py:26,57-64.",
+      "registry_claim_verified": true,
+      "registry_claim_correct": true,
+      "quantumlab_consumer": "verified",
+      "wider_ecosystem_status": "verified_consumer",
+      "ecosystem_consumers": [
+        "quantumlab.solvers.environment._cache_key() - line 453",
+        "cuda.pathfinder._utils.env_vars.get_cuda_path_or_home() - fallback when CUDA_PATH not set"
+      ],
+      "raw_value": null,
+      "note": "Fallback for toolkit discovery when CUDA_PATH not set. Not a dead variable.",
+      "scope_aware": true,
+      "classification": "direct_consumer",
+      "direct_reader": "cuda.pathfinder._utils.env_vars.get_cuda_path_or_home (via probe_site_cuda_assets)",
+      "indirect_consumer": "cuda.pathfinder toolkit discovery (fallback when CUDA_PATH not set)",
+      "external_consumer": "CUDA toolkit tools (fallback path convention)",
+      "unverified_consumer": "Any tool using cuda.pathfinder",
+      "value_observed": null,
+      "type_expected": "string (absolute path)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "CUDA_ROOT": {
+      "id": "V005",
+      "category": "cuda_toolkit",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string, used only in _cache_key() for cache invalidation.",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "_cache_key()",
+          "line": 454,
+          "evidence": "str(env.get('CUDA_ROOT', '')) - cache key only"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Inherited by subprocesses via os.environ.",
+      "downstream_effect": "NONE in quantumlab behavior. Only affects _cache_key (qualification cache). Does NOT affect toolkit discovery.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in _cache_key. cuda.pathfinder does NOT read CUDA_ROOT (not in its ordered list). No other consumer found.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "note": "Only in _cache_key (line 454). NOT read by cuda.pathfinder. No consumer found in inspected scope. NOT dead - could be consumed externally.",
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "quantumlab.solvers.environment._cache_key() - line 454 (cache key only)"
+      ],
+      "raw_value": null,
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "Unknown - not in cuda.pathfinder, not in quantumlab",
+      "unverified_consumer": "Potential external tool (not in inspected scope)",
+      "value_observed": null,
+      "type_expected": "string (absolute path)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "CUPY_CUDA_LIB_PATH": {
+      "id": "V006",
+      "category": "cuda_toolkit",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string, used only in _cache_key() for cache invalidation.",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "_cache_key()",
+          "line": 455,
+          "evidence": "str(env.get('CUPY_CUDA_LIB_PATH', '')) - cache key only"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Inherited by subprocesses via os.environ.",
+      "downstream_effect": "NONE in quantumlab behavior. Only affects _cache_key.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in _cache_key. cuda.pathfinder does NOT read CUPY_CUDA_LIB_PATH.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "note": "Only in _cache_key (line 455). NOT read by cuda.pathfinder. No consumer found in inspected scope. NOT dead.",
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "quantumlab.solvers.environment._cache_key() - line 455 (cache key only)"
+      ],
+      "raw_value": null,
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "Unknown - not in cuda.pathfinder, not in quantumlab",
+      "unverified_consumer": "Potential external tool (not in inspected scope)",
+      "value_observed": null,
+      "type_expected": "string (absolute path)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "CUDA_LAUNCH_BLOCKING": {
+      "id": "V007",
+      "category": "cuda_runtime_diagnostics",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Boolean via _parse_bool (environment.py:82-89)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 143,
+          "evidence": "Registered with _parse_bool parser"
+        },
+        {
+          "file": "quantumlab/solvers/backends.py",
+          "symbol": "get_backend() / from_env() docstring",
+          "line": 185,
+          "evidence": "Documented as 'Variables (environment override)' but NOT actually read in implementation"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Inherited by subprocesses via os.environ.",
+      "downstream_effect": "NONE in quantumlab code. Documented but not implemented. Would synchronize kernel launches if set at CUDA level, but quantumlab never reads this variable.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS (registered, parsed) and docstrings. NOT read by any quantumlab function. from_env() does NOT read CUDA_LAUNCH_BLOCKING despite documenting it.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "note": "Documented in backends.py docstring but NOT read in implementation. May be read by CUDA runtime at interpreter level. NOT dead.",
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "cuda.runtime - may honor this at interpreter level if set before CUDA init",
+        "Potential CUDA debugging tooling"
+      ],
+      "raw_value": null,
+      "scope_aware": true,
+      "classification": "unverified_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "Potential CUDA runtime (interpreter-level, if set before CUDA init)",
+      "external_consumer": "CUDA debugging tooling",
+      "unverified_consumer": "CUDA runtime library (documented but not read by quantumlab)",
+      "value_observed": null,
+      "type_expected": "bool",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "CUPY_DEBUG_LIBRARY_LOAD": {
+      "id": "V008",
+      "category": "cuda_runtime_diagnostics",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Boolean via _parse_bool in ENVIRONMENT_VAR_SPECS (not used elsewhere)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 153,
+          "evidence": "Registered with _parse_bool parser. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Inherited by subprocesses via os.environ.",
+      "downstream_effect": "NONE in quantumlab. Would affect CuPy library loading if set before CuPy import at interpreter level.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "cupy - may honor this at interpreter level for verbose library loading"
+      ],
+      "raw_value": null,
+      "note": "Registered and parsed but result discarded. May be read by CuPy at import. NOT dead.",
+      "scope_aware": true,
+      "classification": "unverified_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "CuPy (interpreter-level, at import time)",
+      "external_consumer": "CuPy library loading diagnostics",
+      "unverified_consumer": "CuPy (documented in ENVIRONMENT_VAR_SPECS but not read)",
+      "value_observed": null,
+      "type_expected": "bool",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "CUPY_COMPILE_WITH_PTX": {
+      "id": "V009",
+      "category": "cuda_runtime_diagnostics",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Boolean via _parse_bool in ENVIRONMENT_VAR_SPECS (not used elsewhere)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 171,
+          "evidence": "Registered with _parse_bool parser. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Interpreter-level only (CuPy).",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "cupy.compiler - may honor this at interpreter level for PTX compilation"
+      ],
+      "raw_value": null,
+      "note": "Registered and parsed but result discarded. May be read by CuPy. NOT dead.",
+      "scope_aware": true,
+      "classification": "unverified_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "CuPy compiler (interpreter-level)",
+      "external_consumer": "CuPy kernel compilation",
+      "unverified_consumer": "CuPy (documented in ENVIRONMENT_VAR_SPECS but not read)",
+      "value_observed": null,
+      "type_expected": "bool",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "CUPY_NVRTC_USE_PCH": {
+      "id": "V010",
+      "category": "cuda_runtime_diagnostics",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Boolean via _parse_bool in ENVIRONMENT_VAR_SPECS (not used elsewhere)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 181,
+          "evidence": "Registered with _parse_bool parser. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Interpreter-level only.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "cupy.nvrtc - may honor this at interpreter level for precompiled headers"
+      ],
+      "raw_value": null,
+      "note": "Registered and parsed but result discarded. May be read by CuPy NVRTC. NOT dead.",
+      "scope_aware": true,
+      "classification": "unverified_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "CuPy NVRTC (interpreter-level)",
+      "external_consumer": "CuPy NVRTC compilation",
+      "unverified_consumer": "CuPy (documented in ENVIRONMENT_VAR_SPECS but not read)",
+      "value_observed": null,
+      "type_expected": "bool",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "CUPY_CACHE_DIR": {
+      "id": "V011",
+      "category": "cupy_cache",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 221,
+          "evidence": "Registered only. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Interpreter-level only (CuPy default cache dir).",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "cupy.cuda.get_default_cache_dir() - interpreter-level cache location"
+      ],
+      "raw_value": null,
+      "note": "Registered and parsed but result discarded. May be read by CuPy. NOT dead.",
+      "scope_aware": true,
+      "classification": "unverified_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "CuPy (interpreter-level, cache directory)",
+      "external_consumer": "CuPy kernel compilation cache",
+      "unverified_consumer": "CuPy (documented in ENVIRONMENT_VAR_SPECS but not read)",
+      "value_observed": null,
+      "type_expected": "string (absolute path)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "OMP_NUM_THREADS": {
+      "id": "V012",
+      "category": "cpu_threading",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Integer via _parse_thread_count (>= 1)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/backends.py",
+          "symbol": "from_env()",
+          "line": 322,
+          "evidence": "if env_obs['OMP_NUM_THREADS'].state == 'valid': workers = int(env_obs['OMP_NUM_THREADS'].parsed_value)"
+        },
+        {
+          "file": "quantumlab/solvers/backends.py",
+          "symbol": "numpy_backend()",
+          "line": 128,
+          "evidence": "def numpy_backend(workers: int = -1) -> ArrayBackend - workers passed to scipy.fft.fftn/ifftn"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Inherited by subprocesses via os.environ.",
+      "downstream_effect": "Controls SciPy FFT worker count when using from_env(). Affects CPU FFT performance. Not used by GPU path.",
+      "evidence_status": "verified",
+      "evidence_detail": "Confirmed in backends.py:322-324 (from_env reads it) and backends.py:128-141 (numpy_backend passes workers to scipy.fft). Only read when using from_env() entry point.",
+      "registry_claim_verified": true,
+      "registry_claim_correct": true,
+      "note": "Only consumed via from_env(). Direct numpy_backend()/get_backend() don't read it.",
+      "quantumlab_consumer": "verified",
+      "wider_ecosystem_status": "verified_consumer",
+      "ecosystem_consumers": [
+        "quantumlab.solvers.backends.from_env() - line 322-324",
+        "numpy_backend(workers) - passes to scipy.fft.fftn/ifftn",
+        "OpenMP runtime - interpreter-level thread control",
+        "SciPy FFT - worker count"
+      ],
+      "raw_value": null,
+      "scope_aware": true,
+      "classification": "direct_consumer",
+      "direct_reader": "quantumlab.solvers.backends.from_env (lines 322-324)",
+      "indirect_consumer": "numpy_backend(workers) -> scipy.fft.fftn/ifftn workers parameter",
+      "external_consumer": "OpenMP runtime (interpreter-level)",
+      "unverified_consumer": "Any code calling from_env()",
+      "value_observed": null,
+      "type_expected": "int (>= 1)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "MKL_NUM_THREADS": {
+      "id": "V013",
+      "category": "cpu_threading",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Integer via _parse_thread_count in ENVIRONMENT_VAR_SPECS (but not used elsewhere)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 174,
+          "evidence": "Registered with _parse_thread_count parser"
+        },
+        {
+          "file": "quantumlab/solvers/backends.py",
+          "symbol": "get_backend() / from_env() docstring",
+          "line": 184,
+          "evidence": "Documented as read but NOT actually read in from_env() implementation"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Documented but not implemented.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: in ENVIRONMENT_VAR_SPECS and docstring, but NOT read in from_env(). Only ENVIRONMENT_VAR_SPECS calls _parse_thread_count on it, discarding the result.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "note": "Documented in backends.py docstring (lines 184, 309) but NOT read in from_env(). May be read by MKL at library level. NOT dead.",
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "Intel MKL - interpreter-level thread control",
+        "Potential MKL-based numerical libraries"
+      ],
+      "raw_value": null,
+      "scope_aware": true,
+      "classification": "unverified_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "Intel MKL (interpreter-level, if MKL is used)",
+      "external_consumer": "Intel MKL threading",
+      "unverified_consumer": "Documented in backends.py docstring but NOT read in from_env()",
+      "value_observed": null,
+      "type_expected": "int (>= 1)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "OPENBLAS_NUM_THREADS": {
+      "id": "V014",
+      "category": "cpu_threading",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Integer via _parse_thread_count in ENVIRONMENT_VAR_SPECS (but not used elsewhere)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 179,
+          "evidence": "Registered with _parse_thread_count parser"
+        },
+        {
+          "file": "quantumlab/solvers/backends.py",
+          "symbol": "get_backend() / from_env() docstring",
+          "line": 185,
+          "evidence": "Documented as read but NOT actually read in from_env() implementation"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Documented but not implemented.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: in ENVIRONMENT_VAR_SPECS and docstring, but NOT read in from_env().",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "OpenBLAS - interpreter-level thread control",
+        "Potential BLAS-based numerical libraries"
+      ],
+      "raw_value": null,
+      "note": "Documented in backends.py docstring (lines 185, 309) but NOT read in from_env(). May be read by OpenBLAS. NOT dead.",
+      "scope_aware": true,
+      "classification": "unverified_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "OpenBLAS (interpreter-level, if OpenBLAS is used)",
+      "external_consumer": "OpenBLAS threading",
+      "unverified_consumer": "Documented in backends.py docstring but NOT read in from_env()",
+      "value_observed": null,
+      "type_expected": "int (>= 1)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "PYTHONNOUSERSITE": {
+      "id": "V015",
+      "category": "python_isolation",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Boolean via _parse_bool in ENVIRONMENT_VAR_SPECS (not used elsewhere)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 185,
+          "evidence": "Registered with _parse_bool parser. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Inherited by subprocesses.",
+      "downstream_effect": "NONE in quantumlab. Interpreter-level only (affects site-packages inclusion).",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "Python interpreter site module - affects site-packages inclusion"
+      ],
+      "raw_value": null,
+      "note": "Read by Python site module at interpreter startup. Not read by quantumlab. External consumer is the interpreter itself.",
+      "scope_aware": true,
+      "classification": "external_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "Python site module (interpreter-level, at startup)",
+      "external_consumer": "Python interpreter site-packages inclusion",
+      "unverified_consumer": "None - external_consumer is the interpreter",
+      "value_observed": null,
+      "type_expected": "bool",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "PYTHONPATH": {
+      "id": "V016",
+      "category": "python_isolation",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string (via identity in ENVIRONMENT_VAR_SPECS)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 257,
+          "evidence": "Registered only"
+        },
+        {
+          "file": "run_verify_dipole.py",
+          "symbol": "module level",
+          "line": 6,
+          "evidence": "os.environ['PYTHONPATH'] = REPO + os.pathsep + os.environ.get('PYTHONPATH', '') - explicitly SETS this for subprocess"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab. Inherited by subprocesses. run_verify_dipole.py modifies it for its child.",
+      "downstream_effect": "NONE in quantumlab. Interpreter-level only (import resolution).",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function. Used by run_verify_dipole.py to set it for subprocess.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "Python interpreter - sys.path/import resolution",
+        "run_verify_dipole.py:6 - explicitly SETS this for its subprocess"
+      ],
+      "raw_value": null,
+      "note": "Read by Python interpreter at startup. run_verify_dipole.py sets it for subprocess. External consumer is the interpreter.",
+      "scope_aware": true,
+      "classification": "external_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "Python interpreter sys.path (interpreter-level)",
+      "external_consumer": "Python import system, run_verify_dipole.py:6 (modifies for subprocess)",
+      "unverified_consumer": "None - external_consumer is the interpreter",
+      "value_observed": null,
+      "type_expected": "string (os.pathsep separated paths)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "PYTHONUTF8": {
+      "id": "V017",
+      "category": "python_isolation",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Boolean via _parse_bool in ENVIRONMENT_VAR_SPECS (not used elsewhere)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 195,
+          "evidence": "Registered with _parse_bool parser. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Interpreter-level only (UTF-8 mode).",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "Python interpreter - UTF-8 mode flag"
+      ],
+      "raw_value": null,
+      "note": "Read by Python interpreter at startup. External consumer is the interpreter.",
+      "scope_aware": true,
+      "classification": "external_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "Python interpreter (interpreter-level, UTF-8 mode)",
+      "external_consumer": "Python interpreter text I/O encoding",
+      "unverified_consumer": "None - external_consumer is the interpreter",
+      "value_observed": null,
+      "type_expected": "bool",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "CONDA_PREFIX": {
+      "id": "V018",
+      "category": "platform_roots",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "Conda",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 279,
+          "evidence": "Registered only. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Platform-level.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "Conda - environment detection"
+      ],
+      "raw_value": null,
+      "note": "Platform-level variable. No consumer found in quantumlab scope. Not dead - may be consumed by Conda or other tooling.",
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "Unknown - not in quantumlab, not in inspected libraries",
+      "unverified_consumer": "Conda environment detection (potential external)",
+      "value_observed": null,
+      "type_expected": "string (absolute path)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "USERPROFILE": {
+      "id": "V019",
+      "category": "platform_roots",
+      "producer_type": "environment",
+      "registry_state": "valid",
+      "registry_raw": "C:\\Users\\krist",
+      "source": "Windows OS",
+      "observation": "valid - C:\\Users\\krist",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 289,
+          "evidence": "Registered only"
+        },
+        {
+          "file": "scripts/run_lineage_instrumentation.py",
+          "symbol": "module level",
+          "line": 59,
+          "evidence": "os.environ.get('USERPROFILE') - records for lineage output"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Platform-level.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function. Scripts may read it for their own recording.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "Windows OS - user home discovery",
+        "scripts.run_lineage_instrumentation:59 - records for lineage output"
+      ],
+      "raw_value": "C:\\Users\\krist",
+      "note": "Platform-level. Scripts may read it for recording. Not read by quantumlab. Not dead.",
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "Windows OS (user home discovery), scripts.run_lineage_instrumentation:59 (recording)",
+      "unverified_consumer": "None - platform-level variable",
+      "value_observed": "C:\\Users\\krist",
+      "type_expected": "string (absolute path)",
+      "type_observed": "valid",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "HOME": {
+      "id": "V020",
+      "category": "platform_roots",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "Unix OS / shell",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 299,
+          "evidence": "Registered only. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Platform-level.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "Unix OS - user home discovery"
+      ],
+      "raw_value": null,
+      "note": "Platform-level. Not read by quantumlab. Not dead.",
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "Unix OS (user home discovery)",
+      "unverified_consumer": "None - platform-level variable",
+      "value_observed": null,
+      "type_expected": "string (absolute path)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "TEMP": {
+      "id": "V021",
+      "category": "platform_roots",
+      "producer_type": "environment",
+      "registry_state": "valid",
+      "registry_raw": "C:\\Users\\krist\\AppData\\Local\\Temp",
+      "source": "Windows OS",
+      "observation": "valid - C:\\Users\\krist\\AppData\\Local\\Temp",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 309,
+          "evidence": "Registered only"
+        },
+        {
+          "file": "scripts/run_lineage_instrumentation.py",
+          "symbol": "module level",
+          "line": 60,
+          "evidence": "os.environ.get('TEMP', os.environ.get('TMPDIR', '')) - records for lineage output"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Platform-level.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "Windows OS - temp directory",
+        "scripts.run_lineage_instrumentation:60 - records for lineage output"
+      ],
+      "raw_value": "C:\\Users\\krist\\AppData\\Local\\Temp",
+      "note": "Platform-level. Scripts may read it for recording. Not read by quantumlab. Not dead.",
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "Windows OS (temp directory), scripts.run_lineage_instrumentation:60 (recording)",
+      "unverified_consumer": "None - platform-level variable",
+      "value_observed": "C:\\Users\\krist\\AppData\\Local\\Temp",
+      "type_expected": "string (absolute path)",
+      "type_observed": "valid",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "TMPDIR": {
+      "id": "V022",
+      "category": "platform_roots",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "Unix OS / shell",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 319,
+          "evidence": "Registered only"
+        },
+        {
+          "file": "scripts/run_lineage_instrumentation.py",
+          "symbol": "module level",
+          "line": 60,
+          "evidence": "os.environ.get('TEMP', os.environ.get('TMPDIR', '')) - records for lineage output"
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Platform-level.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "Unix OS - temp directory",
+        "scripts.run_lineage_instrumentation:60 - records for lineage output"
+      ],
+      "raw_value": null,
+      "note": "Platform-level. Not read by quantumlab. Not dead.",
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "Unix OS (temp directory), scripts.run_lineage_instrumentation:60 (recording)",
+      "unverified_consumer": "None - platform-level variable",
+      "value_observed": null,
+      "type_expected": "string (absolute path)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "WSLENV": {
+      "id": "V023",
+      "category": "platform_roots",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "WSL / Windows",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 329,
+          "evidence": "Registered only. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Platform-level (WSL).",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "WSL - Windows-to-Linux variable forwarding"
+      ],
+      "raw_value": null,
+      "note": "Platform-level (WSL). Not read by quantumlab. Not dead.",
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "WSL (Windows-to-Linux variable forwarding)",
+      "unverified_consumer": "None - platform-level (WSL) variable",
+      "value_observed": null,
+      "type_expected": "string (comma-separated forwarding list)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "INCLUDE": {
+      "id": "V024",
+      "category": "compiler_environment",
+      "producer_type": "environment",
+      "registry_state": "valid",
+      "registry_raw": "C:\\msys64\\ucrt64\\include;C:\\msys64\\ucrt64\\include\\cairo",
+      "source": "Windows SDK / VS / user_config",
+      "observation": "valid - C:\\msys64\\ucrt64\\include;C:\\msys64\\ucrt64\\include\\cairo",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 341,
+          "evidence": "Registered only. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Platform-level (MSVC/MinGW).",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "MSVC compiler - header search paths",
+        "MinGW/GCC - header search paths"
+      ],
+      "raw_value": "C:\\msys64\\ucrt64\\include;C:\\msys64\\ucrt64\\include\\cairo",
+      "note": "Platform-level (MSVC/MinGW). Not read by quantumlab. Not dead.",
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "MSVC/MinGW compilers (header search paths)",
+      "unverified_consumer": "None - platform-level (compiler) variable",
+      "value_observed": "C:\\msys64\\ucrt64\\include;C:\\msys64\\ucrt64\\include\\cairo",
+      "type_expected": "string (semicolon-separated paths)",
+      "type_observed": "valid",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "LIB": {
+      "id": "V025",
+      "category": "compiler_environment",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "Windows SDK / VS / user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 351,
+          "evidence": "Registered only. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Platform-level (MSVC).",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "MSVC linker - library search paths"
+      ],
+      "raw_value": null,
+      "note": "Platform-level (MSVC linker). Not read by quantumlab. Not dead.",
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "MSVC linker (library search paths)",
+      "unverified_consumer": "None - platform-level (linker) variable",
+      "value_observed": null,
+      "type_expected": "string (semicolon-separated paths)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "VS140COMNTOOLS": {
+      "id": "V026",
+      "category": "compiler_environment",
+      "producer_type": "environment",
+      "registry_state": "valid",
+      "registry_raw": "C:\\Program Files (x86)\\Microsoft Visual Studio 14.0\\Common7\\Tools\\",
+      "source": "Visual Studio 2015+ installer",
+      "observation": "valid - C:\\Program Files (x86)\\Microsoft Visual Studio 14.0\\Common7\\Tools\\",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 361,
+          "evidence": "Registered only. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Platform-level (VS2015). Contamination indicator only.",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "Visual Studio 2015 - toolchain detection"
+      ],
+      "raw_value": "C:\\Program Files (x86)\\Microsoft Visual Studio 14.0\\Common7\\Tools\\",
+      "note": "Platform-level (VS2015). Contamination indicator. Not read by quantumlab. Not dead.",
+      "scope_aware": true,
+      "classification": "no_consumer_found_in_scope",
+      "direct_reader": null,
+      "indirect_consumer": null,
+      "external_consumer": "Visual Studio 2015 (toolchain detection)",
+      "unverified_consumer": "None - platform-level (VS2015) variable",
+      "value_observed": "C:\\Program Files (x86)\\Microsoft Visual Studio 14.0\\Common7\\Tools\\",
+      "type_expected": "string (absolute path)",
+      "type_observed": "valid",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "MPLBACKEND": {
+      "id": "V027",
+      "category": "visualization",
+      "producer_type": "environment",
+      "registry_state": "not_observed",
+      "registry_raw": null,
+      "source": "OS/shell/CI/user_config",
+      "observation": "not_observed - not present in either venv",
+      "parsing": "Opaque string (via identity)",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "ENVIRONMENT_VAR_SPECS",
+          "line": 373,
+          "evidence": "Registered only. No other consumer in quantumlab."
+        }
+      ],
+      "subprocess_propagation": "Not propagated by quantumlab.",
+      "downstream_effect": "NONE in quantumlab. Library-level (matplotlib backend).",
+      "evidence_status": "verified_dead",
+      "evidence_detail": "Confirmed: only in ENVIRONMENT_VAR_SPECS. Not read by any quantumlab function.",
+      "registry_claim_verified": false,
+      "registry_claim_correct": false,
+      "quantumlab_consumer": "not_found_in_scope",
+      "wider_ecosystem_status": "unverified",
+      "ecosystem_consumers": [
+        "matplotlib - backend selection"
+      ],
+      "raw_value": null,
+      "note": "Registered and parsed but result discarded. May be read by matplotlib. NOT dead.",
+      "scope_aware": true,
+      "classification": "unverified_consumer",
+      "direct_reader": null,
+      "indirect_consumer": "matplotlib (interpreter-level, backend selection)",
+      "external_consumer": "Matplotlib rendering backend",
+      "unverified_consumer": "None in quantumlab - documented in ENVIRONMENT_VAR_SPECS but not read",
+      "value_observed": null,
+      "type_expected": "string (backend name)",
+      "type_observed": "not_observed (absent in both venv)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    },
+    "NVCC": {
+      "id": "V028",
+      "category": "executable_discovery",
+      "producer_type": "executable_discovery",
+      "registry_state": "absent",
+      "registry_raw": null,
+      "source": "CUDA Toolkit installer / PATH",
+      "observation": "absent - not found via shutil.which('nvcc')",
+      "parsing": "shutil.which('nvcc') - returns path or None. Not an env var parser.",
+      "consumer_locations": [
+        {
+          "file": "quantumlab/solvers/environment.py",
+          "symbol": "probe_site_cuda_assets()",
+          "line": 417,
+          "evidence": "for tool in ('nvidia-smi', 'nvcc', 'uv', 'git', 'ffmpeg', 'ncu', 'nsys'): p = shutil.which(tool)"
+        },
+        {
+          "file": "provenance_audit/phase1_final.py",
+          "symbol": "observe_executable_discovery()",
+          "line": 54,
+          "evidence": "path = shutil.which('nvcc')"
+        }
+      ],
+      "subprocess_propagation": "Not applicable - executable discovery, not env var.",
+      "downstream_effect": "None in quantumlab qualification. Recorded in probe_site_cuda_assets output for diagnostics only. Does not affect qualify_cuda.",
+      "evidence_status": "verified",
+      "evidence_detail": "Confirmed in environment.py:417-419 (probe_site_cuda_assets) and phase1_final.py:54. The result is recorded but does not affect the 8-stage qualification.",
+      "registry_claim_verified": true,
+      "registry_claim_correct": true,
+      "note": "Executable, not env var. Found via shutil.which. Result recorded but does not affect qualification.",
+      "quantumlab_consumer": "verified",
+      "wider_ecosystem_status": "verified_consumer",
+      "ecosystem_consumers": [
+        "quantumlab.solvers.environment.probe_site_cuda_assets() - line 417",
+        "provenance_audit.phase1_final.py:54 - shutil.which('nvcc')"
+      ],
+      "raw_value": null,
+      "scope_aware": true,
+      "classification": "direct_consumer",
+      "direct_reader": "quantumlab.solvers.environment.probe_site_cuda_assets (lines 417-419)",
+      "indirect_consumer": "Recorded in probe output for diagnostics",
+      "external_consumer": "NVCC compiler (if used for CUDA compilation)",
+      "unverified_consumer": "None - this is the direct consumer",
+      "value_observed": null,
+      "type_expected": "string (executable path) or None",
+      "type_observed": "absent (not found via shutil.which)",
+      "preservation_status": "preserved",
+      "taxonomy_version": "2.0_npc_model"
+    }
+  },
+  "classification_rationale": {
+    "scope_aware": true,
+    "principle": "A variable classified as 'not_found_in_scope' for quantumlab does not imply it is obsolete, unnecessary, or safe to remove. It only establishes that no consumer was found within the inspected QuantumLab source scope. Wider ecosystem consumers (interpreter, CPU/GPU libraries, compilers, OS, WSL, shell tooling, experiment infrastructure, visualization pipelines) may still consume these variables.",
+    "dimensions": [
+      "Layer 1 - Observation: valid/empty/absent/invalid/not_observed",
+      "Layer 2 - QuantumLab consumer: verified/partial/not_found_in_scope",
+      "Layer 3 - Wider ecosystem: verified_consumer/unverified",
+      "Layer 4 - Execution context: CPU/GPU/CUDA/Python/subprocess/compiler/shell/OS/WSL/CI/visualization",
+      "Layer 5 - Evidence: source location, execution record, hashes, artifact references"
+    ]
+  }
+}

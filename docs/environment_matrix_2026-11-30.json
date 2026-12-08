@@ -1,0 +1,86 @@
+{
+  "windows_cuda_311": {
+    "executable": "C:/Users/krist/AppData/Local/Microsoft/WindowsApps/PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0/python.exe",
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "driver": "597.06",
+    "cuda_toolkit": "13.5.0",
+    "cupy": "14.2.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "nvidia_smi": {
+      "driver_version": "597.06",
+      "memory_mb": 6144,
+      "compute_cap": "8.6"
+    },
+    "devices": 1,
+    "compute_capability": "8.6",
+    "environment_variables": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "CUDA_LAUNCH_BLOCKING": "",
+      "CUDA_PATH": "",
+      "CUDA_HOME": "",
+      "PYTHONNOUSERSITE": "",
+      "PYTHONPATH": ""
+    },
+    "test_command": "python -c \"import cupy; print(cupy.cuda.runtime.getDeviceCount())\"",
+    "artifact_hashes": {},
+    "source_revision": "49251482b74d9dd2c17c2311c786fa978700ce4a",
+    "gpu_fallback": false
+  },
+  "wsl_cuda": {
+    "executable": "wsl.exe -u krist --python",
+    "python_version": "unknown",
+    "platform": "Linux (WSL2 Ubuntu)",
+    "architecture": "x86_64",
+    "driver": "597.06",
+    "cuda_toolkit": "13.5.0",
+    "cupy": "not tested",
+    "numpy": "not tested",
+    "scipy": "not tested",
+    "nvidia_smi": "via WSL",
+    "devices": "via WSL",
+    "environment_variables": {},
+    "test_command": "wsl -u krist python -c \"import cupy; print(cupy.cuda.runtime.getDeviceCount())\"",
+    "artifact_hashes": {},
+    "source_revision": "49251482b74d9dd2c17c2311c786fa978700ce4a",
+    "gpu_fallback": false
+  },
+  "nvidia_rise": {
+    "executable": "not found",
+    "platform": "unknown",
+    "driver": "597.06",
+    "cuda_toolkit": "13.5.0",
+    "cupy": "not tested",
+    "numpy": "not tested",
+    "scipy": "not tested",
+    "environment_variables": {},
+    "test_command": "not found",
+    "artifact_hashes": {},
+    "source_revision": "49251482b74d9dd2c17c2311c786fa978700ce4a",
+    "gpu_fallback": false
+  },
+  "hermes": {
+    "executable": "C:/Users/krist/AppData/Local/Microsoft/WindowsApps/PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0/python.exe",
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "driver": "597.06",
+    "cuda_toolkit": "13.5.0",
+    "cupy": "14.2.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "environment_variables": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "CUDA_LAUNCH_BLOCKING": "",
+      "CUDA_PATH": "",
+      "CUDA_HOME": "",
+      "PATH": "/c/Users/krist/bin:..."
+    },
+    "test_command": "python -m pytest tests/",
+    "artifact_hashes": {},
+    "source_revision": "49251482b74d9dd2c17c2311c786fa978700ce4a",
+    "gpu_fallback": false
+  }
+}

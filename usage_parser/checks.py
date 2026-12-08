@@ -106,7 +106,7 @@ print('VENV=' + '{name}' + ' OK=' + str(ok) + ' REASON=' + why)
         code = code.format(audit=AUDIT, name=name)
         r = subprocess.run([venv, "-c", code], capture_output=True, text=True,
                            timeout=120, cwd=AUDIT)
-        records[name] = (r.returncode == 0, r.stdout.strip(), r.returncode)
+        records[name] = (r.returncode == 0 and "OK=True" in r.stdout, r.stdout.strip(), r.returncode)
     ok_audit, o_audit, rc_audit = records["audit"]
     ok_cu12, o_cu12, rc_cu12 = records["cu12_runtime"]
     passed = (not ok_audit and ok_cu12)

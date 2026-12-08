@@ -1,0 +1,8 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collected 0 items
+
+============================ no tests ran in 0.02s ============================

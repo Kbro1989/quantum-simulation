@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-30",
+  "repository": "Kbro1989/quantum-simulation-cpd-audit-2026-11-20",
+  "branch": "remediation/2026-11-20",
+  "head_sha": "49251482b74d9dd2c17c2311c786fa978700ce4a",
+  "git_state": {
+    "branch": "remediation/2026-11-20",
+    "modified": [
+      "quantumlab/solvers/backends.py",
+      "quantumlab/solvers/split_step_2d.py",
+      "quantumlab/solvers/split_step_3d.py",
+      "tests/test_backends.py",
+      "docs/def002_baseline.md",
+      "docs/def002_test_pattern.md",
+      "docs/def002_verification_status.md",
+      "docs/environment_matrix_2026-11-30.json",
+      "docs/execution_reality_audit_2026-11-30.json",
+      "docs/repository_environment_and_artifact_contract.md",
+      "tests/test_def002_regression.py"
+    ],
+    "untracked": [
+      "docs/def002_verification_status.md",
+      "docs/environment_matrix_2026-11-30.json",
+      "docs/execution_reality_audit_2026-11-30.json",
+      "docs/repository_environment_and_artifact_contract.md",
+      "docs/def002_baseline.md",
+      "docs/def002_test_pattern.md"
+    ]
+  },
+  "solver_files_inventory": [
+    {
+      "file": "split_step_1d.py",
+      "path": "quantumlab/solvers/split_step_1d.py",
+      "status": "modified",
+      "midpoint": "PASS",
+      "time_advancement": "PASS",
+      "source_location": "lines 52-53"
+    },
+    {
+      "file": "split_step_2d.py",
+      "path": "quantumlab/solvers/split_step_2d.py",
+      "status": "modified",
+      "midpoint": "PASS",
+      "time_advancement": "PASS",
+      "source_location": "line 54"
+    },
+    {
+      "file": "split_step_3d.py",
+      "path": "quantumlab/solvers/split_step_3d.py",
+      "status": "modified",
+      "midpoint": "PASS",
+      "time_advancement": "PASS",
+      "source_location": "line 80"
+    },
+    {
+      "file": "split_step_3d_gpu.py",
+      "path": "quantumlab/solvers/split_step_3d_gpu.py",
+      "status": "unmodified",
+      "midpoint": "PASS",
+      "time_advancement": "PASS"
+    }
+  ],
+  "benchmark_artifact_preservation": {
+    "benchmarks/output": "Preserved",
+    "validation_artifacts": "Preserved",
+    "validation_artifacts_ext": "Preserved",
+    "probes": "Preserved",
+    "evidence": "Preserved"
+  },
+  "def002_status": {
+    "implementation_corrected": "YES - source inspection complete",
+    "regression_verified": "PASSED",
+    "numerical_acceptance": "EXECUTED",
+    "gpu_consistency": "PENDING",
+    "repository_acceptance": "PENDING",
+    "classification": "IMPLEMENTATION_CORRECTED_NUMERICAL_PENDING"
+  },
+  "def002_evidence_phase3": {
+    "status": "P3_executed",
+    "convergence_output": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\benchmarks\\def002_convergence\\phase3\\1d_2d_3d_convergence.json",
+    "1d": {
+      "timesteps": [
+        0.1,
+        0.05,
+        0.025
+      ],
+      "psi_norm": 0.9413962637767148,
+      "final_time_autonomous": 0.1
+    },
+    "2d": {
+      "timesteps": [
+        0.1,
+        0.05,
+        0.025
+      ],
+      "psi_norm": 10.0,
+      "final_time_autonomous": 0.1
+    },
+    "3d": {
+      "timesteps": [
+        0.1,
+        0.05,
+        0.025
+      ],
+      "psi_norm": 9.413962637867334,
+      "final_time_autonomous": 0.1
+    }
+  }
+}

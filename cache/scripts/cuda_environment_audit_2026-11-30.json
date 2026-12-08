@@ -1,0 +1,24 @@
+{
+  "executable": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+  "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+  "platform": "win32",
+  "architecture": 9223372036854775807,
+  "cupy_version": "14.2.0",
+  "cuda_device_count": 1,
+  "compute_capability": null,
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "CUDA_LAUNCH_BLOCKING": "",
+    "CUDA_PATH": "",
+    "CUDA_HOME": "",
+    "PATH": "C:\\Users\\krist\\bin;C:\\Users\\krist\\AppData\\Local\\hermes\\tools\\git-2.56.1+1-win32-x64\\usr\\local\\bin;C:\\Users\\krist\\AppData\\Local\\hermes\\tools\\git-2.56.1+1-win32-x64\\usr\\bin;C:\\Users\\krist\\AppData\\Local\\"
+  },
+  "nvidia_smi": "597.06, 6144 MiB, 8.6",
+  "cupy_show_config": "OS                           : Windows-10-10.0.26300-SP0\nPython Version               : 3.11.9\nCuPy Version                 : 14.2.0\nCuPy Platform                : NVIDIA CUDA\nNumPy Version                : 2.4.6\nSciPy Version                : 1.17.1\nCython Build Version         : 3.2.4\nCython Runtime Version       : None\nCUDA Root                    : C:\\Users\\krist\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\nvidia",
+  "cuda_headers": {
+    "version_header": true,
+    "cublas_header": true,
+    "cufft_header": true
+  }
+}

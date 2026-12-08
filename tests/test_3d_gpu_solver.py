@@ -7,7 +7,8 @@ import numpy as np
 from quantumlab.core.grid import Grid3D
 from quantumlab.core.wavefunction import WaveFunction3D
 from quantumlab.potentials.barriers import Gaussian3DBarrier
-from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU, CUPY_AVAILABLE
+from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU
+from quantumlab.solvers.backends import cupy_available
 from quantumlab.solvers.split_step_3d import SplitStep3DSolver
 from quantumlab.observables.expectation import total_energy_expectation
 
@@ -37,7 +38,7 @@ def barrier():
 # ---------------------------------------------------------------------------
 # Norm Conservation
 # ---------------------------------------------------------------------------
-@pytest.mark.skipif(not CUPY_AVAILABLE, reason="CuPy not installed")
+@pytest.mark.skipif(not cupy_available(), reason="CuPy not installed")
 @pytest.mark.parametrize("steps", [10, 30, 100])
 def test_3d_gpu_norm_conservation(small_grid, gaussian_wf, barrier, steps):
     solver = SplitStep3DGPU(small_grid, barrier, dt=0.02)
@@ -52,7 +53,7 @@ def test_3d_gpu_norm_conservation(small_grid, gaussian_wf, barrier, steps):
 # ---------------------------------------------------------------------------
 # Energy Conservation (time-independent potential => dE/dt = 0)
 # ---------------------------------------------------------------------------
-@pytest.mark.skipif(not CUPY_AVAILABLE, reason="CuPy not installed")
+@pytest.mark.skipif(not cupy_available(), reason="CuPy not installed")
 def test_3d_gpu_energy_conservation(small_grid, gaussian_wf, barrier):
     solver = SplitStep3DGPU(small_grid, barrier, dt=0.02)
     E_initial = total_energy_expectation(gaussian_wf, barrier)
@@ -69,7 +70,7 @@ def test_3d_gpu_energy_conservation(small_grid, gaussian_wf, barrier):
 # ---------------------------------------------------------------------------
 # CPU / GPU Parity
 # ---------------------------------------------------------------------------
-@pytest.mark.skipif(not CUPY_AVAILABLE, reason="CuPy not installed")
+@pytest.mark.skipif(not cupy_available(), reason="CuPy not installed")
 def test_3d_gpu_matches_cpu(small_grid, gaussian_wf, barrier):
     """
     GPU and CPU solvers must produce numerically identical results.
@@ -91,7 +92,7 @@ def test_3d_gpu_matches_cpu(small_grid, gaussian_wf, barrier):
 # ---------------------------------------------------------------------------
 # step_sequence batch mode (zero PCI-E bottleneck)
 # ---------------------------------------------------------------------------
-@pytest.mark.skipif(not CUPY_AVAILABLE, reason="CuPy not installed")
+@pytest.mark.skipif(not cupy_available(), reason="CuPy not installed")
 def test_step_sequence_matches_individual_steps(small_grid, gaussian_wf, barrier):
     """step_sequence(N) must produce the same final state as N individual step() calls."""
     solver_seq = SplitStep3DGPU(small_grid, barrier, dt=0.02)
@@ -133,7 +134,7 @@ def test_cpu_fallback_produces_valid_result():
 # ---------------------------------------------------------------------------
 # Different Potentials
 # ---------------------------------------------------------------------------
-@pytest.mark.skipif(not CUPY_AVAILABLE, reason="CuPy not installed")
+@pytest.mark.skipif(not cupy_available(), reason="CuPy not installed")
 @pytest.mark.parametrize("V0,width", [(1.0, 2.0), (8.0, 1.0), (15.0, 6.0)])
 def test_norm_conservation_varied_potentials(small_grid, gaussian_wf, V0, width):
     potential = Gaussian3DBarrier(V0=V0, width=width)
@@ -148,6 +149,7 @@ def test_norm_conservation_varied_potentials(small_grid, gaussian_wf, V0, width)
 # ---------------------------------------------------------------------------
 # Backend property
 # ---------------------------------------------------------------------------
+@pytest.mark.skipif(not cupy_available(), reason='CuPy with a CUDA device is not available')
 def test_backend_property(small_grid, barrier):
     solver = SplitStep3DGPU(small_grid, barrier, dt=0.02)
     assert solver.backend in ("cupy", "scipy-cpu")

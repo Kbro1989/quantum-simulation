@@ -1,0 +1,19 @@
+{
+  "grid_N": 48,
+  "shape": [
+    48,
+    48,
+    48
+  ],
+  "dtype": "complex128",
+  "sha256": "42944811b96e8f0e418eac7ccff2b9c06395e17fab0953f88fa55216ccfc235a",
+  "size_bytes": 1769472,
+  "grid_config": {
+    "x_min": -6.0,
+    "x_max": 6.0,
+    "y_min": -6.0,
+    "y_max": 6.0,
+    "z_min": -6.0,
+    "z_max": 6.0
+  }
+}

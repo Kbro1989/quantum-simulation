@@ -1,0 +1,116 @@
+{
+  "phase1_execution_reality_audit": {
+    "timestamp": "2026-11-30T03:05:00Z",
+    "architect": "Kbro1989",
+    "github": "Kbro1989/quantum-simulation-cpd-audit-2026-11-20",
+    "local_head": "49251482b74d9dd2c17c2311c786fa978700ce4a",
+    "github_head": "ccb786abba1ba47c952661629e9784f4a20411b3",
+    "local_commit_date": "2026-11-29T20:14:26-06:00",
+    "environments": [
+      {
+        "name": "windows_cuda_311",
+        "primary": true,
+        "executable": "C:/Users/krist/AppData/Local/Microsoft/WindowsApps/PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0/python.exe",
+        "python_version": "3.11.9",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "architecture": "AMD64",
+        "driver": "597.06",
+        "cuda_toolkit": "13.5.0",
+        "cublas_header": true,
+        "cufft_header": true,
+        "cupy": "14.2.0",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "nvidia_smi": {
+          "driver_version": "597.06",
+          "memory_mb": 6144,
+          "compute_cap": "8.6"
+        },
+        "cuda_device_count": 1,
+        "compute_capability": "8.6",
+        "environment_variables": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "CUDA_LAUNCH_BLOCKING": "",
+          "CUDA_PATH": "",
+          "CUDA_HOME": "",
+          "PYTHONNOUSERSITE": "",
+          "PYTHONPATH": ""
+        },
+        "backend_resolution": {
+          "requested": "auto",
+          "resolved": "cupy",
+          "device_id": 0
+        },
+        "gpu_step_test": {
+          "description": "3D split-step GPU step execution",
+          "grid": "Grid3D(32,-6,6,32,-6,6,32,-6,6)",
+          "wf0": "Gaussian3D(0.5,0,0,0.5,0,0,1,1,1)",
+          "steps": 50,
+          "time": 0.2939,
+          "psi_type": "numpy.ndarray",
+          "psi_shape": "(32,32,32)",
+          "psi_norm": 184.7262,
+          "result": "PASS"
+        }
+      },
+      {
+        "name": "wsl2_cuda",
+        "executable": "wsl.exe -u krist --python",
+        "python_version": "unknown",
+        "platform": "Linux (WSL2 Ubuntu)",
+        "architecture": "x86_64",
+        "driver": "597.06",
+        "cuda_toolkit": "13.5.0",
+        "cupy": "not tested",
+        "numpy": "not tested",
+        "scipy": "not tested",
+        "nvidia_smi": "via WSL",
+        "devices": "via WSL",
+        "test_command": "wsl -u krist python -c \"import cupy; print(cupy.cuda.runtime.getDeviceCount())\"",
+        "artifact_hashes": {},
+        "source_revision": "49251482b74d9dd2c17c2311c786fa978700ce4a",
+        "gpu_fallback": false
+      },
+      {
+        "name": "hermes",
+        "executable": "C:/Users/krist/AppData/Local/Microsoft/WindowsApps/PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0/python.exe",
+        "python_version": "3.11.9",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "architecture": "AMD64",
+        "driver": "597.06",
+        "cuda_toolkit": "13.5.0",
+        "cupy": "14.2.0",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "environment_variables": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "CUDA_LAUNCH_BLOCKING": "",
+          "CUDA_PATH": "",
+          "CUDA_HOME": "",
+          "PATH": "/c/Users/krist/bin:..."
+        },
+        "test_command": "python -m pytest tests/",
+        "artifact_hashes": {},
+        "source_revision": "49251482b74d9dd2c17c2311c786fa978700ce4a",
+        "gpu_fallback": false
+      }
+    ],
+    "execution_qualification": {
+      "hardware_reality": "PASS - RTX A1000, driver 597.06, 6GB VRAM, compute capability 8.6",
+      "cuda_toolchain": "PASS - CUDA Toolkit 13.5.0, nvcc, headers, libraries, runtime DLLs all present",
+      "python_environment": "PASS - Python 3.11.9, CuPy 14.2.0, NumPy 2.4.6, SciPy 1.17.1",
+      "backend_detection": "PASS - get_backend auto -> cupy, device 0, CuPy 14.2.0",
+      "application_execution": "PASS - runner -> solver -> GPU step 0.29s, psi on GPU, norm preserved",
+      "numerical_acceptance": "PENDING - requires CPU/GPU parity test next"
+    },
+    "git_reconciliation": {
+      "github_head": "ccb786abba1ba47c952661629e9784f4a20411b3",
+      "github_commit_date": "2026-11-23",
+      "local_head": "49251482b74d9dd2c17c2311c786fa978700ce4a",
+      "local_commit_date": "2026-11-29T20:14:26-06:00",
+      "local_commits_since_github": 11,
+      "remediation_branch": "remediation/2026-11-20",
+      "note": "GitHub reports commits dated Nov 22-23, 2026. Local remediation work on Nov 29 is separate."
+    }
+  }
+}

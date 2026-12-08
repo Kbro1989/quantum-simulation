@@ -1,0 +1,111 @@
+{
+  "manifest_version": "1.0",
+  "audit_date": "2026-12-08",
+  "scope": "Read-only. No installation, no environment modification.",
+  "environments": {
+    ".venv_p3_cu12_runtime": {
+      "environment": "not conda",
+      "cuda_path": "NOT SET",
+      "cuda_home": "NOT SET",
+      "cuda_root": "NOT SET",
+      "cupy_cuda_lib_path": "NOT SET",
+      "cuda_pathfinder_version": "1.9.1",
+      "header_nvrtc": "LocatedHeaderDir(abs_path='C:\\\\Users\\\\krist\\\\Desktop\\\\quantum-simulation-cpd-audit-2026-11-20\\\\.venv_p3_cu12_runtime\\\\Lib\\\\site-packages\\\\nvidia\\\\cuda_nvrtc\\\\include', found_via='site-packages')",
+      "header_cudart": "LocatedHeaderDir(abs_path='C:\\\\Users\\\\krist\\\\Desktop\\\\quantum-simulation-cpd-audit-2026-11-20\\\\.venv_p3_cu12_runtime\\\\Lib\\\\site-packages\\\\nvidia\\\\cuda_runtime\\\\include', found_via='site-packages')",
+      "header_cufft": "LocatedHeaderDir(abs_path='C:\\\\Users\\\\krist\\\\Desktop\\\\quantum-simulation-cpd-audit-2026-11-20\\\\.venv_p3_cu12_runtime\\\\Lib\\\\site-packages\\\\nvidia\\\\cufft\\\\include', found_via='site-packages')",
+      "lib_nvrtc": "LoadedDL(abs_path='C:\\\\Users\\\\krist\\\\Desktop\\\\quantum-simulation-cpd-audit-2026-11-20\\\\.venv_p3_cu12_runtime\\\\Lib\\\\site-packages\\\\nvidia\\\\cuda_nvrtc\\\\bin\\\\nvrtc64_120_0.dll', was_already_loaded_from_elsewhere=False, _handle_uint=140717414416384, found_via='site-packages')",
+      "lib_cufft": "LoadedDL(abs_path='C:\\\\Users\\\\krist\\\\Desktop\\\\quantum-simulation-cpd-audit-2026-11-20\\\\.venv_p3_cu12_runtime\\\\Lib\\\\site-packages\\\\nvidia\\\\cufft\\\\bin\\\\cufft64_11.dll', was_already_loaded_from_elsewhere=False, _handle_uint=140716732448768, found_via='site-packages')",
+      "lib_cudart": "LoadedDL(abs_path='C:\\\\Users\\\\krist\\\\Desktop\\\\quantum-simulation-cpd-audit-2026-11-20\\\\.venv_p3_cu12_runtime\\\\Lib\\\\site-packages\\\\nvidia\\\\cuda_runtime\\\\bin\\\\cudart64_12.dll', was_already_loaded_from_elsewhere=False, _handle_uint=140722999263232, found_via='site-packages')",
+      "which_nvcc": null,
+      "which_nvidia-smi": "C:\\Windows\\system32\\nvidia-smi.EXE"
+    },
+    ".venv_p3_audit": {
+      "environment": "not conda",
+      "cuda_path": "NOT SET",
+      "cuda_home": "NOT SET",
+      "cuda_root": "NOT SET",
+      "cupy_cuda_lib_path": "NOT SET",
+      "cuda_pathfinder_version": "1.9.1",
+      "header_nvrtc": null,
+      "header_cudart": null,
+      "header_cufft": null,
+      "lib_nvrtc": "error: Failure finding \"known nvrtc DLL\": No such file: known nvrtc DLL, No such file: known nvrtc DLL\n",
+      "lib_cufft": "error: Failure finding \"known cufft DLL\": No such file: known cufft DLL, No such file: known cufft DLL\n",
+      "lib_cudart": "error: Failure finding \"known cudart DLL\": No such file: known cudart DLL, No such file: known cudart DLL\n",
+      "which_nvcc": null,
+      "which_nvidia-smi": "C:\\Windows\\system32\\nvidia-smi.EXE"
+    },
+    "system_windowsapps_3.11": {
+      "environment": "not conda",
+      "cuda_path": "NOT SET",
+      "cuda_home": "NOT SET",
+      "cuda_root": "NOT SET",
+      "cupy_cuda_lib_path": "NOT SET",
+      "cuda_pathfinder_version": "1.9.1",
+      "header_nvrtc": "LocatedHeaderDir(abs_path='C:\\\\Users\\\\krist\\\\AppData\\\\Local\\\\Packages\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\LocalCache\\\\local-packages\\\\Python311\\\\site-packages\\\\nvidia\\\\cu13\\\\include', found_via='site-packages')",
+      "header_cudart": "LocatedHeaderDir(abs_path='C:\\\\Users\\\\krist\\\\AppData\\\\Local\\\\Packages\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\LocalCache\\\\local-packages\\\\Python311\\\\site-packages\\\\nvidia\\\\cu13\\\\include', found_via='site-packages')",
+      "header_cufft": "LocatedHeaderDir(abs_path='C:\\\\Users\\\\krist\\\\AppData\\\\Local\\\\Packages\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\LocalCache\\\\local-packages\\\\Python311\\\\site-packages\\\\nvidia\\\\cu13\\\\include', found_via='site-packages')",
+      "lib_nvrtc": "LoadedDL(abs_path='C:\\\\Users\\\\krist\\\\AppData\\\\Local\\\\Packages\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\LocalCache\\\\local-packages\\\\Python311\\\\site-packages\\\\nvidia\\\\cu13\\\\bin\\\\x86_64\\\\nvrtc64_130_0.dll', was_already_loaded_from_elsewhere=False, _handle_uint=140717392461824, found_via='site-packages')",
+      "lib_cufft": "LoadedDL(abs_path='C:\\\\Users\\\\krist\\\\AppData\\\\Local\\\\Packages\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\LocalCache\\\\local-packages\\\\Python311\\\\site-packages\\\\nvidia\\\\cu13\\\\bin\\\\x86_64\\\\cufft64_12.dll', was_already_loaded_from_elsewhere=False, _handle_uint=140717153058816, found_via='site-packages')",
+      "lib_cudart": "LoadedDL(abs_path='C:\\\\Users\\\\krist\\\\AppData\\\\Local\\\\Packages\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\LocalCache\\\\local-packages\\\\Python311\\\\site-packages\\\\nvidia\\\\cu13\\\\bin\\\\x86_64\\\\cudart64_13.dll', was_already_loaded_from_elsewhere=False, _handle_uint=140722999263232, found_via='site-packages')",
+      "which_nvcc": null,
+      "which_nvidia-smi": "C:\\Windows\\system32\\nvidia-smi.EXE"
+    }
+  },
+  "system_toolkit": {
+    "cuda_path_env": "NOT SET",
+    "cuda_home_env": "NOT SET",
+    "system_installation": {
+      "path": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5",
+      "exists": true,
+      "nvcc": true,
+      "headers": true,
+      "version": "13.5"
+    },
+    "note": "CUDA_PATH is NOT set in the current process. System toolkit exists but is not referenced by any venv."
+  },
+  "venv_p3_cu12_runtime": {
+    "python": ".venv_p3_cu12_runtime/Scripts/python.exe",
+    "pip_packages": {
+      "cupy-cuda12x": "14.2.0",
+      "nvidia-cuda-nvrtc-cu12": "12.9.86",
+      "nvidia-cuda-runtime-cu12": "12.9.79",
+      "nvidia-cufft-cu12": "11.4.1.4",
+      "nvidia-nvjitlink-cu12": "12.9.86",
+      "nvidia-curand-cu12": "MISSING",
+      "cuda-pathfinder": "1.9.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    },
+    "cuda_path_env": "NOT SET",
+    "note": "Uses Python-managed CUDA 12.x components. nvidia-curand-cu12 is MISSING. 4 of 5 target wheels present."
+  },
+  "venv_p3_audit": {
+    "python": ".venv_p3_audit/Scripts/python.exe",
+    "pip_packages": {
+      "cupy-cuda12x": "14.2.0",
+      "cuda-pathfinder": "1.9.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    },
+    "cuda_path_env": "NOT SET",
+    "note": "Has CuPy but NO nvidia-* pip packages. Relies on system or other CUDA source for libraries. CPU-only by design."
+  },
+  "system_windowsapps_3.11": {
+    "python": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\python3.11.exe",
+    "pip_packages": {
+      "cupy-cuda13x": "14.2.0",
+      "nvidia-cuda-nvrtc": "13.5.37",
+      "nvidia-cuda-runtime": "13.5.37",
+      "nvidia-cufft": "12.5.0.14",
+      "nvidia-nvjitlink": "13.5.37",
+      "nvidia-ml-py": "13.615.71",
+      "cuda-toolkit": "13.5.0",
+      "cuda-pathfinder": "1.9.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    },
+    "cuda_path_env": "NOT SET",
+    "note": "System Python has CUDA 13.x packages (not cu12). Different version family from the venvs. This is the 'outside the audit repo' environment that was checked."
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "manifest_version": "1.0",
+  "audit_date": "2026-12-08",
+  "description": "Side-by-side comparison of .venv_p3_cu12_runtime, .venv_p3_audit, system Python 3.11. Preserves environment boundaries.",
+  "integrity_rules": [
+    "R1: Preserve environment boundaries",
+    "R2: Side-by-side only, no normalization",
+    "R3: Read-only"
+  ],
+  "environments": {
+    ".venv_p3_cu12_runtime": {
+      "python_version": "3.11",
+      "role": "GPU-capable runtime environment (CUDA 12.9 target)",
+      "cuda_path_env": "NOT SET",
+      "pip_packages": {
+        "cupy-cuda12x": "14.2.0",
+        "nvidia-cuda-nvrtc-cu12": "12.9.86",
+        "nvidia-cuda-runtime-cu12": "12.9.79",
+        "nvidia-cufft-cu12": "11.4.1.4",
+        "nvidia-nvjitlink-cu12": "12.9.86",
+        "nvidia-curand-cu12": "MISSING",
+        "cuda-pathfinder": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+      },
+      "library_resolution": {
+        "nvrtc": {
+          "header": "site-packages",
+          "library": "site-packages",
+          "version": "12.9.86"
+        },
+        "cufft": {
+          "header": "site-packages",
+          "library": "site-packages",
+          "version": "11.4.1.4"
+        },
+        "cudart": {
+          "header": "site-packages",
+          "library": "site-packages",
+          "version": "12.9.79"
+        }
+      },
+      "nvcc_on_path": false,
+      "nvidia_smi_on_path": true,
+      "qualification_result": "PASSED (8/8 stages)",
+      "system_toolkit_used": false,
+      "notes": [
+        "4 of 5 nvidia-* cu12 packages installed",
+        "nvidia-curand-cu12 missing but not required by QuantumLab",
+        "All resolved from site-packages, not system toolkit",
+        "nvcc not on PATH",
+        "CUDA_PATH not set - pip packages provide all components"
+      ]
+    },
+    ".venv_p3_audit": {
+      "python_version": "3.11",
+      "role": "CPU-only audit environment (intentional)",
+      "cuda_path_env": "NOT SET",
+      "pip_packages": {
+        "cupy-cuda12x": "14.2.0",
+        "cuda-pathfinder": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+      },
+      "library_resolution": {
+        "nvrtc": {
+          "header": "NOT FOUND",
+          "library": "NOT FOUND",
+          "version": "N/A"
+        },
+        "cufft": {
+          "header": "NOT FOUND",
+          "library": "NOT FOUND",
+          "version": "N/A"
+        },
+        "cudart": {
+          "header": "NOT FOUND",
+          "library": "NOT FOUND",
+          "version": "N/A"
+        }
+      },
+      "nvcc_on_path": false,
+      "nvidia_smi_on_path": true,
+      "qualification_result": "NOT APPLICABLE (CPU-only by design)",
+      "system_toolkit_used": false,
+      "notes": [
+        "CPU-only by design - no nvidia-* pip packages",
+        "Has cupy-cuda12x but no CUDA components",
+        "Any CUDA library resolution fails",
+        "Do NOT install NVIDIA packages here - would compromise CPU comparison role"
+      ]
+    },
+    "system_windowsapps_3.11": {
+      "python_version": "3.11",
+      "role": "System Python outside the audit repo",
+      "cuda_path_env": "NOT SET",
+      "pip_packages": {
+        "cupy-cuda13x": "14.2.0",
+        "nvidia-cuda-nvrtc": "13.5.37",
+        "nvidia-cuda-runtime": "13.5.37",
+        "nvidia-cufft": "12.5.0.14",
+        "nvidia-nvjitlink": "13.5.37",
+        "nvidia-ml-py": "13.615.71",
+        "cuda-toolkit": "13.5.0",
+        "cuda-pathfinder": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "torch": "2.14.0",
+        "torchvision": "0.29.0",
+        "pytorch-lightning": "2.6.6",
+        "torchmetrics": "1.9.0"
+      },
+      "library_resolution": {
+        "nvrtc": {
+          "header": "site-packages (cu13)",
+          "library": "site-packages (cu13)",
+          "version": "13.5.37"
+        },
+        "cufft": {
+          "header": "site-packages (cu13)",
+          "library": "site-packages (cu13)",
+          "version": "12.5.0.14"
+        },
+        "cudart": {
+          "header": "site-packages (cu13)",
+          "library": "site-packages (cu13)",
+          "version": "13.5.37"
+        }
+      },
+      "nvcc_on_path": false,
+      "nvidia_smi_on_path": true,
+      "qualification_result": "NOT TESTED (not the audit target)",
+      "system_toolkit_used": false,
+      "notes": [
+        "CUDA 13.x version family (not cu12)",
+        "Has system-wide nvidia-* cu13 packages",
+        "Also has PyTorch, torchvision, pytorch-lightning, torchmetrics",
+        "NOT the audit target - checked as 'outside the audit repo' per user request",
+        "CUDA 13.5 system toolkit exists at C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5"
+      ]
+    }
+  },
+  "side_by_side_comparison": {
+    "python_version": {
+      "runtime": "3.11",
+      "audit": "3.11",
+      "system": "3.11"
+    },
+    "cupy_variant": {
+      "runtime": "cupy-cuda12x",
+      "audit": "cupy-cuda12x",
+      "system": "cupy-cuda13x"
+    },
+    "cuda_version_family": {
+      "runtime": "12.9.x",
+      "audit": "NONE",
+      "system": "13.5.x"
+    },
+    "nvidia_packages_count": {
+      "runtime": "4 (of 5)",
+      "audit": "0",
+      "system": "4 (cu13) + cuda-toolkit"
+    },
+    "nvidia_curand": {
+      "runtime": "MISSING",
+      "audit": "MISSING",
+      "system": "MISSING"
+    },
+    "nvcc_on_path": {
+      "runtime": false,
+      "audit": false,
+      "system": false
+    },
+    "nvidia_smi_on_path": {
+      "runtime": true,
+      "audit": true,
+      "system": true
+    },
+    "library_resolution": {
+      "runtime": "site-packages (cu12)",
+      "audit": "FAIL",
+      "system": "site-packages (cu13)"
+    },
+    "qualification": {
+      "runtime": "PASSED 8/8",
+      "audit": "N/A",
+      "system": "NOT TESTED"
+    },
+    "role": {
+      "runtime": "GPU runtime (target)",
+      "audit": "CPU-only audit (intentional)",
+      "system": "Outside audit repo (separate family)"
+    }
+  },
+  "environment_boundary_assertions": [
+    "Components in .venv_p3_cu12_runtime (cu12) are NOT available in .venv_p3_audit or system 3.11",
+    "Components in system 3.11 (cu13) are NOT available in either venv",
+    "The system toolkit v13.5 on disk is NOT used by any venv",
+    "nvcc is NOT on PATH in any environment",
+    "CUDA_PATH is NOT set in any environment"
+  ]
+}

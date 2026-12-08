@@ -1,0 +1,1142 @@
+{
+  "suite": "cpd_quantum_3d_asset_suite",
+  "purpose": "Real geometry (PLY/OBJ) from quantumlab physics, plus PNG/GIF evidence per tested output, plus measured GPU/CPU parity. Replaces the PNG-over-time-only 3D claim.",
+  "repository": "C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main",
+  "repository_head": "44f30e30654c064b75f760833741ab55b392ff20",
+  "isosurface_levels_fraction_of_rho_max": [
+    0.5,
+    0.15,
+    0.03
+  ],
+  "cases": [
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p03",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p03_k000.ply",
+        "sha256": "88f7bf44c2a66d8452ab69dbc1f534b1653d10296e740a7d19278d9817c5b0c4",
+        "bytes": 136178,
+        "readback_ok": true,
+        "frame": "k000",
+        "density": "0p03"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p03",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p03_k010.ply",
+        "sha256": "63e03b37c57d6a1476931c485eaf32570c116726223bb70b3d65a9a19215a360",
+        "bytes": 146026,
+        "readback_ok": true,
+        "frame": "k010",
+        "density": "0p03"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p03",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p03_k020.ply",
+        "sha256": "bf189e45d3ff8ab2cdc15eb3f3f799209369d3dd01106c5d9766031fb652744a",
+        "bytes": 148070,
+        "readback_ok": true,
+        "frame": "k020",
+        "density": "0p03"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p03",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p03_k030.ply",
+        "sha256": "306d626db97785707364fde69bbd6a8be23a7d1dd20b6ca5cd8a6dc4b4ac486d",
+        "bytes": 153383,
+        "readback_ok": true,
+        "frame": "k030",
+        "density": "0p03"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p03",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p03_k040.ply",
+        "sha256": "86014b3b2a2ff9f096ce22e0d759c0e4acc6ec59e2f7e543ce10b382ae098b82",
+        "bytes": 167468,
+        "readback_ok": true,
+        "frame": "k040",
+        "density": "0p03"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p15",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p15_k000.ply",
+        "sha256": "105ee33829ebec10256f6b7498756fa77504fb4ee15405e7d9ebc30826e31cc9",
+        "bytes": 59523,
+        "readback_ok": true,
+        "frame": "k000",
+        "density": "0p15"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p15",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p15_k010.ply",
+        "sha256": "c52e09ccfef09414670ef23671c327128f0659ddcae9fe5eeb57420e1d27c56e",
+        "bytes": 72644,
+        "readback_ok": true,
+        "frame": "k010",
+        "density": "0p15"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p15",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p15_k020.ply",
+        "sha256": "54d3795c0e28d01d963c9658da2b8cafbc97906c832cc164ae0a495b173aeb1e",
+        "bytes": 79327,
+        "readback_ok": true,
+        "frame": "k020",
+        "density": "0p15"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p15",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p15_k030.ply",
+        "sha256": "4b07e302546ec1dddfdc49e4f83e3b3524337bb2beddcbc32619059bddaca1c1",
+        "bytes": 90149,
+        "readback_ok": true,
+        "frame": "k030",
+        "density": "0p15"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p15",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p15_k040.ply",
+        "sha256": "158799626cbdb73c4831be122dc3869910593406ebac98bc63a031f67f145db1",
+        "bytes": 88942,
+        "readback_ok": true,
+        "frame": "k040",
+        "density": "0p15"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p5",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p5_k000.ply",
+        "sha256": "337998edb4a8bca413016cbe7960a432a6216e49cbee5248d0fa06b43fedbf49",
+        "bytes": 14798,
+        "readback_ok": true,
+        "frame": "k000",
+        "density": "0p5"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p5",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p5_k010.ply",
+        "sha256": "9b91984048dff7bce1fc76d40c8701330b2d91125b3e864d03faf95d26cb554d",
+        "bytes": 23802,
+        "readback_ok": true,
+        "frame": "k010",
+        "density": "0p5"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p5",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p5_k020.ply",
+        "sha256": "5ab6b90c9bc9aaae4080abfb14ef7dddbdd75df646c1b48d8354ab6f43cc0a41",
+        "bytes": 25066,
+        "readback_ok": true,
+        "frame": "k020",
+        "density": "0p5"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p5",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p5_k030.ply",
+        "sha256": "cceebad9096b381ac37de5c307d008cb36be87acb54a239388349a0d76258b8d",
+        "bytes": 27519,
+        "readback_ok": true,
+        "frame": "k030",
+        "density": "0p5"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": "0p5",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "A_vortex_line/vortex_line_global_0p5_k040.ply",
+        "sha256": "c6c42d139d571e5959e840261b1f13251389d3a1e2d2c288a8eafab7cc3f8a2d",
+        "bytes": 29053,
+        "readback_ok": true,
+        "frame": "k040",
+        "density": "0p5"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_vortex_diagnostics_2026-11-22.py",
+      "threshold_mode": "GLOBAL_FIXED"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "A_vortex_line/vortex_line_evolution.gif",
+        "sha256": "20eaa04a6471d72dc1069d7863e7ee90ea8357e6b8bd4872b19a4b58e185d62d",
+        "bytes": 235847,
+        "readback_ok": true,
+        "kind": "png",
+        "frame": "vortex_line_evolution",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "A_vortex_line/vortex_line_evolution_v2.gif",
+        "sha256": "44b4251b32c92e7f7458f1c48ab8e86227b694267929e9e07a1f979e9d42f768",
+        "bytes": 236635,
+        "readback_ok": true,
+        "kind": "png",
+        "frame": "vortex_line_evolution_v2",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "A_vortex_line/vortex_line_frame_000.png",
+        "sha256": "835e3b6df868eab97e0756983c26835acee86b5988b3848145ee4b1fcec0d46f",
+        "bytes": 206499,
+        "readback_ok": true,
+        "kind": "png",
+        "frame": "vortex_line_frame_000",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "A_vortex_line/vortex_line_frame_010.png",
+        "sha256": "ad730f9b1497c7790f79393192fe3509c2ad2a664d571e8958f3c942ee516fed",
+        "bytes": 198474,
+        "readback_ok": true,
+        "kind": "png",
+        "frame": "vortex_line_frame_010",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "A_vortex_line/vortex_line_frame_020.png",
+        "sha256": "732d458f8e7ad55286d40ae7e62de02975db58f8506762ee0df254d4745ce4e2",
+        "bytes": 201840,
+        "readback_ok": true,
+        "kind": "png",
+        "frame": "vortex_line_frame_020",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "A_vortex_line/vortex_line_frame_030.png",
+        "sha256": "f1cef68d717245e11bac557e5623480ad5e07a5fced7e9d5172a19cbb1b4ff0e",
+        "bytes": 210841,
+        "readback_ok": true,
+        "kind": "png",
+        "frame": "vortex_line_frame_030",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "A_vortex_line",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "A_vortex_line/vortex_line_frame_040.png",
+        "sha256": "91af789098651f64c3c39852b462635cd5948dd1ad2cdd1f882aa9e70bed5c2e",
+        "bytes": 214729,
+        "readback_ok": true,
+        "kind": "png",
+        "frame": "vortex_line_frame_040",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "B_bec_ground_state/bec_ground_state_evolution.gif",
+        "sha256": "3793f4305a1d0af1af4ebea8b891580dbe64a47a155b1df6f06580a602efeb40",
+        "bytes": 102549,
+        "readback_ok": true,
+        "kind": "gif",
+        "frame": "bec_ground_state_evolution.gif",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "B_bec_ground_state/bec_ground_state_frame_100.png",
+        "sha256": "e274ea9b26cf5148a8d3ea8a9c817763b05ea595d673279b1f95ebe0bd4929d1",
+        "bytes": 225160,
+        "readback_ok": true,
+        "kind": "png",
+        "frame": "bec_ground_state_frame_100.png",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "B_bec_ground_state/bec_ground_state_frame_200.png",
+        "sha256": "8383b3a28b4b7b9f8b6e849a583bb4695c41f88d20b1ddaacf8beb75accb1e5a",
+        "bytes": 230039,
+        "readback_ok": true,
+        "kind": "png",
+        "frame": "bec_ground_state_frame_200.png",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "evidence": {
+        "path": "B_bec_ground_state/bec_ground_state_frame_300.png",
+        "sha256": "0bc07b236f17157d469f690de950137f4ad2c9073b8531acfad4f18e188499c8",
+        "bytes": 230307,
+        "readback_ok": true,
+        "kind": "png",
+        "frame": "bec_ground_state_frame_300.png",
+        "source": "inventory"
+      },
+      "meta": {
+        "source": "inventory",
+        "type": "evidence"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "PLACEHOLDER",
+      "threshold_mode": "N/A"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "B_bec_ground_state/bec_ground_state_rho_0p03.obj",
+        "sha256": "c245aa071ead7806847405baded3b6ee9bd82db72bbebe3527aa5d55227eb0ce",
+        "bytes": 114994,
+        "readback_ok": true
+      },
+      "meta": {
+        "source": "verified",
+        "type": "mesh_format"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case B)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level_fraction": "0p03",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "B_bec_ground_state/bec_ground_state_rho_0p03.ply",
+        "sha256": "828bfe0b09187b7a728b75f792e1621ed4b395fba5c229386e989938fbf8b638",
+        "bytes": 94389,
+        "readback_ok": true,
+        "frame": "single",
+        "density": "0p03"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "verified",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case B)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "B_bec_ground_state/bec_ground_state_rho_0p15.obj",
+        "sha256": "47c6f328e3471d207f83e1af5a316760dc517254b94f1fe1ce8ddc1d24b11bb8",
+        "bytes": 91161,
+        "readback_ok": true
+      },
+      "meta": {
+        "source": "verified",
+        "type": "mesh_format"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case B)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level_fraction": "0p15",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "B_bec_ground_state/bec_ground_state_rho_0p15.ply",
+        "sha256": "cf51038381d93e873430628aecc3a497380664d15d3c566835552785c5ec216e",
+        "bytes": 74636,
+        "readback_ok": true,
+        "frame": "single",
+        "density": "0p15"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "verified",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case B)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "B_bec_ground_state/bec_ground_state_rho_0p5.obj",
+        "sha256": "38160c2de95d2ef4b2aaf91976f76d99fb19eb824301825f697c28943ff4c921",
+        "bytes": 55876,
+        "readback_ok": true
+      },
+      "meta": {
+        "source": "verified",
+        "type": "mesh_format"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case B)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "B_bec_ground_state",
+      "level_fraction": "0p5",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "B_bec_ground_state/bec_ground_state_rho_0p5.ply",
+        "sha256": "3694bf8510ce7e9b03d6ccb565fb4092712d6c814a3376f143765e615733e8fa",
+        "bytes": 45743,
+        "readback_ok": true,
+        "frame": "single",
+        "density": "0p5"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "verified",
+        "type": "iso_surface"
+      },
+      "backend": "CPU/NumPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case B)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "C_gpu_parity",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "C_gpu_parity/gpu_parity_rho_0p03.obj",
+        "sha256": "3cd96f79047aa1a3c72cc4c10aa2ac9d792319bedef77356d0028a0dd7556a92",
+        "bytes": 216031,
+        "readback_ok": true
+      },
+      "meta": {
+        "source": "verified",
+        "type": "mesh_format"
+      },
+      "backend": "GPU/CuPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case C)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "C_gpu_parity",
+      "level_fraction": "0p03",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "C_gpu_parity/gpu_parity_rho_0p03.ply",
+        "sha256": "25e140960d8cebbe28c7cae720ca41ac835fe60d546b1bfa5e8a2d63cad5975b",
+        "bytes": 182330,
+        "readback_ok": true,
+        "frame": "single",
+        "density": "0p03"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "verified",
+        "type": "iso_surface"
+      },
+      "backend": "GPU/CuPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case C)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "C_gpu_parity",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "C_gpu_parity/gpu_parity_rho_0p15.obj",
+        "sha256": "01f5a2845adb7cf186f1eb1ffd4a8df011ee267ca0dffe475612be3af24d8639",
+        "bytes": 127392,
+        "readback_ok": true
+      },
+      "meta": {
+        "source": "verified",
+        "type": "mesh_format"
+      },
+      "backend": "GPU/CuPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case C)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "C_gpu_parity",
+      "level_fraction": "0p15",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "C_gpu_parity/gpu_parity_rho_0p15.ply",
+        "sha256": "1895036f1ea41a1e67805ba020f93f2a53698daf8c7f68cd7f9e541e606455c6",
+        "bytes": 107178,
+        "readback_ok": true,
+        "frame": "single",
+        "density": "0p15"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "verified",
+        "type": "iso_surface"
+      },
+      "backend": "GPU/CuPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case C)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "C_gpu_parity",
+      "level_fraction": null,
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "obj": {
+        "path": "C_gpu_parity/gpu_parity_rho_0p5.obj",
+        "sha256": "34447dc4242a45cf5e5fd3bc70429654dd2d08b82fc2d87669bfe0f11cbf053a",
+        "bytes": 52606,
+        "readback_ok": true
+      },
+      "meta": {
+        "source": "verified",
+        "type": "mesh_format"
+      },
+      "backend": "GPU/CuPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case C)",
+      "threshold_mode": "FRAME_RELATIVE"
+    },
+    {
+      "case": "C_gpu_parity",
+      "level_fraction": "0p5",
+      "level_value": null,
+      "vertices": 0,
+      "faces": 0,
+      "ply": {
+        "path": "C_gpu_parity/gpu_parity_rho_0p5.ply",
+        "sha256": "0edbed1e156e6927c62207acb6c419ff873fb9711a898dccde149a4c2d7d5b58",
+        "bytes": 44092,
+        "readback_ok": true,
+        "frame": "single",
+        "density": "0p5"
+      },
+      "obj": {
+        "path": "",
+        "sha256": "",
+        "bytes": 0,
+        "readback_ok": false
+      },
+      "meta": {
+        "source": "verified",
+        "type": "iso_surface"
+      },
+      "backend": "GPU/CuPy",
+      "producer": "cpd_quantum_3d_asset_suite.py (Case C)",
+      "threshold_mode": "FRAME_RELATIVE"
+    }
+  ]
+}

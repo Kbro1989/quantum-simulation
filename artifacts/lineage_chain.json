@@ -1,0 +1,2210 @@
+{
+  "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+  "timestamp": "2026-11-28T18:26:19.510432+00:00",
+  "steps": 40,
+  "grid": {
+    "class": "Grid3D",
+    "N_x": 48,
+    "N_y": 48,
+    "N_z": 48,
+    "x_min": -6.0,
+    "x_max": 6.0,
+    "y_min": -6.0,
+    "y_max": 6.0,
+    "z_min": -6.0,
+    "z_max": 6.0,
+    "dx": 0.25,
+    "L": 12.0
+  },
+  "solver": {
+    "class": "SplitStep3DGPU",
+    "dt": 0.005,
+    "hbar": 1.0,
+    "m": 1.0,
+    "device_id": 0
+  },
+  "initial_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+  "final_output": {
+    "psi_shape": [
+      48,
+      48,
+      48
+    ],
+    "psi_dtype": "complex128",
+    "psi_sha256": "fe3129936c03975d11362fbdabd278dbf07ba66fc9a1b16b69448e812e4f50ff",
+    "psi_size_bytes": 1769472,
+    "final_time": 0.2
+  },
+  "transitions": [
+    {
+      "stage": "step_1_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_1_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "42944811b96e8f0e418eac7ccff2b9c06395e17fab0953f88fa55216ccfc235a",
+      "array_size_bytes": 48,
+      "timestep": 0.005,
+      "producer": "WaveFunction3D (step_0)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_1_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_0_out",
+      "output_wf_id": "step_1_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "5a306dc9334fd01aa0a358e41e96f7b0552fe643b9852fab00f0dde49e9acf88",
+      "array_size_bytes": 48,
+      "timestep": 0.005,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_2_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_2_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "5a306dc9334fd01aa0a358e41e96f7b0552fe643b9852fab00f0dde49e9acf88",
+      "array_size_bytes": 48,
+      "timestep": 0.01,
+      "producer": "WaveFunction3D (step_1)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_2_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_1_out",
+      "output_wf_id": "step_2_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "7b8669d6f010875cf9af6f730a49ad40c721c152a2341b81229e57e7ea546e36",
+      "array_size_bytes": 48,
+      "timestep": 0.01,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_3_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_3_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "7b8669d6f010875cf9af6f730a49ad40c721c152a2341b81229e57e7ea546e36",
+      "array_size_bytes": 48,
+      "timestep": 0.015,
+      "producer": "WaveFunction3D (step_2)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_3_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_2_out",
+      "output_wf_id": "step_3_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "d20dc778c13e632e666e40b36ce97764cc7f585279e9f73b34b99fd8ad96eb40",
+      "array_size_bytes": 48,
+      "timestep": 0.015,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_4_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_4_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "d20dc778c13e632e666e40b36ce97764cc7f585279e9f73b34b99fd8ad96eb40",
+      "array_size_bytes": 48,
+      "timestep": 0.02,
+      "producer": "WaveFunction3D (step_3)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_4_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_3_out",
+      "output_wf_id": "step_4_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "5354e84f9052be6fae1ab50fe4320b1553ce4d6fb6ac92cebe87a31cefc21c4d",
+      "array_size_bytes": 48,
+      "timestep": 0.02,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_5_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_5_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "5354e84f9052be6fae1ab50fe4320b1553ce4d6fb6ac92cebe87a31cefc21c4d",
+      "array_size_bytes": 48,
+      "timestep": 0.025,
+      "producer": "WaveFunction3D (step_4)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_5_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_4_out",
+      "output_wf_id": "step_5_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "4e6eade219f125609281fabaa85ba722c0e26d369a466dfb231908a7138245c5",
+      "array_size_bytes": 48,
+      "timestep": 0.025,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_6_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_6_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "4e6eade219f125609281fabaa85ba722c0e26d369a466dfb231908a7138245c5",
+      "array_size_bytes": 48,
+      "timestep": 0.03,
+      "producer": "WaveFunction3D (step_5)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_6_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_5_out",
+      "output_wf_id": "step_6_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "1624a7d408555f0a0e5c1064e859a0bdc51005e68dde6ab960d5ead725571cba",
+      "array_size_bytes": 48,
+      "timestep": 0.03,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_7_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_7_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "1624a7d408555f0a0e5c1064e859a0bdc51005e68dde6ab960d5ead725571cba",
+      "array_size_bytes": 48,
+      "timestep": 0.035,
+      "producer": "WaveFunction3D (step_6)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_7_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_6_out",
+      "output_wf_id": "step_7_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "03301d3e6dcf1d3730b5e9e55b72bad68dd55d451e12107742e22bfc6b414d9b",
+      "array_size_bytes": 48,
+      "timestep": 0.035,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_8_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_8_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "03301d3e6dcf1d3730b5e9e55b72bad68dd55d451e12107742e22bfc6b414d9b",
+      "array_size_bytes": 48,
+      "timestep": 0.04,
+      "producer": "WaveFunction3D (step_7)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_8_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_7_out",
+      "output_wf_id": "step_8_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "6a6c8adc3077416a15c0be075176162cc332505e74c0583d194011b6739ae672",
+      "array_size_bytes": 48,
+      "timestep": 0.04,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_9_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_9_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "6a6c8adc3077416a15c0be075176162cc332505e74c0583d194011b6739ae672",
+      "array_size_bytes": 48,
+      "timestep": 0.045,
+      "producer": "WaveFunction3D (step_8)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_9_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_8_out",
+      "output_wf_id": "step_9_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "4f450c7db02ec42ca8dad18ea07e5df17221e5a611d557172941a2cd6d35236f",
+      "array_size_bytes": 48,
+      "timestep": 0.045,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_10_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_10_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "4f450c7db02ec42ca8dad18ea07e5df17221e5a611d557172941a2cd6d35236f",
+      "array_size_bytes": 48,
+      "timestep": 0.05,
+      "producer": "WaveFunction3D (step_9)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_10_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_9_out",
+      "output_wf_id": "step_10_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "47a7566b26415371a8b67e728ba86f88fb13133f578424b1b9087d0115413931",
+      "array_size_bytes": 48,
+      "timestep": 0.05,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_11_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_11_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "47a7566b26415371a8b67e728ba86f88fb13133f578424b1b9087d0115413931",
+      "array_size_bytes": 48,
+      "timestep": 0.055,
+      "producer": "WaveFunction3D (step_10)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_11_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_10_out",
+      "output_wf_id": "step_11_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "69d389c1f200edcfd06aff504c6517d32b78124edf5fad897ec3f8d509555347",
+      "array_size_bytes": 48,
+      "timestep": 0.055,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_12_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_12_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "69d389c1f200edcfd06aff504c6517d32b78124edf5fad897ec3f8d509555347",
+      "array_size_bytes": 48,
+      "timestep": 0.06,
+      "producer": "WaveFunction3D (step_11)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_12_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_11_out",
+      "output_wf_id": "step_12_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "e36777522c032b45f4a6654ad01963ccb5a47a5c55b861d2c8faf36192fe483f",
+      "array_size_bytes": 48,
+      "timestep": 0.06,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_13_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_13_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "e36777522c032b45f4a6654ad01963ccb5a47a5c55b861d2c8faf36192fe483f",
+      "array_size_bytes": 48,
+      "timestep": 0.065,
+      "producer": "WaveFunction3D (step_12)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_13_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_12_out",
+      "output_wf_id": "step_13_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "05f2d3d415ea4cc0e7c35b12d326055011449765d17b6db661fa65a0e70fab6d",
+      "array_size_bytes": 48,
+      "timestep": 0.065,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_14_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_14_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "05f2d3d415ea4cc0e7c35b12d326055011449765d17b6db661fa65a0e70fab6d",
+      "array_size_bytes": 48,
+      "timestep": 0.07,
+      "producer": "WaveFunction3D (step_13)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_14_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_13_out",
+      "output_wf_id": "step_14_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "791a2cc148368baf665a77b3015489afa97646494b6030545f73776a04502688",
+      "array_size_bytes": 48,
+      "timestep": 0.07,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_15_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_15_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "791a2cc148368baf665a77b3015489afa97646494b6030545f73776a04502688",
+      "array_size_bytes": 48,
+      "timestep": 0.075,
+      "producer": "WaveFunction3D (step_14)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_15_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_14_out",
+      "output_wf_id": "step_15_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "f0fd5e9893e51ffd8627e7f687061f4ff74c0e849727983aebc762129eccd565",
+      "array_size_bytes": 48,
+      "timestep": 0.075,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_16_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_16_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "f0fd5e9893e51ffd8627e7f687061f4ff74c0e849727983aebc762129eccd565",
+      "array_size_bytes": 48,
+      "timestep": 0.08,
+      "producer": "WaveFunction3D (step_15)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_16_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_15_out",
+      "output_wf_id": "step_16_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "5f77d34dfb4e79455cb01612fcef64e9b2a1aec4ca45813ef45d8dcc04638c6d",
+      "array_size_bytes": 48,
+      "timestep": 0.08,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_17_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_17_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "5f77d34dfb4e79455cb01612fcef64e9b2a1aec4ca45813ef45d8dcc04638c6d",
+      "array_size_bytes": 48,
+      "timestep": 0.085,
+      "producer": "WaveFunction3D (step_16)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_17_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_16_out",
+      "output_wf_id": "step_17_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "abd0cb9fb93cfed54521807a4b168dd24673cb33d89a2ac2fe6f04cd4f4b656e",
+      "array_size_bytes": 48,
+      "timestep": 0.085,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_18_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_18_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "abd0cb9fb93cfed54521807a4b168dd24673cb33d89a2ac2fe6f04cd4f4b656e",
+      "array_size_bytes": 48,
+      "timestep": 0.09,
+      "producer": "WaveFunction3D (step_17)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_18_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_17_out",
+      "output_wf_id": "step_18_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "5b8239aca1e330ee18eae59a6d3977c564754537f6c2688a9c590ed64e778093",
+      "array_size_bytes": 48,
+      "timestep": 0.09,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_19_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_19_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "5b8239aca1e330ee18eae59a6d3977c564754537f6c2688a9c590ed64e778093",
+      "array_size_bytes": 48,
+      "timestep": 0.095,
+      "producer": "WaveFunction3D (step_18)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_19_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_18_out",
+      "output_wf_id": "step_19_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "52be3b8d345be6071932880fc69a525fbdc08b1a57544aeadc699e55be976f26",
+      "array_size_bytes": 48,
+      "timestep": 0.095,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_20_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_20_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "52be3b8d345be6071932880fc69a525fbdc08b1a57544aeadc699e55be976f26",
+      "array_size_bytes": 48,
+      "timestep": 0.1,
+      "producer": "WaveFunction3D (step_19)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_20_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_19_out",
+      "output_wf_id": "step_20_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "342b86b2c6572d956fa5d73013ba738d932d6b1256056d1c2354796b0a782b27",
+      "array_size_bytes": 48,
+      "timestep": 0.1,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_21_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_21_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "342b86b2c6572d956fa5d73013ba738d932d6b1256056d1c2354796b0a782b27",
+      "array_size_bytes": 48,
+      "timestep": 0.105,
+      "producer": "WaveFunction3D (step_20)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_21_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_20_out",
+      "output_wf_id": "step_21_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "3c61fa6b3ab384814822fa861656d9fcd9c5ba1347535ee56761e027ab95f461",
+      "array_size_bytes": 48,
+      "timestep": 0.105,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_22_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_22_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "3c61fa6b3ab384814822fa861656d9fcd9c5ba1347535ee56761e027ab95f461",
+      "array_size_bytes": 48,
+      "timestep": 0.11,
+      "producer": "WaveFunction3D (step_21)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_22_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_21_out",
+      "output_wf_id": "step_22_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "820d3cefbe6e06b91f48700be3aefe8cdf535b3fee5cdd2095fff56344085d05",
+      "array_size_bytes": 48,
+      "timestep": 0.11,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_23_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_23_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "820d3cefbe6e06b91f48700be3aefe8cdf535b3fee5cdd2095fff56344085d05",
+      "array_size_bytes": 48,
+      "timestep": 0.115,
+      "producer": "WaveFunction3D (step_22)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_23_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_22_out",
+      "output_wf_id": "step_23_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "0b9f9d06e42a5a034524cc29203a2d5850fc3c8cf707099594fb9513c4fdb94b",
+      "array_size_bytes": 48,
+      "timestep": 0.115,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_24_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_24_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "0b9f9d06e42a5a034524cc29203a2d5850fc3c8cf707099594fb9513c4fdb94b",
+      "array_size_bytes": 48,
+      "timestep": 0.12,
+      "producer": "WaveFunction3D (step_23)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_24_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_23_out",
+      "output_wf_id": "step_24_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "a156790f3397adc8a8b31882bc9c3a337e51df998b42a5d658af22cd9cb589d9",
+      "array_size_bytes": 48,
+      "timestep": 0.12,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_25_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_25_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "a156790f3397adc8a8b31882bc9c3a337e51df998b42a5d658af22cd9cb589d9",
+      "array_size_bytes": 48,
+      "timestep": 0.125,
+      "producer": "WaveFunction3D (step_24)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_25_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_24_out",
+      "output_wf_id": "step_25_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "b01e67e5c43ee4eba2ef497b6a13cb36c6d5930baffed5eb3c5f1b52b7332c92",
+      "array_size_bytes": 48,
+      "timestep": 0.125,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_26_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_26_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "b01e67e5c43ee4eba2ef497b6a13cb36c6d5930baffed5eb3c5f1b52b7332c92",
+      "array_size_bytes": 48,
+      "timestep": 0.13,
+      "producer": "WaveFunction3D (step_25)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_26_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_25_out",
+      "output_wf_id": "step_26_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "50676b022dce9048971fa70b2d111185ef34aeb4963c1b2dc6b66a301e749b42",
+      "array_size_bytes": 48,
+      "timestep": 0.13,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_27_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_27_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "50676b022dce9048971fa70b2d111185ef34aeb4963c1b2dc6b66a301e749b42",
+      "array_size_bytes": 48,
+      "timestep": 0.135,
+      "producer": "WaveFunction3D (step_26)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_27_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_26_out",
+      "output_wf_id": "step_27_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "80af867aeb84c7985212e6c0279696844dffdfb13512cba8c358bebe8bdc4d09",
+      "array_size_bytes": 48,
+      "timestep": 0.135,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_28_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_28_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "80af867aeb84c7985212e6c0279696844dffdfb13512cba8c358bebe8bdc4d09",
+      "array_size_bytes": 48,
+      "timestep": 0.14,
+      "producer": "WaveFunction3D (step_27)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_28_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_27_out",
+      "output_wf_id": "step_28_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "425d712c9afbcf024f65377eedd051707b0f8cf0847053234c268be41a09e289",
+      "array_size_bytes": 48,
+      "timestep": 0.14,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_29_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_29_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "425d712c9afbcf024f65377eedd051707b0f8cf0847053234c268be41a09e289",
+      "array_size_bytes": 48,
+      "timestep": 0.145,
+      "producer": "WaveFunction3D (step_28)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_29_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_28_out",
+      "output_wf_id": "step_29_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "4821ad37bcb3f4e04d76db739834274e5c92ab0631466782cb555443ac2edd0e",
+      "array_size_bytes": 48,
+      "timestep": 0.145,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_30_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_30_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "4821ad37bcb3f4e04d76db739834274e5c92ab0631466782cb555443ac2edd0e",
+      "array_size_bytes": 48,
+      "timestep": 0.15,
+      "producer": "WaveFunction3D (step_29)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_30_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_29_out",
+      "output_wf_id": "step_30_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "fd4903eac44f05acf49c778b31806f2b6a84e8d44b3b3c49749790a602c7e36a",
+      "array_size_bytes": 48,
+      "timestep": 0.15,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_31_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_31_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "fd4903eac44f05acf49c778b31806f2b6a84e8d44b3b3c49749790a602c7e36a",
+      "array_size_bytes": 48,
+      "timestep": 0.155,
+      "producer": "WaveFunction3D (step_30)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_31_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_30_out",
+      "output_wf_id": "step_31_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "a248cff7395d3ded2491bf66ab696b7aa2d9b486cf54ff4bd98051a865c7ce37",
+      "array_size_bytes": 48,
+      "timestep": 0.155,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_32_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_32_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "a248cff7395d3ded2491bf66ab696b7aa2d9b486cf54ff4bd98051a865c7ce37",
+      "array_size_bytes": 48,
+      "timestep": 0.16,
+      "producer": "WaveFunction3D (step_31)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_32_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_31_out",
+      "output_wf_id": "step_32_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "634a6c766cd3092ad355875e9e38d1c8b86e922dda2c9361bdc0d5ef976b1feb",
+      "array_size_bytes": 48,
+      "timestep": 0.16,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_33_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_33_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "634a6c766cd3092ad355875e9e38d1c8b86e922dda2c9361bdc0d5ef976b1feb",
+      "array_size_bytes": 48,
+      "timestep": 0.165,
+      "producer": "WaveFunction3D (step_32)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_33_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_32_out",
+      "output_wf_id": "step_33_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "efe6306d3e042e5830cd338ca42196edb2eb8e256f1c86b9b3327fe51bff3b2c",
+      "array_size_bytes": 48,
+      "timestep": 0.165,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_34_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_34_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "efe6306d3e042e5830cd338ca42196edb2eb8e256f1c86b9b3327fe51bff3b2c",
+      "array_size_bytes": 48,
+      "timestep": 0.17,
+      "producer": "WaveFunction3D (step_33)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_34_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_33_out",
+      "output_wf_id": "step_34_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "a8673c2adfc15ac1372ebbaade2123f4cd0cf3715facc52c4e4f882c4a21cfce",
+      "array_size_bytes": 48,
+      "timestep": 0.17,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_35_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_35_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "a8673c2adfc15ac1372ebbaade2123f4cd0cf3715facc52c4e4f882c4a21cfce",
+      "array_size_bytes": 48,
+      "timestep": 0.17500000000000002,
+      "producer": "WaveFunction3D (step_34)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_35_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_34_out",
+      "output_wf_id": "step_35_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "ded7fcec6df45dddaf15cdcd6211de5dd236ef83496a2906d46669ece44e0685",
+      "array_size_bytes": 48,
+      "timestep": 0.17500000000000002,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_36_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_36_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "ded7fcec6df45dddaf15cdcd6211de5dd236ef83496a2906d46669ece44e0685",
+      "array_size_bytes": 48,
+      "timestep": 0.18,
+      "producer": "WaveFunction3D (step_35)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_36_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_35_out",
+      "output_wf_id": "step_36_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "c886e9430f1ac38a89f14379f4c7d9990ef85122bc91e7d4a24875daccf6c495",
+      "array_size_bytes": 48,
+      "timestep": 0.18,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_37_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_37_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "c886e9430f1ac38a89f14379f4c7d9990ef85122bc91e7d4a24875daccf6c495",
+      "array_size_bytes": 48,
+      "timestep": 0.185,
+      "producer": "WaveFunction3D (step_36)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_37_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_36_out",
+      "output_wf_id": "step_37_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "d561b4ebfa9004e5c0abab3684c0149e28b4a5337ea81404ab477d4d7cfea04c",
+      "array_size_bytes": 48,
+      "timestep": 0.185,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_38_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_38_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "d561b4ebfa9004e5c0abab3684c0149e28b4a5337ea81404ab477d4d7cfea04c",
+      "array_size_bytes": 48,
+      "timestep": 0.19,
+      "producer": "WaveFunction3D (step_37)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_38_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_37_out",
+      "output_wf_id": "step_38_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "c0d1172184f51a4208038ef4c402c62cef7a1b05f99111b45b212043734dc5ce",
+      "array_size_bytes": 48,
+      "timestep": 0.19,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_39_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_39_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "c0d1172184f51a4208038ef4c402c62cef7a1b05f99111b45b212043734dc5ce",
+      "array_size_bytes": 48,
+      "timestep": 0.195,
+      "producer": "WaveFunction3D (step_38)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_39_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_38_out",
+      "output_wf_id": "step_39_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "774828c6b1458a7079e1187c12aaafff680444d85588a5b6f7ffb6ed18023e1f",
+      "array_size_bytes": 48,
+      "timestep": 0.195,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    },
+    {
+      "stage": "step_40_entry",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "input_lineage_2026-11-28T18-26-19_510432+00-00",
+      "output_wf_id": "step_40_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "774828c6b1458a7079e1187c12aaafff680444d85588a5b6f7ffb6ed18023e1f",
+      "array_size_bytes": 48,
+      "timestep": 0.2,
+      "producer": "WaveFunction3D (step_39)",
+      "consumer": "SplitStep3DGPU.step()",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 332
+    },
+    {
+      "stage": "step_40_exit",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "input_wf_id": "step_39_out",
+      "output_wf_id": "step_40_out",
+      "array_shape": [
+        48,
+        48,
+        48
+      ],
+      "array_dtype": "complex128",
+      "array_byteorder": ">",
+      "array_strides": [
+        36864,
+        768,
+        16
+      ],
+      "array_sha256": "fe3129936c03975d11362fbdabd278dbf07ba66fc9a1b16b69448e812e4f50ff",
+      "array_size_bytes": 48,
+      "timestep": 0.2,
+      "producer": "SplitStep3DGPU.step()",
+      "consumer": "WaveFunction3D (step result)",
+      "backend": "numpy",
+      "original_device": "cpu",
+      "source_location": 351
+    }
+  ],
+  "serialization": [
+    {
+      "file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\artifacts\\numerical_3d_final.npz",
+      "exec_id": "lineage_2026-11-28T18-26-19_510432+00-00",
+      "timestamp": "2026-11-28T18:26:19.510432+00:00",
+      "sha256": "91924cc3b4bb2492ab69bbda9d7d524f7539a40bfddb40e88eeb73e6d546e801",
+      "size_bytes": 1697437
+    }
+  ],
+  "visualization": []
+}

@@ -1,44 +1,63 @@
-__pycache__/
-*.pyc
-.DS_Store
+# Virtual environments - platform-specific, not reproducible
 .venv/
+.venv_p3_audit/
+.venv_p3_cu12_runtime/
 venv/
 env/
+p3_isolated_env/
+
+# OS / IDE - personal preference, not project state
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python bytecode - regenerated on import
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Build artifacts - platform-specific compilation
 build/
 dist/
+*.egg-info/
+*.whl
+
+# Test caches - ephemeral
 .pytest_cache/
 .coverage
 htmlcov/
-.venv_p3_audit/
-.venv_p3_cu12_runtime/
-p3_isolated_env/
-A-Vortex-line.png
-B—BEC_ground_state.png
-C—GPU_parity.png
-quantum_simulation.png
-quantum_space_time.png
-C-gpu_parity_files/
-nvidia_validation/
-validation_artifacts/
-validation_artifacts_ext/
-output/
-images/
-artifacts/
-benchmarks/*.png
-benchmarks/*.jpg
-*.mp4
-*.avi
-*.mov
-.cache/
+.tox/
+
+# Linter caches - regenerated
 .mypy_cache/
 .ruff_cache/
+
+# True temporary files - no semantic value
+*.tmp
+*.temp
 .tmp/
 tmp/
-*.log
-*.tmp
-.cache/
-cache/
-__pycache__/
-*.py[cod]
-*.class
+
+# Everything else is REPRODUCIBLE PROJECT STATE:
+# - validation_artifacts/ (domain validation outputs)
+# - validation_artifacts_ext/ (extended validation)
+# - output/ (example script outputs)
+# - nvidia_validation/ (GPU/CPU comparison)
+# - evidence/ (audit pipeline visual evidence)
+# - quantum_3d_asset_suite/ (3D asset suite renders)
+# - quantum_3d_assets/ (3D assets + renders)
+# - benchmarks/ (benchmark results + visuals)
+# - images/ (documentation images)
+# - artifacts/ (lineage chain, npz arrays, manifests)
+# - cache/ (pipeline state for reproducibility)
+# - *.png, *.gif, *.jpg, *.jpeg, *.mp4, *.avi, *.mov (visual evidence)
+# - *.npz, *.json, *.jsonl, *.csv, *.md (data artifacts)
+# - *.log (execution logs for traceability)
+# - C-gpu_parity_files/ (GPU parity artifacts)
+
+# NO BLANKET IGNORES FOR REPRODUCIBLE OUTPUTS
 

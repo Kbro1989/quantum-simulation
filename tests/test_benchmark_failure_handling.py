@@ -16,6 +16,8 @@ import numpy as np
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+from quantumlab.solvers.backends import cupy_available
 GENERATOR = REPO / "benchmarks" / "perf_comparison.py"
 
 
@@ -88,6 +90,7 @@ def test_reason_is_recorded_in_the_row(monkeypatch):
 # 3. Partial execution preserves successful rows and records the failure
 # ---------------------------------------------------------------------------
 
+@pytest.mark.skipif(not cupy_available(), reason='CuPy with a CUDA device is not available')
 def test_partial_run_preserves_earlier_rows_and_records_failure(monkeypatch, tmp_path):
     mod = _load()
     out = tmp_path / "rows.json"
@@ -136,6 +139,7 @@ def test_environment_metadata_is_complete():
     assert isinstance(meta["scipy"], str) and meta["scipy"]
 
 
+@pytest.mark.skipif(not cupy_available(), reason='CuPy with a CUDA device is not available')
 def test_run_writes_metadata_sidecar(monkeypatch, tmp_path):
     mod = _load()
     out = tmp_path / "rows.json"
@@ -255,6 +259,7 @@ def test_cpu_fallback_is_not_reported_as_a_gpu_measurement(monkeypatch):
     assert "fell_back" in rec["gpu_status"]
 
 
+@pytest.mark.skipif(not cupy_available(), reason='CuPy with a CUDA device is not available')
 def test_pre_warm_covers_the_timed_entry_point(monkeypatch):
     """The timed path is `step_sequence`, so warm-up must cover that entry point too.
 
@@ -288,6 +293,7 @@ def test_pre_warm_covers_the_timed_entry_point(monkeypatch):
     )
 
 
+@pytest.mark.skipif(not cupy_available(), reason='CuPy with a CUDA device is not available')
 def test_timed_region_is_not_polluted_by_warm_up(monkeypatch):
     """Warm-up must not be counted as a timed run.
 

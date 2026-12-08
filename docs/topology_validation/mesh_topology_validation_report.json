@@ -1,0 +1,92 @@
+{
+  "report_title": "3D Quantum Asset Suite - Mesh Topology Validation Report",
+  "generated": "2026-11-30",
+  "repository": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20",
+  "summary": {
+    "total_files": 21,
+    "valid": 19,
+    "invalid": 2,
+    "invalid_files": [
+      "quantum_3d_asset_suite/A_vortex_line/vortex_line_global_0p15_k040.ply",
+      "quantum_3d_asset_suite/A_vortex_line/vortex_line_global_0p5_k010.ply"
+    ],
+    "issues": {
+      "quantum_3d_asset_suite/A_vortex_line/vortex_line_global_0p15_k040.ply": {
+        "n_connected_components": 4,
+        "description": "Mesh has 4 disconnected pieces - likely missing geometry at this threshold or split mesh"
+      },
+      "quantum_3d_asset_suite/A_vortex_line/vortex_line_global_0p5_k010.ply": {
+        "n_connected_components": 2,
+        "description": "Mesh has 2 disconnected pieces - likely missing geometry at this threshold or split mesh"
+      }
+    }
+  },
+  "topology_checks": {
+    "degenerate_faces": "PASS - no zero-area triangles found",
+    "duplicate_vertices": "PASS - no duplicate vertices found",
+    "out_of_bounds_indices": "PASS - all face indices in bounds",
+    "face_count": "PASS - all faces have exactly 3 indices",
+    "connected_components": "FAIL - 2 files have multiple components",
+    "non_manifold_edges": "NOT_TESTED - need edge-face topology analysis",
+    "face_winding": "NOT_TESTED - need consistent orientation analysis",
+    "self_intersection": "NOT_TESTED - requires spatial partitioning for robust check"
+  },
+  "files": [
+    {
+      "file": "quantum_3d_asset_suite/A_vortex_line/vortex_line_global_0p15_k040.ply",
+      "n_vertices": 1274,
+      "n_faces": 2544,
+      "n_connected_components": 4,
+      "component_sizes": [
+        14,
+        1224,
+        14,
+        22
+      ],
+      "component_vertex_ranges": [
+        [
+          0,
+          55
+        ],
+        [
+          11,
+          1273
+        ],
+        [
+          56,
+          159
+        ],
+        [
+          160,
+          328
+        ]
+      ],
+      "issues": [
+        "Mesh has 4 connected components"
+      ]
+    },
+    {
+      "file": "quantum_3d_asset_suite/A_vortex_line/vortex_line_global_0p5_k010.ply",
+      "n_vertices": 352,
+      "n_faces": 700,
+      "n_connected_components": 2,
+      "component_sizes": [
+        346,
+        6
+      ],
+      "component_vertex_ranges": [
+        [
+          0,
+          350
+        ],
+        [
+          343,
+          351
+        ]
+      ],
+      "issues": [
+        "Mesh has 2 connected components"
+      ]
+    }
+  ]
+}

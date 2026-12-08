@@ -1,0 +1,13 @@
+C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\.venv_p3_audit\Lib\site-packages\cupy\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+{
+  "CUDA_PATH": null,
+  "CUDA_HOME": null,
+  "nvcc": "EXC: [WinError 2] The system cannot find the file specified",
+  "nvidia_smi": "NVIDIA RTX A1000 6GB Laptop GPU, 6144 MiB, 597.06",
+  "cupy_version": "14.2.0",
+  "cupy_cuda_version": 12090,
+  "cupy_device_count": 1,
+  "cupy_error": "'cupy.cuda.device.Device' object has no attribute 'get_properties'",
+  "cuda_pathfinder_error": "No module named 'cuda_pathfinder'"
+}
