@@ -9,7 +9,7 @@
 | Parameter | Value |
 |-----------|-------|
 | Control environment | `.venv_p3_cu12_runtime` |
-| Python executable | `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\.venv_p3_cu12_runtime\Scripts\python.exe` |
+| Python executable | `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\.venv_p3_cu12_runtime\Scripts\python.exe` |
 | Python version | 3.11.9 (MSC v.1938 64 bit AMD64) |
 | CuPy version | 14.2.0 |
 | CUDA runtime library | cudart64_12.dll |
@@ -74,7 +74,7 @@
 
 | Item | Value |
 |------|-------|
-| Audit repo | `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20` |
+| Audit repo | `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20` |
 | Control python | `.venv_p3_cu12_runtime\Scripts\python.exe` |
 | Test command | `.venv_p3_cu12_runtime\Scripts\python.exe -m pytest tests/ -v` |
 | Test result | 195 passed, 1 skipped, 0 failed (90.97s) |

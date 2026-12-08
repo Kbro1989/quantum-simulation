@@ -1,6 +1,6 @@
 # QuantumLab Producer Inventory - CPD audit 2026-11-20
 
-- Repository: `C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main`
+- Repository: `https://github.com/Kbro1989/quantum-simulation`
 - Branch `remediation/2026-11-20`, HEAD `44f30e30654c064b75f760833741ab55b392ff20` (clean tree).
 - Package: `quantumlab` 1.3.0 (split-step Fourier quantum wave-packet simulator).
 - Method: read-only `read_file`/`search_files` + an AST scan of every `*.py` in the repo (definitions, imports, call/attribute sites); cheap import/shape probes. No file in the repo was created, modified, moved or deleted; no git state-changing command was run; no packages installed; the full test suite was not run.

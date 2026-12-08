@@ -1,6 +1,6 @@
 # quantumlab — Mathematical Validation Report (CPD audit 2026-11-20)
 
-**Repo:** `C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main`
+**Repo:** `https://github.com/Kbro1989/quantum-simulation`
 **Branch:** `remediation/2026-11-20` @ `44f30e30654c064b75f760833741ab55b392ff20`
 **Date:** 2026-11-20 · **Method:** independent numerical probes executed in the audit directory;
 see companion `cpd_physics_validation_matrix.md` (`evidence/probe_01_*.txt` … `probe_12_*.txt`) for raw output.

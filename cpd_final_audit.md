@@ -1,10 +1,10 @@
 # quantumlab — CPD Final Audit Report
 
 **Report:** 2026-11-20 (compiled from the phase reports)
-**Repo:** `C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main`
+**Repo:** `https://github.com/Kbro1989/quantum-simulation`
 **Branch:** `remediation/2026-11-20` @ `44f30e30654c064b75f760833741ab55b392ff20`
 **Baseline:** `7cb98a7` untouched · **Tree:** clean after all work
-**Audit directory:** `C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20`
+**Audit directory:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`
 
 ---
 

@@ -1,7 +1,7 @@
 # CPD Solver Usage Audit — Legacy Solver Fake Time-Dependent API Usage
 
 **Date:** 2026-11-21
-**Repo:** `C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main`
+**Repo:** `https://github.com/Kbro1989/quantum-simulation`
 **Branch:** `remediation/2026-11-20`
 **Head:** `44f30e3`
 **Baseline:** `7cb98a7`

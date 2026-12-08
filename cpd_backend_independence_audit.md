@@ -1,7 +1,7 @@
 # Backend Independence Audit
 
 Generated: 2026-11-21 | D27.3 - CPU/GPU independence verification |
-Audit target: C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20
+Audit target: https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20
 
 ## Status
 

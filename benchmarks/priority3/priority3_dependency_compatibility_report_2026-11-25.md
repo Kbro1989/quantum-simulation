@@ -1,6 +1,6 @@
 # Priority 3 — Pre-Install Dependency Compatibility & Provenance Closure Report
 
-**Workspace:** `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`  
+**Workspace:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`  
 **Branch / HEAD:** `remediation/2026-11-20` @ `44f30e30654c064b75f760833741ab55b392ff20`  
 **Timestamp:** `2026-11-25T20:58-06:00` (`2026-11-26T02:58Z`)  
 **Execution Mode:** Read-only planning, provenance/addendum closures, and pre-install dependency resolution (full isolated `.venv` creation deferred by user selection due to Drive `C:` free-space exhaustion)
@@ -88,7 +88,7 @@ Do **not** alter `pyproject.toml` or `requirements.txt` until Priority 3 live ve
 
 Once `>= 2 GiB` free space is available on Drive `C:`:
 1. Create clean venv `.venv_p3_audit` (`python -m venv .venv_p3_audit`), confirm `PYTHONNOUSERSITE=1`, capture empty `pip list`, and run `pip install --no-cache-dir --no-user -e ".[gpu,dev]"` with full transcript capture.
-2. Verify `direct_url.json` and `quantumlab.__file__` point exclusively to `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`.
+2. Verify `direct_url.json` and `quantumlab.__file__` point exclusively to `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`.
 3. Execute independent capability probes (no CPU fallback): GPU device count/properties, `cudart` DLL load, NVRTC kernel compilation, `cupyx.scipy.fft` cuFFT, `SplitStep3DGPU` (`backend == "cupy"`), `SplitOperatorSolver(backend="cupy")`, and `pytest tests/`.
 4. If bare `cupy-cuda12x` fails with missing CUDA headers/DLLs as structurally predicted, preserve that failed venv as empirical evidence and test `cupy-cuda12x[ctk]` in a second clean venv to test Driver `597.06` CUDA 12 backward compatibility.
 5. Run Priority 2 profiling in the controlled environment (separating H2D transfer, `cp.cuda.Event`-timed pure GPU kernel execution, and D2H transfer with correlated `nvidia-smi` clock/power/temp telemetry) while retaining `P2` as an untouched comparison epoch.

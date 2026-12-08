@@ -1,9 +1,9 @@
 # QuantumLab — Consumer Inventory (CPD audit, 2026-11-20)
 
-Repo: `C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main`
+Repo: `https://github.com/Kbro1989/quantum-simulation`
 Branch `remediation/2026-11-20`, HEAD `44f30e3`, clean tree.
 Mode: strictly read-only on the repo; all probes were cheap CPU-only and run from the repo root.
-Companion audit dir: `C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20`.
+Companion audit dir: `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`.
 
 ## 0. Definitions and method
 

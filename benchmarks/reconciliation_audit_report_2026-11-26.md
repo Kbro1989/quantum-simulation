@@ -1,6 +1,6 @@
 # QuantumLab — Post-CUDA Remediation Evidence Reconciliation Report
 
-**Audit Target:** `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`  
+**Audit Target:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`  
 **Date:** 2026-11-25 / 2026-11-26  
 **Auditor Mode:** Read-Only Evidence & Provenance Verification  
 **Branch:** `remediation/2026-11-20` @ `44f30e3`  

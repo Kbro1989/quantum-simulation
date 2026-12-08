@@ -1,7 +1,7 @@
 # Baseline Manifest Integrity & Provenance Audit Report
 
 **Audit Target:** `cpd_certification_manifest.json`  
-**Workspace:** `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`  
+**Workspace:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`  
 **Date:** 2026-11-26  
 **Auditor Mode:** Read-Only Baseline Integrity & Byte Verification  
 **Primary Reference Artifact:** `benchmarks/manifest_integrity_audit_2026-11-26.json`  

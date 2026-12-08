@@ -124,7 +124,7 @@ class TestDef002Regression:
 ## Test Execution
 
 ```bash
-cd /c/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20
+cd https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20
 python -m pytest tests/test_def002_regression.py -v
 ```
 

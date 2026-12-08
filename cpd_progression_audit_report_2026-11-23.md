@@ -1,6 +1,6 @@
 # Quantum-Simulation-CPD-Audit 2026-11-20 — Complete Progression Audit
 
-**Repo:** `C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20`
+**Repo:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`
 **Branch:** `main` @ `ccb786a` (up to date with `origin/main`)
 **Commit count:** 24 (all by Kbro, all on 2026-11-22, local time zone -0600)
 **Scope:** 20 main-artifact commits (00:49 → 04:15) + 4 audit-evidence commits (21:46 → 23:20) + uncommitted local state.

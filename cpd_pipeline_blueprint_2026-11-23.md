@@ -1,6 +1,6 @@
 # CPD Audit Workspace — Mission & Pipeline Blueprint
 
-**Written:** 2026-11-23 · **Workspace:** `C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20`
+**Written:** 2026-11-23 · **Workspace:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`
 **Upstream under audit:** `rasidi3112/quantum-simulation` (Ahmad-Rasidi)
 **User's fork:** `Kbro1989/quantum-simulation`, branch `remediation/2026-11-20` @ `44f30e3`
 (baseline `7cb98a7` untouched)

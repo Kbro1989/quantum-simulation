@@ -276,7 +276,7 @@ A file may appear in multiple categories if it is relevant to multiple themes.
 ## 9. Preservation of Original Inventory
 
 The original inventory artifact (as cited in prior audit materials) is preserved as:
-- `C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/gate_0_readiness_audit.md`
+- `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20/gate_0_readiness_audit.md`
 - Referenced file: `gate_0_readiness_audit.md` (frozen, 1.2 specification preserved)
 
 This reconciliation report does not modify the frozen baseline. It only corrects the arithmetic
@@ -317,7 +317,7 @@ should be regenerated at final delivery using `sha256sum <file>`.
 **Status:** FROZEN — no modifications to Matrix v2.0 during the audit.
 
 **Evidence:** The Matrix v2.0 file is located at
-`C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/benchmarks/priority2/reports/independent_physics_validation_matrix_v2.md`.
+`https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20/benchmarks/priority2/reports/independent_physics_validation_matrix_v2.md`.
 A SHA-256 digest of the frozen matrix is recorded in the audit portal.
 
 ### 12.2 No Production Modifications

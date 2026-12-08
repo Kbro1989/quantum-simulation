@@ -1,7 +1,7 @@
 # 3D Quantum Asset Suite - Manifest Reconciliation Report
 
 **Generated:** 2026-11-30
-**Repository:** `C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20`
+**Repository:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`
 **Commit:** `44f30e30654c064b75f760833741ab55b392ff20`
 
 ## Executive Summary

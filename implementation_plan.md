@@ -6,7 +6,7 @@
 
 ## Goal Description
 
-Reconcile the single repository (`C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20`, branch `remediation/2026-11-20`, HEAD `4925148`) with `docs/repository_environment_and_artifact_contract.md` while strictly separating **historical evidence**, **candidate remediation**, and **verified runtime results**:
+Reconcile the single repository (`https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`, branch `remediation/2026-11-20`, HEAD `4925148`) with `docs/repository_environment_and_artifact_contract.md` while strictly separating **historical evidence**, **candidate remediation**, and **verified runtime results**:
 
 1. **Four-State Environment-Variable Observation**: Preserve `absent`, `empty`, `invalid`, and `valid` states, `raw_value` when present, and `parsed_value` across all explicitly defined variables. Never collapse unset variables to fabricated defaults or derive `DEVICE_ID` from `CUDA_VISIBLE_DEVICES`.
 2. **Independent-Stage CUDA Qualification & Initialization-Only Fallback**: Replace import-only checks and silent CPU fallback with multi-stage independent CUDA qualification (`import_cupy`, `device_visibility`, `device_selection`, `cuda_headers`, `cuda_libraries`, `nvrtc_compile`, `cufft_exec`, `host_transfer`), environment-keyed caching with explicit invalidation, and three explicit backend behaviors (`gpu_required`, `cpu`, and `gpu_with_fallback`) plus distinct `auto` selection vs fallback metadata. Track `device_executed` only after actual device numerical execution and synchronization.

@@ -1,7 +1,7 @@
 # Schauberger–Egg Geometry / Classical & Quantum Vortex — Research Atlas (seed)
 
 **Saved:** 2026-11-22
-**Workspace:** `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`
+**Workspace:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`
 **Status:** RESEARCH SEED — not certified. Every claim below carries an evidence
 class. Nothing here has been independently re-derived or re-fetched in the saving
 session except where the verification log in §15 says so.

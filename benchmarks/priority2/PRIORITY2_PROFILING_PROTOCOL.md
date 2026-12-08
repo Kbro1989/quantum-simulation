@@ -2,7 +2,7 @@
 
 **Status:** Prepared and syntax/verify-ready following Priority 3 completion  
 **Controlled Target Environment (CUDA 12.x):**  
-`C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\.venv_p3_cu12_runtime\Scripts\python.exe` (`PYTHONNOUSERSITE=1`)  
+`https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\.venv_p3_cu12_runtime\Scripts\python.exe` (`PYTHONNOUSERSITE=1`)  
 **Preserved Remediation Comparison Epoch (CUDA 13.x — immutable):**  
 `C:\Users\krist\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe`
 
@@ -32,18 +32,18 @@ Run from a neutral working directory (`C:\Users\krist`) or the workspace root wi
 ```powershell
 # Epoch A: Controlled Priority 3 CUDA 12.x isolated environment
 $env:PYTHONNOUSERSITE = "1"
-& "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\.venv_p3_cu12_runtime\Scripts\python.exe" `
-  "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\benchmarks\priority2\p2_profiling_harness.py" `
+& "https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\.venv_p3_cu12_runtime\Scripts\python.exe" `
+  "https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\benchmarks\priority2\p2_profiling_harness.py" `
   --epoch-label p3_cu12_controlled `
-  --output-dir "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\benchmarks\priority2\results_cu12_controlled" `
+  --output-dir "https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\benchmarks\priority2\results_cu12_controlled" `
   --sizes 32 64 96 --steps 10 --samples 10
 
 # Epoch B: Preserved CUDA 13.x remediation comparison environment (read-only)
 Remove-Item Env:PYTHONNOUSERSITE -ErrorAction SilentlyContinue
 & "C:\Users\krist\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe" `
-  "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\benchmarks\priority2\p2_profiling_harness.py" `
+  "https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\benchmarks\priority2\p2_profiling_harness.py" `
   --epoch-label p2_cu13_remediated `
-  --output-dir "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\benchmarks\priority2\results_cu13_remediated" `
+  --output-dir "https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\benchmarks\priority2\results_cu13_remediated" `
   --sizes 32 64 96 --steps 10 --samples 10
 ```
 

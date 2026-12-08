@@ -1,6 +1,6 @@
 # Priority 3 — Isolated Dependency Compatibility & Empirical Execution Audit Report
 
-**Workspace:** `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`  
+**Workspace:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`  
 **Branch / HEAD:** `remediation/2026-11-20` @ `44f30e30654c064b75f760833741ab55b392ff20`  
 **Audit Completion Timestamp:** `2026-11-25T21:56-06:00` (`2026-11-26T03:56Z`)  
 **Controls Verified:** Zero modifications to `pyproject.toml`, `requirements.txt`, `quantumlab/`, `tests/`, `benchmarks/results.json`, historical `G9-I`–`G9-O` artifacts, or preserved remediation epoch `P2`. (`git diff tests/` empty; `git diff --name-only` matches pre-existing 13 tracked diffs from `reconciliation_audit_report_2026-11-26.provenance.json`.)
@@ -65,12 +65,12 @@ This execution audit completes the protocol left open in `benchmarks/priority3/p
 
 ### 4.1 `.venv_p3_audit` Before-and-After Package Inventories
 - **Pre-install (`p3_venv_preinstall_inventory.json`):** `2` packages (`pip==24.0`, `setuptools==65.5.0`).
-- **Pre-install `pip --dry-run --report` (`p3_pip_dryrun_report.json`):** `23` packages to install from `https://pypi.org/simple` + editable `file:///C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20`. Matches `uv` lock resolution (`resolved_pyproject_gpu_dev.txt`: 22 PyPI packages + local `quantumlab`).
+- **Pre-install `pip --dry-run --report` (`p3_pip_dryrun_report.json`):** `23` packages to install from `https://pypi.org/simple` + editable `file:///https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`. Matches `uv` lock resolution (`resolved_pyproject_gpu_dev.txt`: 22 PyPI packages + local `quantumlab`).
 - **Post-install (`p3_venv_postinstall_inventory.json`):** `25` packages total (`pip==24.0`, `setuptools==65.5.0` + `23` installed packages). Key wheel hashes captured in `p3_pip_install_report.json`:
   - `cupy_cuda12x-14.2.0-cp311-cp311-win_amd64.whl`: `sha256:eceffbf02a5833c8ba1c94615da07c374284db76a60f8c8b217b0d9d2667162a`
   - `numpy-2.4.6-cp311-cp311-win_amd64.whl`: `sha256:1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147`
   - `scipy-1.17.1-cp311-cp311-win_amd64.whl`: `sha256:d30e57c72013c2a4fe441c2fcb8e77b14e152ad48b5464858e07e2ad9fbfceff`
-- **Editable-install isolation:** Tested from neutral CWD `C:\Users\krist`. Both `.venv_p3_audit` and `.venv_p3_cu12_runtime` resolve `quantumlab.__file__` strictly to `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\quantumlab\__init__.py` (`points_to_audit_repo = true`, `points_to_production_repo = false`), with `direct_url.json` = `{"dir_info": {"editable": true}, "url": "file:///C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20"}` and `ENABLE_USER_SITE = False`. Zero leakage from `P2` user site-packages or `quantum-simulation-main`.
+- **Editable-install isolation:** Tested from neutral CWD `C:\Users\krist`. Both `.venv_p3_audit` and `.venv_p3_cu12_runtime` resolve `quantumlab.__file__` strictly to `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\quantumlab\__init__.py` (`points_to_audit_repo = true`, `points_to_production_repo = false`), with `direct_url.json` = `{"dir_info": {"editable": true}, "url": "file:///https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20"}` and `ENABLE_USER_SITE = False`. Zero leakage from `P2` user site-packages or `quantum-simulation-main`.
 
 ### 4.2 `.venv_p3_cu12_runtime` Package Inventory
 - **Installed (`p3_cu12_runtime_postinstall_inventory.json`):** `29` packages total (`25` base + `4` CUDA 12 runtime packages; `pip check` exit `0`). Added wheel hashes from `p3_cu12_runtime_install_report.json`:

@@ -58,7 +58,7 @@ Actual test environments both use Python 3.11.9 (WindowsApps).
 "python": {"version": "3.14.9 (Hermes venv)", ...}
 
 # Actual test envs use:
-sys.executable → C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\.venv_p3_audit\Scripts\python.exe  (3.11.9)
+sys.executable → https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\.venv_p3_audit\Scripts\python.exe  (3.11.9)
 ```
 
 **Impact:** The fingerprint does not represent the environments used for testing. Must be regenerated.
@@ -100,7 +100,7 @@ PIL: C:\Users\krist\AppData\Local\hermes\installs\...\venv\Lib\site-packages\PIL
 
 This was tested with plain `python` (no `-I`), and the PIL was found in the POG2/Hermes install directory, not the venv. With `-I` (isolated mode), PIL imports correctly:
 ```
-PIL: C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\.venv_p3_audit\Lib\site-packages\PIL\__init__.py
+PIL: https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\.venv_p3_audit\Lib\site-packages\PIL\__init__.py
 _imaging: OK
 ```
 

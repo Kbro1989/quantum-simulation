@@ -1,6 +1,6 @@
 # Phase 3.5 Acceptance Criteria and Test Structure
 
-**Audit workspace:** `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`
+**Audit workspace:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`
 **Generated:** 2026-11-28
 
 ---

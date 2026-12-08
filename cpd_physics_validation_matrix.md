@@ -1,12 +1,12 @@
 # quantumlab — Physics Validation Matrix
 
-- **Repo:** `C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main`
+- **Repo:** `https://github.com/Kbro1989/quantum-simulation`
 - **Branch / HEAD:** `remediation/2026-11-20` @ `44f30e3` (`fix(D-P2-2): validate absorbing-boundary arguments instead of corrupting state`)
 - **Date:** 2026-11-20
 - **Environment:** Python 3.11.9, numpy 2.4.3, scipy 1.17.1, cupy 14.2.0, NVIDIA RTX A1000 6GB Laptop GPU (CC 8.6), 1 CUDA device.
 - **Read-only compliance:** `git status --short` after all work returned an empty result; no repo file was created, modified or deleted. All probes and evidence were written under the audit directory.
-- **Probe scripts:** `C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/probes/probe_01_*.py` … `probe_12_*.py`
-- **Raw output:** `C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/evidence/probe_01_*.txt` … `probe_12_*.txt`
+- **Probe scripts:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20/probes/probe_01_*.py` … `probe_12_*.py`
+- **Raw output:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20/evidence/probe_01_*.txt` … `probe_12_*.txt`
 
 All numbers below are copied verbatim from the evidence files. Nothing is inferred or fabricated. A missing measurement would be marked `NOT_RUN`; no domain required that.
 

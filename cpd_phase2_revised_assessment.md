@@ -1,7 +1,7 @@
 # Phase 2 Revised Assessment — D27.3 Independent Recomputation
 
 Generated: 2026-11-27 | D27.3 | |
-Audit target: C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20
+Audit target: https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20
 
 ## Disposition
 

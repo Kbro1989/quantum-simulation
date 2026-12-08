@@ -2,7 +2,7 @@
 
 **Status:** Incomplete (read-only inventory) — per instruction, no production artifacts modified until reviewed
 **Date:** 2026-11-22
-**Scope:** `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`
+**Scope:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`
 **Total artifacts scanned:** 408 files, 50.53 MB
 **Workstreams:** 4
 

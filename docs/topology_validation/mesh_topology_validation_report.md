@@ -1,7 +1,7 @@
 # Mesh Topology Validation Report
 
 **Generated:** 2026-11-30
-**Repository:** `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`
+**Repository:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`
 
 ## Summary
 

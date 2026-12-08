@@ -1,7 +1,7 @@
 # CPD Solver API Contract — Time-Dependent Solver Interface
 
 **Date:** 2026-11-21
-**Repo:** `C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main`
+**Repo:** `https://github.com/Kbro1989/quantum-simulation`
 **Branch:** `remediation/2026-11-20`
 
 ---

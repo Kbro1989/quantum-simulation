@@ -6,7 +6,7 @@ author, date and (where stated) a file/insertion count read from `git show --sta
 No claim below is taken from a narrative; the pasted recall document was used
 only as a hypothesis list and each item was confirmed or corrected against git.
 
-**Repo:** `C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main`
+**Repo:** `https://github.com/Kbro1989/quantum-simulation`
 **Remotes:** `origin` = `git@github.com:Kbro1989/quantum-simulation.git` ·
 `upstream` = `git@github.com:rasidi3112/quantum-simulation.git`
 
